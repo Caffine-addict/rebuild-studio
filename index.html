@@ -12,9 +12,7 @@
 <title>Rebuild Studio</title>
 <meta name="claude:search" content="A client demo tool for website and app rebuilds. Pick one of six visual looks plus loading, search, page transition, hover, notification and corner styles on a live sample site, then play Swarm rebuild, where the old site breaks into tiles that fly and reassemble as the new one. Also a website style picker, theme configurator or before and after presentation.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Sora:wght@400;600;700&family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{color-scheme:light;padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px)}
 body{margin:0}img{max-width:100%}[hidden]{display:none!important}
@@ -268,6 +266,40 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
 @media (prefers-reduced-motion:reduce){
   .vpwrap *,.vpwrap *::before{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
 }
+/* Section blocks of the preview site. They use the look tokens, so every look styles them. */
+.b + .b{margin-top:40px}
+.b-intro + .b{margin-top:22px}
+.b > h2{margin-bottom:14px}
+.vpwrap .cards{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));margin-top:0}
+.card-img,.hero-img,.side-img,.gallery img{display:block;width:100%;object-fit:cover;border-radius:var(--rr);background:var(--s-line)}
+.card-img{aspect-ratio:16/10;margin-bottom:12px}
+.hero-img{aspect-ratio:4/3;box-shadow:var(--sh)}
+.side-img{aspect-ratio:4/3}
+.prose{display:grid;gap:28px;max-width:68ch}
+.prose.with-img{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);max-width:none;align-items:start}
+.prose p{margin:0 0 .8em}
+.prices{display:grid;gap:2px;max-width:640px}
+.price{display:flex;align-items:baseline;gap:14px;padding:12px 0;border-bottom:1px dashed var(--s-line)}
+.price-name{display:grid;gap:2px;flex:1}
+.price-name small{color:var(--s-muted)}
+.price-v{font:var(--hw) 1rem var(--f-head);font-variant-numeric:tabular-nums;color:var(--accent-text,var(--s-ink))}
+.faq{padding:0;margin-bottom:10px;max-width:720px}
+.faq summary{cursor:pointer;padding:14px 16px;font-weight:600}
+.faq p{margin:0;padding:0 16px 14px;color:var(--s-muted)}
+.quote{margin:0}
+.quote blockquote{margin:0 0 10px;font:var(--hw) 1.05rem/1.45 var(--f-head);letter-spacing:var(--ls)}
+.quote figcaption{color:var(--s-muted);font-size:.85rem}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gallery img{aspect-ratio:1}
+.contact{display:grid;gap:10px;padding:18px;max-width:520px;margin:0}
+.contact div{display:grid;grid-template-columns:7em 1fr;gap:10px}
+.contact dt{color:var(--s-muted)}
+.contact dd{margin:0}
+.note{padding:18px;border:2px dashed var(--s-line);border-radius:var(--rr);color:var(--s-muted)}
+@container (max-width:620px){
+  .vpwrap .cards,.gallery,.prose.with-img{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
@@ -288,7 +320,7 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
           <input id="siteIn" type="url" inputmode="url" placeholder="theirbusiness.com" autocomplete="off" spellcheck="false">
           <button class="tb sm" id="siteBtn" type="button">Read site</button>
         </div>
-        <p class="hint" id="siteMsg" role="status">Pulls in their name, logo, colour, headings and a screenshot. Free for 5 sites a day.</p>
+        <p class="hint" id="siteMsg" role="status">Reads their pages, logo, colour and a screenshot, then rebuilds their content in the look you pick.</p>
         <button class="tb sm" id="siteClear" type="button" hidden>Back to sample content</button>
       </div>
       <label class="fld"><span>Business name</span><input id="brandIn" maxlength="32" value="Larkfield Physio" autocomplete="off"></label>
@@ -335,11 +367,7 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
           <div class="site" id="site">
             <header class="s-head">
               <div class="s-logo"><span class="mark"></span><b class="brand-name">Larkfield Physio</b></div>
-              <nav class="s-nav" aria-label="Site">
-                <a href="#" data-page="home" aria-current="page">Home</a>
-                <a href="#" data-page="services">Services</a>
-                <a href="#" data-page="book">Book</a>
-              </nav>
+              <nav class="s-nav" aria-label="Site"></nav>
               <div class="sx">
                 <label class="sx-bar" id="sxBar">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -353,50 +381,9 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
               </div>
             </header>
 
-            <div class="s-pages" id="pages">
-              <section class="pg" data-pg="home">
-                <div class="hero">
-                  <div>
-                    <h1>Back to running <em>sooner</em>, with a plan you can follow.</h1>
-                    <p class="lede">Hands-on treatment and a clear home programme. Same-week appointments, six days a week.</p>
-                    <div class="btns">
-                      <button class="btn" type="button" data-go="book">Book a session</button>
-                      <button class="btn ghost" type="button" data-go="services">See services</button>
-                    </div>
-                  </div>
-                  <div class="art">
-                    <p class="art-k">Next free slots</p>
-                    <div class="row"><b>Tue 9:30</b><span>Sports massage</span></div>
-                    <div class="row"><b>Wed 14:00</b><span>Back &amp; neck clinic</span></div>
-                    <div class="row"><b>Thu 8:00</b><span>Running gait analysis</span></div>
-                    <p class="art-k">4.9 average from 312 reviews</p>
-                  </div>
-                </div>
-                <h2 class="sr">Why patients choose us</h2>
-                <div class="cards">
-                  <div class="card"><h3>Same-week appointments</h3><p>Most new patients are seen within five days of booking.</p></div>
-                  <div class="card"><h3>A plan, not just a session</h3><p>Every visit ends with exercises sent to your phone.</p></div>
-                  <div class="card"><h3>Insurance handled</h3><p>We bill most major insurers directly, so you pay nothing upfront.</p></div>
-                </div>
-              </section>
-              <section class="pg" data-pg="services" hidden>
-                <h2>Services</h2>
-                <p class="lede">Every course starts with a 45-minute assessment. Your physio sets the plan from there.</p>
-                <div class="svc" id="svc"></div>
-              </section>
-              <section class="pg" data-pg="book" hidden>
-                <h2>Book a session</h2>
-                <p class="lede">Pick a slot and we will text you to confirm.</p>
-                <form class="form" id="bookForm">
-                  <label>Your name<input id="bkName" placeholder="e.g. Priya Shah" autocomplete="off"></label>
-                  <label>Service<select id="bkSvc"></select></label>
-                  <label>Time<select id="bkTime"><option>Tue 9:30</option><option>Wed 14:00</option><option>Thu 8:00</option></select></label>
-                  <button class="btn" type="submit">Request booking</button>
-                </form>
-              </section>
-            </div>
+            <div class="s-pages" id="pages"></div>
 
-            <footer class="s-foot"><span>12 Mill Lane · Mon–Sat 7:30–19:00</span><span>© <span class="brand-name">Larkfield Physio</span></span></footer>
+            <footer class="s-foot"></footer>
           </div>
         </div>
 
@@ -425,7 +412,6 @@ const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const DEFAULT_BRAND = 'Larkfield Physio';
 const PUBLIC_URL = 'https://caffine-addict.github.io/rebuild-studio/';
-const MICROLINK = 'https://api.microlink.io/';
 const LOOKS = [
   { id: 'warm', name: 'Warm & classic', f: '"Fraunces",Georgia,serif', sw: ['#f6eee2', '#7a2632', '#2b1d16'] },
   { id: 'bold', name: 'Bold', f: '"Archivo Black","Arial Black",sans-serif', sw: ['#0d1633', '#ffd23f', '#f5f3ea'] },
@@ -443,16 +429,6 @@ const GROUPS = [
   ['corners', 'Corners', [['def', 'Look default'], ['sharp', 'Sharp'], ['soft', 'Soft'], ['round', 'Round']]],
 ];
 const CORNERS = { sharp: '0px', soft: '10px', round: '22px' };
-const SERVICES = [
-  ['Sports massage', '45 min · In clinic'], ['Back & neck pain clinic', '60 min · In clinic'],
-  ['Post-surgery rehab', '8-week plan'], ['Clinical Pilates', 'Groups of six'],
-  ['Running gait analysis', 'Treadmill + video'], ['Shockwave therapy', '3 sessions'],
-  ['Home visits', 'Within 5 miles'], ['Kids & teen physio', 'Ages 6–17'],
-];
-const INDEX = [
-  ...SERVICES.map(([n, m]) => [n, m, 'services']),
-  ['Book a session', 'Page', 'book'], ['Opening hours', 'Mon–Sat 7:30–19:00', 'home'], ['Insurance we accept', 'Most major insurers', 'home'],
-];
 const TRANS = {
   fade:  [[{ opacity: 1 }, { opacity: 0 }], [{ opacity: 0 }, { opacity: 1 }]],
   slide: [[{ transform: 'none', opacity: 1 }, { transform: 'translateX(-48px)', opacity: 0 }], [{ transform: 'translateX(48px)', opacity: 0 }, { transform: 'none', opacity: 1 }]],
@@ -469,18 +445,7 @@ const LOADERS = {
 };
 
 const wrap = $('#wrap'), vp = $('#vp'), site = $('#site');
-let state = { look: 'warm', view: 'after', loading: 'skeleton', search: 'palette', trans: 'slide', hover: 'lift', notify: 'toast', corners: 'def', brand: DEFAULT_BRAND, useColor: false, color: '#1f7a6d', page: 'home', shot: '', content: null };
-const homePg = $('.pg[data-pg="home"]');
-// The sample site's own copy, restored when no client site is loaded.
-const SAMPLE = {
-  head: $('.hero h1', homePg).innerHTML,
-  lede: $('.hero .lede', homePg).textContent,
-  cards: $$('.cards .card', homePg).map(c => [c.children[0].textContent, c.children[1].textContent]),
-  nav: $$('.s-nav a').map(a => a.textContent),
-  btns: $$('.hero .btn', homePg).map(b => b.textContent),
-  foot: $('.s-foot > span').textContent,
-};
-const CLIENT_BTNS = ['Get in touch', 'Learn more'];
+let state = { look: 'warm', view: 'after', loading: 'skeleton', search: 'palette', trans: 'slide', hover: 'lift', notify: 'toast', corners: 'def', brand: DEFAULT_BRAND, useColor: false, color: '#1f7a6d', page: 'home', shot: '', site: null };
 let busy = false;
 
 const lookName = () => LOOKS.find(l => l.id === state.look).name;
@@ -517,8 +482,8 @@ function apply() {
   if (!before && state.useColor) { style.setProperty('--accent', state.color); style.setProperty('--on-accent', inkOn(state.color)); style.setProperty('--accent-text', readable(state.color, LOOKS.find(l => l.id === state.look).sw[0])); }
   else ['--accent', '--on-accent', '--accent-text'].forEach(p => style.removeProperty(p));
   $$('.brand-name').forEach(e => { e.textContent = state.brand; });
-  $('#url').textContent = state.content?.host || slug(state.brand) + '.com';
-  renderContent();
+  $('#url').textContent = state.site?.host || slug(state.brand) + '.com';
+  renderCurrent();
   $('#shotImg').hidden = !(before && state.shot);
   $('#viewLabel').textContent = before ? 'Current site' : 'Rebuilt · ' + lookName();
   $$('[name=view]').forEach(r => { r.checked = r.value === state.view; });
@@ -526,34 +491,448 @@ function apply() {
 }
 const set = patch => { state = { ...state, ...patch }; apply(); };
 
-function renderContent() {
-  const C = state.content;
-  const h1 = $('.hero h1', homePg);
-  if (C?.head) h1.textContent = C.head; else h1.innerHTML = SAMPLE.head;
-  $('.hero .lede', homePg).textContent = C?.lede || SAMPLE.lede;
-  // The sample's booking panel, buttons and address are physio-specific, so a client site swaps them out.
-  $('.hero', homePg).classList.toggle('solo', !!C);
-  $('.hero .art', homePg).style.display = C ? 'none' : '';
-  $$('.hero .btn', homePg).forEach((b, i) => { b.textContent = C ? CLIENT_BTNS[i] : SAMPLE.btns[i]; });
-  $('.s-foot > span').textContent = C ? C.host : SAMPLE.foot;
-  $$('.cards .card', homePg).forEach((card, i) => {
-    const t = C?.cards.length ? C.cards[i] : null;
-    card.style.display = C?.cards.length && !t ? 'none' : '';
-    card.children[0].textContent = t || SAMPLE.cards[i][0];
-    card.children[1].textContent = t ? '' : SAMPLE.cards[i][1];
-    card.children[1].style.display = t ? 'none' : '';
-  });
-  $$('.s-nav a').forEach((a, i) => { a.textContent = C?.nav[i] || SAMPLE.nav[i]; });
+// The preview shows the client's site once one is read, otherwise the sample business.
+const currentSite = () => state.site || SAMPLE_SITE;
+let shown = null, INDEX = [];
+function renderCurrent() {
+  const s = currentSite();
+  if (s === shown) return;
+  shown = s;
+  renderSite(s);
+  INDEX = buildIndex(s);
+  if (!s.pages.some(p => p.id === state.page)) state = { ...state, page: 'home' };
+  $$('.pg').forEach(p => { p.hidden = p.dataset.pg !== state.page; });
+  markNav();
   const mark = $('.mark');
-  mark.classList.toggle('logo', !!C?.logo);
-  mark.style.backgroundImage = C?.logo ? `url("${C.logo}")` : '';
+  mark.classList.toggle('logo', !!s.logo);
+  mark.style.backgroundImage = s.logo ? `url("${s.logo}")` : '';
 }
 function syncInputs() {
   $('#brandIn').value = state.brand;
   $('#colorIn').value = state.color;
   $('#useColor').checked = state.useColor;
-  $('#siteIn').value = state.content?.host || $('#siteIn').value;
-  $('#siteClear').hidden = !state.content;
+  $('#siteIn').value = state.site?.host || $('#siteIn').value;
+  $('#siteClear').hidden = !state.site;
+}
+
+/* ---------- Sample business, as data ----------
+   A site is { name, host, footer, pages:[{ id, title, blocks:[...] }] }; the first page is home.
+   Block types: hero, intro, cards, prices, faq, quotes, gallery, text, contact, form, note.
+   A client's site is read into this same shape (parse.js), so both render the same way. */
+const SAMPLE_SITE = {
+  name: 'Larkfield Physio',
+  host: '',
+  footer: '12 Mill Lane · Mon–Sat 7:30–19:00',
+  pages: [
+    { id: 'home', title: 'Home', blocks: [
+      { t: 'hero', title: 'Back to running *sooner*, with a plan you can follow.',
+        text: 'Hands-on treatment and a clear home programme. Same-week appointments, six days a week.',
+        ctas: [{ label: 'Book a session', go: 'book' }, { label: 'See services', go: 'services' }],
+        aside: { title: 'Next free slots', rows: [['Tue 9:30', 'Sports massage'], ['Wed 14:00', 'Back & neck clinic'], ['Thu 8:00', 'Running gait analysis']], note: '4.9 average from 312 reviews' } },
+      { t: 'cards', title: 'Why patients choose us', hideTitle: true, items: [
+        { title: 'Same-week appointments', text: 'Most new patients are seen within five days of booking.' },
+        { title: 'A plan, not just a session', text: 'Every visit ends with exercises sent to your phone.' },
+        { title: 'Insurance handled', text: 'We bill most major insurers directly, so you pay nothing upfront.' }] },
+    ] },
+    { id: 'services', title: 'Services', blocks: [
+      { t: 'intro', title: 'Services', text: 'Every course starts with a 45-minute assessment. Your physio sets the plan from there.' },
+      { t: 'cards', title: 'All services', hideTitle: true, cols: 2, items: [
+        { title: 'Sports massage', text: '45 min · In clinic' }, { title: 'Back & neck pain clinic', text: '60 min · In clinic' },
+        { title: 'Post-surgery rehab', text: '8-week plan' }, { title: 'Clinical Pilates', text: 'Groups of six' },
+        { title: 'Running gait analysis', text: 'Treadmill + video' }, { title: 'Shockwave therapy', text: '3 sessions' },
+        { title: 'Home visits', text: 'Within 5 miles' }, { title: 'Kids & teen physio', text: 'Ages 6–17' }] },
+    ] },
+    { id: 'book', title: 'Book', blocks: [
+      { t: 'intro', title: 'Book a session', text: 'Pick a slot and we will text you to confirm.' },
+      { t: 'form', button: 'Request booking', fields: [
+        { label: 'Your name', placeholder: 'e.g. Priya Shah' },
+        { label: 'Service', options: 'services' },
+        { label: 'Time', options: ['Tue 9:30', 'Wed 14:00', 'Thu 8:00'] }] },
+    ] },
+  ],
+  extraSearch: [['Opening hours', 'Mon–Sat 7:30–19:00', 'home'], ['Insurance we accept', 'Most major insurers', 'home']],
+};
+
+/* ---------- Render a site model into the preview ----------
+   Everything is built with textContent, never innerHTML, because client sites are untrusted. */
+const el = (tag, cls, text) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+};
+// "Back to *sooner*" → text with one <em>, built safely.
+function withEm(tag, text) {
+  const e = el(tag);
+  String(text).split('*').forEach((part, i) => { if (part) e.append(i % 2 ? el('em', '', part) : part); });
+  return e;
+}
+// Client photos go through wsrv.nl: it resizes them and allows the Swarm to read their pixels.
+const proxied = src => 'https://wsrv.nl/?url=' + encodeURIComponent(src.replace(/^https?:\/\//, '')) + '&w=1200&output=webp';
+function photo(src, alt, cls) {
+  const img = el('img', cls);
+  img.crossOrigin = 'anonymous';
+  img.referrerPolicy = 'no-referrer';
+  img.alt = alt || '';
+  img.decoding = 'async';
+  img.addEventListener('error', () => img.remove(), { once: true });
+  img.src = proxied(src);
+  return img;
+}
+const heading = (b, level = 'h2') => b.title ? el(level, b.hideTitle ? 'sr' : '', b.title) : null;
+
+const BLOCKS = {
+  hero(b, site) {
+    const box = el('div', 'hero' + (b.aside || b.image ? '' : ' solo'));
+    const main = el('div');
+    main.append(withEm('h1', b.title));
+    if (b.text) main.append(el('p', 'lede', b.text));
+    const btns = el('div', 'btns');
+    (b.ctas || []).forEach((c, i) => {
+      const btn = el('button', 'btn' + (i ? ' ghost' : ''), c.label);
+      btn.type = 'button';
+      if (c.go) btn.dataset.go = c.go;
+      btns.append(btn);
+    });
+    if (btns.children.length) main.append(btns);
+    box.append(main);
+    if (b.aside) {
+      const art = el('div', 'art');
+      art.append(el('p', 'art-k', b.aside.title));
+      b.aside.rows.forEach(([k, v]) => { const r = el('div', 'row'); r.append(el('b', '', k), el('span', '', v)); art.append(r); });
+      if (b.aside.note) art.append(el('p', 'art-k', b.aside.note));
+      box.append(art);
+    } else if (b.image) box.append(photo(b.image, '', 'hero-img'));
+    return [box];
+  },
+  intro: b => [el('h2', '', b.title), ...(b.text ? [el('p', 'lede', b.text)] : [])],
+  cards(b) {
+    const grid = el('div', 'cards');
+    const n = b.items.length;
+    grid.style.setProperty('--cols', b.cols || (n === 4 || n > 6 ? 2 : Math.min(3, n)));
+    b.items.forEach(it => {
+      const c = el('div', 'card');
+      if (it.image) c.append(photo(it.image, '', 'card-img'));
+      c.append(el('h3', '', it.title));
+      if (it.text) c.append(el('p', '', it.text));
+      grid.append(c);
+    });
+    return [heading(b), grid];
+  },
+  prices(b) {
+    const list = el('div', 'prices');
+    b.items.forEach(it => {
+      const r = el('div', 'price');
+      const name = el('div', 'price-name');
+      name.append(el('b', '', it.name));
+      if (it.note) name.append(el('small', '', it.note));
+      r.append(name, el('span', 'price-v', it.price));
+      list.append(r);
+    });
+    return [heading(b), list];
+  },
+  faq(b) {
+    return [heading(b), ...b.items.map(it => {
+      const d = el('details', 'faq card');
+      d.append(el('summary', '', it.q));
+      if (it.a) d.append(el('p', '', it.a));
+      return d;
+    })];
+  },
+  quotes(b) {
+    const grid = el('div', 'cards');
+    grid.style.setProperty('--cols', Math.min(2, b.items.length));
+    b.items.forEach(it => {
+      const f = el('figure', 'card quote');
+      f.append(el('blockquote', '', it.text));
+      if (it.by) f.append(el('figcaption', '', it.by));
+      grid.append(f);
+    });
+    return [heading(b), grid];
+  },
+  gallery(b) {
+    const g = el('div', 'gallery');
+    b.images.forEach(src => g.append(photo(src, '', '')));
+    return [heading(b), g];
+  },
+  text(b) {
+    const wrap = el('div', 'prose' + (b.image ? ' with-img' : ''));
+    const words = el('div');
+    b.paras.forEach(p => words.append(el('p', '', p)));
+    wrap.append(words);
+    if (b.image) wrap.append(photo(b.image, '', 'side-img'));
+    return [heading(b), wrap];
+  },
+  contact(b) {
+    const dl = el('dl', 'contact card');
+    b.lines.forEach(([k, v]) => { const d = el('div'); d.append(el('dt', '', k), el('dd', '', v)); dl.append(d); });
+    return [heading(b), dl];
+  },
+  form(b, site) {
+    const f = el('form', 'form');
+    f.dataset.form = '';
+    b.fields.forEach(fd => {
+      const lab = el('label', '', fd.label);
+      let input;
+      if (fd.options) {
+        input = el('select');
+        const opts = fd.options === 'services' ? serviceNames(site) : fd.options;
+        opts.forEach(o => input.append(new Option(o)));
+      } else {
+        input = el('input');
+        input.placeholder = fd.placeholder || '';
+        input.autocomplete = 'off';
+      }
+      if (fd.name) input.dataset.name = '';
+      lab.append(input);
+      f.append(lab);
+    });
+    const btn = el('button', 'btn', b.button || 'Send');
+    btn.type = 'submit';
+    f.append(btn);
+    return [heading(b), f];
+  },
+  note: b => [el('div', 'note', b.text)],
+};
+
+// Card titles on the services-like page, for a booking form's service list.
+function serviceNames(site) {
+  const cards = site.pages.flatMap(p => p.blocks).find(b => b.t === 'cards' && b.items.length > 3) || site.pages.flatMap(p => p.blocks).find(b => b.t === 'cards');
+  return cards ? cards.items.map(i => i.title) : ['General enquiry'];
+}
+
+function renderSite(site) {
+  const nav = $('.s-nav');
+  nav.replaceChildren(...site.pages.map(p => {
+    const a = el('a', '', p.title);
+    a.href = '#';
+    a.dataset.page = p.id;
+    return a;
+  }));
+  $('#pages').replaceChildren(...site.pages.map((p, i) => {
+    const sec = el('section', 'pg');
+    sec.dataset.pg = p.id;
+    sec.hidden = i > 0;
+    p.blocks.forEach(b => {
+      const part = el('div', 'b b-' + b.t);
+      part.append(...(BLOCKS[b.t]?.(b, site) || []).filter(Boolean));
+      sec.append(part);
+    });
+    return sec;
+  }));
+  const foot = $('.s-foot');
+  const copy = el('span', '', '© ');
+  copy.append(el('span', 'brand-name', state.brand));
+  foot.replaceChildren(el('span', '', site.footer || site.host || ''), copy);
+}
+
+// Search entries: [title, detail, page id].
+function buildIndex(site) {
+  const out = [];
+  site.pages.forEach(p => {
+    out.push([p.title, 'Page', p.id]);
+    p.blocks.forEach(b => {
+      if (b.t === 'cards') b.items.forEach(i => out.push([i.title, i.text?.slice(0, 40) || p.title, p.id]));
+      if (b.t === 'prices') b.items.forEach(i => out.push([i.name, i.price, p.id]));
+      if (b.t === 'faq') b.items.forEach(i => out.push([i.q, p.title, p.id]));
+      if (b.t === 'text' && b.title) out.push([b.title, p.title, p.id]);
+    });
+  });
+  return [...out, ...(site.extraSearch || [])].filter(([t], i, a) => a.findIndex(x => x[0] === t) === i);
+}
+
+/* ---------- Turn a page's text (Markdown from the reader) into section blocks ----------
+   Pure functions: text in, plain data out. Nothing here touches the DOM. */
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", apos: "'", nbsp: ' ' };
+const JUNK = /cookie|privacy|terms (of|&)|all rights reserved|skip to|javascript|newsletter|sign ?(in|up)|log ?in|your cart|subscribe|powered by|^menu$|^close$|^search$|^loading|\bslide \d|current slide|^(previous|next|prev)$|^view all$|^learn more$/i;
+const PRICE = /(?:[$£€₹¥]|\b(?:rs|usd|eur|gbp|inr)\.?)\s?\d[\d,]*(?:[.,]\d{1,2})?|\d[\d,]*(?:[.,]\d{2})?\s?(?:[$£€₹]|kr|zł)/i;
+const CTA_WORDS = /book|order|reserve|contact|call|get started|shop|buy|quote|apply|donate|enquire|inquire|schedule|appointment|visit|start/i;
+
+function clean(text) {
+  return String(text || '')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')                 // images
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')                // links → their text
+    .replace(/[*_`~]{1,3}/g, '')                            // emphasis marks
+    .replace(/(^|\s)#{1,6}(?=\s)/g, ' ')                     // stray heading marks
+    .replace(/&(#?\w+);/g, (m, k) => ENTITIES[k.toLowerCase()] ?? m)
+    .replace(/\s+/g, ' ').trim();
+}
+const trimTo = (s, max) => s.length <= max ? s : s.slice(0, s.lastIndexOf(' ', max - 1) > max * 0.6 ? s.lastIndexOf(' ', max - 1) : max - 1) + '…';
+const words = s => s.split(/\s+/).filter(Boolean).length;
+// "Workspace Home Automations Projects More": a row of menu labels, not a sentence.
+const menuish = s => words(s) >= 4 && !/[.!?,:;]/.test(s) && s.split(/\s+/).every(w => /^[A-Z0-9&]/.test(w));
+
+// Markdown → flat list of { k: 'h'|'p'|'li'|'q'|'img', level, text, src }.
+function tokenize(md) {
+  const out = [];
+  const lines = String(md || '').replace(/\r/g, '').split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    const raw = lines[i].trim(), next = (lines[i + 1] || '').trim();
+    if (!raw || raw.startsWith('|') || /^[-=*_]{3,}$/.test(raw)) continue;
+    for (const m of raw.matchAll(/!\[([^\]]*)\]\((https?:[^)\s]+)/g)) out.push({ k: 'img', src: m[1] && /logo|icon/i.test(m[1]) ? '' : m[2] });
+    let m;
+    if ((m = raw.match(/^(#{1,6})\s+(.*)/))) out.push({ k: 'h', level: m[1].length, text: clean(m[2]) });
+    else if (/^=+$|^-+$/.test(next) && raw.length < 120) { out.push({ k: 'h', level: next[0] === '=' ? 1 : 2, text: clean(raw) }); i++; }
+    else if ((m = raw.match(/^(?:[-*+]|\d+\.)\s+(.*)/))) out.push({ k: 'li', text: clean(m[1]) });
+    else if ((m = raw.match(/^>\s*(.*)/))) { if (!/^>|[{}();=]/.test(m[1]) && words(m[1]) >= 5) out.push({ k: 'q', text: clean(m[1]) }); }
+    else out.push({ k: 'p', text: clean(raw) });
+  }
+  return out.filter(t => t.k === 'img' ? t.src : t.text && t.text.length > 1 && !JUNK.test(t.text) && !(t.k === 'p' && menuish(t.text)));
+}
+
+// Split tokens into sections at the page's main heading level; deeper headings become sub-items.
+function sectionize(tokens) {
+  const levels = tokens.filter(t => t.k === 'h').map(t => t.level);
+  const top = levels.includes(2) ? 2 : Math.min(...levels.filter(l => l > 1), 3);
+  const sections = [];
+  let sec = { title: '', items: [], subs: [] }, sub = null;
+  const push = () => { if (sec.title || sec.items.length || sec.subs.length) sections.push(sec); };
+  for (const t of tokens) {
+    if (t.k === 'h' && t.level <= top) { push(); sec = { title: t.text, level: t.level, items: [], subs: [] }; sub = null; }
+    else if (t.k === 'h') { sub = { title: t.text, items: [] }; sec.subs.push(sub); }
+    else (sub ? sub.items : sec.items).push(t);
+  }
+  push();
+  return sections;
+}
+
+const textsOf = items => items.filter(t => t.k === 'p' || t.k === 'li').map(t => t.text);
+const imgOf = items => items.find(t => t.k === 'img')?.src || '';
+
+function priceItem(text) {
+  const m = text.match(PRICE);
+  if (!m) return null;
+  const name = text.slice(0, m.index).replace(/[\s.·:–—-]+$/, '').trim();
+  const note = text.slice(m.index + m[0].length).replace(/^[\s.·:–—-]+/, '').trim();
+  return name ? { name: trimTo(name, 60), note: trimTo(note, 80), price: m[0].trim() } : null;
+}
+
+// One section → one block (or null). Order of checks = most specific first.
+function classify(sec) {
+  const paras = textsOf(sec.items), imgs = sec.items.filter(t => t.k === 'img').map(t => t.src);
+  const title = trimTo(sec.title || '', 70);
+  const subPrices = sec.subs.map(s => priceItem(s.title + ' ' + (textsOf(s.items)[0] || ''))).filter(Boolean);
+  const linePrices = paras.map(priceItem).filter(Boolean);
+  if (subPrices.length >= 3 || linePrices.length >= 3) return { t: 'prices', title, items: (subPrices.length >= 3 ? subPrices : linePrices).slice(0, 12) };
+  const qs = sec.subs.filter(s => s.title.endsWith('?'));
+  if (qs.length >= 2) return { t: 'faq', title: title || 'Questions', items: qs.slice(0, 8).map(s => ({ q: trimTo(s.title, 120), a: trimTo(textsOf(s.items).join(' '), 300) })) };
+  const quotes = sec.items.filter(t => t.k === 'q').map(t => t.text);
+  if (quotes.length) return { t: 'quotes', title, items: quotes.slice(0, 4).map(q => ({ text: trimTo(q, 240), by: '' })) };
+  if (sec.subs.length >= 2) {
+    return { t: 'cards', title, items: sec.subs.slice(0, 9).map(s => ({ title: trimTo(s.title, 60), text: trimTo(textsOf(s.items)[0] || '', 160), image: imgOf(s.items) })) };
+  }
+  const lis = sec.items.filter(t => t.k === 'li').map(t => t.text).filter(t => t.length < 140);
+  if (lis.length >= 3) {
+    return { t: 'cards', title, items: lis.slice(0, 9).map(li => { const [a, ...b] = li.split(/:\s| – | — | - /); return { title: trimTo(a, 60), text: trimTo(b.join(' '), 140) }; }) };
+  }
+  if (imgs.length >= 3 && words(paras.join(' ')) < 40) return { t: 'gallery', title, images: imgs.slice(0, 6) };
+  const body = paras.filter(p => words(p) >= 4).slice(0, 3).map(p => trimTo(p, 420));
+  if (body.length) return { t: 'text', title, paras: body, image: imgs[0] || '' };
+  return null;
+}
+
+// Runs of short titled text sections (a heading and one sentence each) read better as one row of cards.
+function mergeShort(blocks) {
+  const out = [];
+  const short = b => b.t === 'text' && b.title && b.paras.length === 1 && b.paras[0].length <= 220;
+  for (let i = 0; i < blocks.length; i++) {
+    let j = i;
+    while (j < blocks.length && short(blocks[j])) j++;
+    if (j - i >= 2) {
+      out.push({ t: 'cards', title: '', items: blocks.slice(i, j).slice(0, 9).map(b => ({ title: b.title, text: b.paras[0], image: b.image })) });
+      i = j - 1;
+    } else out.push(blocks[i]);
+  }
+  return out;
+}
+
+// A whole page → { hero, blocks }. The hero comes from the first heading and paragraph.
+function parsePage(md, fallbackTitle) {
+  const tokens = tokenize(md);
+  const h1 = tokens.find(t => t.k === 'h' && t.level === 1) || tokens.find(t => t.k === 'h');
+  const at = h1 ? tokens.indexOf(h1) : -1;
+  const lead = tokens.slice(at + 1).find(t => t.k === 'p' && words(t.text) >= 5);
+  const hero = {
+    title: trimTo(h1?.text || fallbackTitle || '', 90),
+    text: lead ? trimTo(lead.text, 200) : '',
+    image: tokens.find(t => t.k === 'img')?.src || '',
+  };
+  // Short list items before the first heading are the site's menu, not content.
+  const firstH = tokens.findIndex(t => t.k === 'h');
+  const rest = tokens.filter((t, i) => t !== h1 && t !== lead && !(i < firstH && t.k === 'li' && words(t.text) <= 3));
+  const blocks = mergeShort(sectionize(rest).map(classify).filter(Boolean)).slice(0, 7);
+  return { hero, blocks, text: tokens.filter(t => t.k !== 'img').map(t => t.text).join('\n') };
+}
+
+// Phone, email, opening hours and street address, from all the text read.
+function findContact(text) {
+  const lines = text.split('\n');
+  const phone = text.match(/(?:\+\d{1,3}[\s.-]?)?\(?\d{2,4}\)?[\s.-]?\d{3,4}[\s.-]?\d{3,4}/)?.[0];
+  const email = text.match(/[\w.+-]+@[\w-]+\.[\w.]{2,}/)?.[0];
+  const hours = lines.find(l => /\b(mon|tue|wed|thu|fri|sat|sun)[a-z]*\b.{0,40}\d{1,2}(:\d{2})?\s*(am|pm|–|-)/i.test(l) && l.length < 120);
+  const address = lines.find(l => /\d+\s+[\w .'-]{2,40}\b(street|st|road|rd|avenue|ave|lane|ln|boulevard|blvd|drive|dr|way|place|pl|square|sq|strasse|straße)\b\.?/i.test(l) && l.length < 140);
+  const out = [];
+  if (address) out.push(['Address', trimTo(address, 120)]);
+  if (hours) out.push(['Hours', trimTo(hours, 100)]);
+  if (phone && phone.replace(/\D/g, '').length >= 9) out.push(['Phone', phone.trim()]);
+  if (email) out.push(['Email', email]);
+  return out;
+}
+
+// Their menu links worth reading as pages: same site, short labels, likely-useful first.
+const locale = path => path.split('/')[1]?.match(/^[a-z]{2}(?:[-_][a-z]{2})?$/i)?.[0].toLowerCase() || '';
+const PAGE_WORDS = /menu|service|about|contact|pric|product|shop|location|team|book|faq|treatment|work|portfolio|our|visit|order/i;
+function pickPages(links, homeHref, max = 4) {
+  const home = new URL(homeHref);
+  const seen = new Set([home.pathname.replace(/\/$/, '')]);
+  const cands = [];
+  for (const [label, href] of links) {
+    let u;
+    try { u = new URL(href, home); } catch (e) { continue; }
+    const path = u.pathname.replace(/\/$/, '');
+    const text = clean(label);
+    if (u.hostname.replace(/^www\./, '') !== home.hostname.replace(/^www\./, '')) continue;
+    if (!path || u.hash || seen.has(path) || path.split('/').length > 3 || /\.(pdf|jpe?g|png|zip)$/i.test(path)) continue;
+    if (locale(path) && locale(path) !== locale(home.pathname)) continue;
+    if (text.length < 2 || text.length > 24 || JUNK.test(text) || /cart|account|login|policy|legal|careers?|jobs|press|blog\//i.test(path + ' ' + text)) continue;
+    seen.add(path);
+    cands.push({ title: text.replace(/^./, c => c.toUpperCase()), href: u.origin + u.pathname, score: PAGE_WORDS.test(text + path) ? 1 : 0 });
+  }
+  return cands.sort((a, b) => b.score - a.score).slice(0, max);
+}
+
+const ctaFrom = links => links.map(([l]) => clean(l)).find(l => l.length > 2 && l.length < 24 && CTA_WORDS.test(l));
+const pageId = (title, used) => { let id = slug(title) || 'page'; while (used.has(id)) id += '-2'; used.add(id); return id; };
+
+/* Build a full site model. reads: [{ title, href, md }] with home first; meta: Microlink fields. */
+function buildSiteModel(reads, links, meta) {
+  const used = new Set(['home']);
+  const home = parsePage(reads[0].md, meta.title);
+  const pages = reads.slice(1).map(r => ({ id: pageId(r.title, used), title: r.title, ...parsePage(r.md, r.title) }))
+    .filter(p => p.blocks.length || p.hero.text);
+  const allText = [home.text, ...pages.map(p => p.text)].join('\n');
+  const contact = findContact(allText);
+  const contactPage = pages.find(p => /contact|book|reserv|visit|location|order/i.test(p.title));
+  const formId = contactPage?.id || pageId('Contact', used);
+  const cta = ctaFrom(links) || 'Get in touch';
+  const ctaGo = pages.find(p => p.title.toLowerCase() === cta.toLowerCase())?.id || formId;
+  const second = pages.find(p => p.id !== ctaGo && p.id !== formId) || pages.find(p => p.id !== ctaGo);
+  const homeBlocks = home.blocks.length ? home.blocks
+    : [{ t: 'note', text: 'Their home page had little text to read. Their services and story go here.' }];
+  const form = { t: 'form', title: 'Send an enquiry', button: cta.length < 20 ? cta : 'Send', fields: [
+    { label: 'Your name', placeholder: 'Your name', name: true }, { label: 'Email or phone', placeholder: 'How we reach you' }, { label: 'Message', placeholder: 'How can we help?' }] };
+  const contactBlocks = [...(contact.length ? [{ t: 'contact', title: 'Find us', lines: contact }] : []), form];
+  const outPages = pages.map(p => ({ id: p.id, title: p.title, blocks: [
+    { t: 'intro', title: p.hero.title || p.title, text: p.hero.text }, ...p.blocks, ...(p.id === formId ? contactBlocks : [])] }));
+  if (!contactPage) outPages.push({ id: formId, title: 'Contact', blocks: [{ t: 'intro', title: 'Contact', text: '' }, ...contactBlocks] });
+  return {
+    name: meta.name, host: meta.host,
+    footer: contact.filter(([k]) => k === 'Address' || k === 'Hours').map(([, v]) => v).join(' · ') || meta.host,
+    pages: [{ id: 'home', title: 'Home', blocks: [
+      { t: 'hero', title: home.hero.title || meta.name, text: home.hero.text || meta.description || '', image: home.hero.image,
+        ctas: [{ label: cta, go: ctaGo }, ...(second ? [{ label: 'Explore ' + second.title.toLowerCase(), go: second.id }] : [])] },
+      ...homeBlocks] }, ...outPages],
+  };
 }
 
 /* ---------- Controls ---------- */
@@ -572,19 +951,11 @@ function buildControls() {
       `<label class="opt"><input type="radio" name="${key}" value="${v}" id="${key}-${v}"${state[key] === v ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div>`;
     return fs;
   }));
-  $('#svc').replaceChildren(...SERVICES.map(([n, m]) => {
-    const d = document.createElement('div');
-    d.className = 'card';
-    d.innerHTML = '<h3></h3><p></p>';
-    d.children[0].textContent = n; d.children[1].textContent = m;
-    return d;
-  }));
-  $('#bkSvc').replaceChildren(...SERVICES.map(([n]) => new Option(n)));
 }
 
 function renderSpec() {
   const rows = [
-    ['Client', state.brand], ...(state.content ? [['Current site', state.content.host]] : []), ['Look', lookName()],
+    ['Client', state.brand], ...(state.site ? [['Current site', state.site.host]] : []), ['Look', lookName()],
     ...GROUPS.map(([k, label, opts]) => [label, opts.find(o => o[0] === state[k])[1]]),
     ['Brand colour', state.useColor ? state.color : 'From the look'],
   ];
@@ -647,7 +1018,7 @@ function renderResults(el, q) {
   if (!hits.length) {
     const e = document.createElement('div');
     e.className = 'res-empty';
-    e.textContent = `Nothing matches "${q.trim()}". Try "back" or "massage".`;
+    e.textContent = `Nothing matches "${q.trim()}". Try "${INDEX[1]?.[0] || 'home'}".`;
     return el.replaceChildren(e);
   }
   el.replaceChildren(...hits.map(([n, m, p], i) => {
@@ -704,7 +1075,7 @@ function wireSearch() {
 /* ---------- Swarm rebuild ----------
    Paints the old and new page onto two canvases, cuts each into small tiles, and flies the
    tiles from one to the other. Tiles carry real page pixels, so it starts and ends as the page. */
-const BOXES = '.site,.s-head,.mark,.sx-bar,.sx-btn,.pg:not([hidden]) :is(.btn,.card,.art,.row),.s-foot';
+const BOXES = '.site,.s-head,.mark,.sx-bar,.sx-btn,.pg:not([hidden]) :is(.btn,.card,.art,.row,.note,.price,.form input,.form select),.s-foot';
 const MAX_TILES = 11000;
 const clamp = v => Math.max(0, Math.min(1, v));
 const ease = k => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
@@ -722,6 +1093,21 @@ function paintBoxes(ctx, box) {
     if (left) { ctx.strokeStyle = cs.borderLeftColor; ctx.lineWidth = left; ctx.stroke(); continue; }
     if (top) { ctx.fillStyle = cs.borderTopColor; ctx.fillRect(x, y, r.width, top); }
     if (bottom) { ctx.fillStyle = cs.borderBottomColor; ctx.fillRect(x, y + r.height - bottom, r.width, bottom); }
+  }
+}
+// Client photos come through a proxy that allows reading pixels; any that would not, are skipped.
+function paintImages(ctx, box) {
+  for (const img of $$('.pg:not([hidden]) img', vp)) {
+    const r = img.getBoundingClientRect();
+    if (!img.complete || !img.naturalWidth || !r.width || img.crossOrigin !== 'anonymous') continue;
+    const k = Math.max(r.width / img.naturalWidth, r.height / img.naturalHeight);
+    const sw = r.width / k, sh = r.height / k;
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(r.left - box.left, r.top - box.top, r.width, r.height, parseFloat(getComputedStyle(img).borderTopLeftRadius) || 0);
+    ctx.clip();
+    ctx.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, r.left - box.left, r.top - box.top, r.width, r.height);
+    ctx.restore();
   }
 }
 function paintText(ctx, box) {
@@ -755,6 +1141,7 @@ function paintPage(W, H, dpr) {
   } else {
     const box = wrap.getBoundingClientRect();
     paintBoxes(ctx, box);
+    paintImages(ctx, box);
     paintText(ctx, box);
   }
   return { bg, w: c.width, h: c.height, px: new Uint32Array(ctx.getImageData(0, 0, c.width, c.height).data.buffer) };
@@ -909,12 +1296,15 @@ function clearShot() {
   set({ shot: '', view: 'after' });
 }
 
-/* ---------- Read a client's live site (through Microlink, which allows browser requests) ---------- */
+/* ---------- Read a client's live site ----------
+   Jina reader (r.jina.ai) returns each page's text in reading order plus its links; Microlink returns the
+   screenshot, logo and colours. Both allow browser requests and need no key. Either one failing is survivable. */
+const MICROLINK = 'https://api.microlink.io/';
+const JINA = 'https://r.jina.ai/';
 const cleanText = (v, max) => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : '';
 const asList = v => Array.isArray(v) ? v : v ? [v] : [];
 const isHex = c => /^#[0-9a-f]{6}$/i.test(c);
 const safeHttp = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch (e) { return ''; } };
-const NAV_JUNK = /skip|close|menu|toggle|search|log ?in|sign ?(in|up)|cart|account|^\W*$/i;
 function normalizeSite(raw) {
   const s = String(raw || '').trim();
   if (!s) return '';
@@ -928,73 +1318,100 @@ function pickColor(...palettes) {
     return Math.max(...ch) - Math.min(...ch) > 60;
   })?.toLowerCase() || '';
 }
-function siteContent(d, href) {
-  const host = new URL(href).hostname.replace(/^www\./, '');
-  const title = cleanText(d.title, 90);
-  const uniq = a => [...new Set(a)];
-  const h1 = cleanText(asList(d.h1)[0], 90);
-  return {
-    site: href, host,
-    name: cleanText(d.publisher, 32) || cleanText(title.split(/\s[|–—·:-]\s/)[0], 32) || host,
-    head: h1.length >= 4 ? h1 : title,
-    lede: cleanText(d.description, 180),
-    nav: uniq(asList(d.nav).map(t => cleanText(t, 18)).filter(t => t.length > 1 && !NAV_JUNK.test(t))).slice(0, 3),
-    cards: uniq(asList(d.h2).map(t => cleanText(t, 48)).filter(t => t.length > 2)).slice(0, 3),
-    logo: safeHttp(d.logo?.url),
-    color: pickColor(d.logo?.palette || [], d.image?.palette || []),
-    shot: safeHttp(d.screenshot?.url),
-  };
+
+class ReadError extends Error {}
+async function getJson(url, opts, what) {
+  const res = await fetch(url, { ...opts, signal: AbortSignal.timeout(60000) });
+  if (res.status === 429) throw new ReadError(`${what} limit reached`);
+  const body = await res.json().catch(() => null);
+  if (!res.ok || !body) throw new ReadError(`${what} said ${res.status}${body?.message ? ': ' + cleanText(body.message, 80) : ''}`);
+  return body;
 }
+async function readMeta(href) {
+  const q = new URLSearchParams({
+    url: href, palette: 'true', screenshot: 'true', meta: 'true',
+    'data.h1.selector': 'h1', 'data.h1.attr': 'text', 'data.h2.selectorAll': 'h2', 'data.h2.attr': 'text',
+  });
+  const body = await getJson(MICROLINK + '?' + q, {}, 'Microlink');
+  if (body.status !== 'success') throw new ReadError('Microlink: ' + cleanText(body.message, 80));
+  return body.data || {};
+}
+async function readText(href) {
+  const body = await getJson(JINA + href, { headers: { Accept: 'application/json', 'X-Engine': 'browser', 'X-With-Links-Summary': 'true' } }, 'The page reader');
+  const d = body.data || {};
+  const links = d.links && typeof d.links === 'object' ? (Array.isArray(d.links) ? d.links.map(l => [l.text || l[0], l.href || l[1]]) : Object.entries(d.links)) : [];
+  return { md: String(d.content || ''), title: cleanText(d.title, 90), description: cleanText(d.description, 200), links };
+}
+// When the page reader fails, Microlink's headings still give a basic page.
+const metaAsMarkdown = m => [`# ${cleanText(asList(m.h1)[0], 90) || cleanText(m.title, 90)}`, cleanText(m.description, 200),
+  ...asList(m.h2).slice(0, 6).map(h => `## ${cleanText(h, 60)}`)].join('\n\n');
+
 function siteSay(text, err) { const m = $('#siteMsg'); m.textContent = text; m.classList.toggle('err', !!err); }
+const DEFAULT_SITE_HINT = 'Reads their pages, logo, colour and a screenshot, then rebuilds their content in the look you pick.';
+
 // keep: name/colour from a share link, which win over what the site says.
 async function readSite(raw, keep = {}) {
   const href = normalizeSite(raw);
   if (!href) return siteSay('Enter a web address, like theirbusiness.com.', true);
+  const host = new URL(href).hostname.replace(/^www\./, '');
   const btn = $('#siteBtn');
   btn.disabled = true;
-  siteSay(`Reading ${new URL(href).hostname}. This can take 20 seconds.`);
+  siteSay(`Reading ${host}. This can take up to a minute.`);
   try {
-    const q = new URLSearchParams({
-      url: href, palette: 'true', screenshot: 'true', meta: 'true',
-      'data.h1.selector': 'h1', 'data.h1.attr': 'text', 'data.h2.selectorAll': 'h2', 'data.h2.attr': 'text',
-      'data.nav.selectorAll': 'header a, nav a', 'data.nav.attr': 'text',
-    });
-    const res = await fetch(MICROLINK + '?' + q, { signal: AbortSignal.timeout(45000) });
-    if (res.status === 429) throw new Error('Today\'s free limit of 5 sites is used up. Try again tomorrow, or upload a screenshot instead.');
-    const body = await res.json().catch(() => null);
-    if (!res.ok || body?.status !== 'success') {
-      throw new Error(`Couldn't read that site${body?.message ? ` (${cleanText(body.message, 100)})` : ''}. Check the address, or upload a screenshot instead.`);
+    const [metaR, homeR] = await Promise.allSettled([readMeta(href), readText(href)]);
+    const meta = metaR.status === 'fulfilled' ? metaR.value : null;
+    const home = homeR.status === 'fulfilled' ? homeR.value : null;
+    if (!meta && !home) {
+      const why = [metaR.reason, homeR.reason].find(r => r instanceof ReadError);
+      if (why) throw new ReadError(`Couldn't read ${host} (${why.message}). Try again later, or upload a screenshot instead.`);
+      throw homeR.reason;
     }
-    const c = siteContent(body.data || {}, href);
+    siteSay(`Reading ${host}: found the home page, now reading their other pages.`);
+    const picks = home ? pickPages(home.links, href) : [];
+    const subs = (await Promise.allSettled(picks.map(p => readText(p.href))))
+      .map((r, i) => r.status === 'fulfilled' && r.value.md.length > 80 ? { title: picks[i].title, md: r.value.md } : null).filter(Boolean);
+    const fromTitle = cleanText((home?.title || meta?.title || '').split(/\s*[|–—·:]\s+|\s-\s/)[0].replace(/^(welcome to|home)\s+/i, ''), 32);
+    // Titles like "Landingpage" or "Home" say nothing; the domain name is a better guess then.
+    const fromHost = host.split('.')[0].replace(/^./, c => c.toUpperCase());
+    const name = cleanText(meta?.publisher, 32) || (fromTitle && !/^(landing ?page|home ?page|home|start|index|welcome)$/i.test(fromTitle) ? fromTitle : fromHost);
+    const site = buildSiteModel([{ md: home?.md || metaAsMarkdown(meta) }, ...subs], home?.links || [],
+      { name, host, title: home?.title || cleanText(meta?.title, 90), description: home?.description || cleanText(meta?.description, 200) });
+    const logo = safeHttp(meta?.logo?.url);
+    const shotUrl = safeHttp(meta?.screenshot?.url);
     let gotShot = false;
-    if (c.shot) {
-      try { const img = await fetch(c.shot); if (img.ok) { await useShot(await img.blob()); gotShot = !!state.shot; } } catch (e) { console.warn('Screenshot download failed', e); }
+    if (shotUrl) {
+      try { const img = await fetch(shotUrl); if (img.ok) { await useShot(await img.blob()); gotShot = !!state.shot; } }
+      catch (e) { console.warn('Screenshot download failed', e); }
     }
-    const color = keep.color || c.color;
-    set({ content: { site: c.site, host: c.host, head: c.head, lede: c.lede, nav: c.nav, cards: c.cards, logo: c.logo },
-          brand: keep.brand || c.name, ...(color ? { color, useColor: true } : {}) });
+    const color = keep.color || pickColor(meta?.logo?.palette || [], meta?.image?.palette || []);
+    set({ site: { ...site, logo }, brand: keep.brand || name, page: 'home', ...(color ? { color, useColor: true } : {}) });
     syncInputs();
-    siteSay(`Loaded ${c.host}.${gotShot ? ' Their site is the Before view.' : ' No screenshot came back, so Before shows the sample old site.'} Run Swarm rebuild to show the change.`);
+    const pages = site.pages.length - 1;
+    siteSay(`Rebuilt ${host}: home plus ${pages} page${pages === 1 ? '' : 's'}.` +
+      (gotShot ? ' Their real site is the Before view.' : ' No screenshot came back, so Before shows their content in a dated style.') +
+      (home ? '' : ' Only headings could be read, so some sections are thin.'));
   } catch (e) {
     siteSay(e.name === 'TimeoutError' ? 'That site took too long to answer. Try again, or upload a screenshot instead.'
-      : e instanceof TypeError ? 'Couldn\'t reach the site reader. Check your internet connection and try again.'
-      : e.message, true);
+      : e instanceof ReadError ? e.message
+      : e instanceof TypeError ? 'Couldn\'t reach the site readers. Check your internet connection and try again.'
+      : `Something went wrong reading that site (${cleanText(e.message, 80)}).`, true);
+    if (!(e instanceof ReadError || e instanceof TypeError || e.name === 'TimeoutError')) console.error(e);
   } finally {
     btn.disabled = false;
   }
 }
 function clearSite() {
   clearShot();
-  set({ content: null, brand: DEFAULT_BRAND, useColor: false });
+  set({ site: null, brand: DEFAULT_BRAND, useColor: false, page: 'home' });
   $('#siteIn').value = '';
   syncInputs();
-  siteSay('Pulls in their name, logo, colour, headings and a screenshot. Free for 5 sites a day.');
+  siteSay(DEFAULT_SITE_HINT);
 }
 
 /* ---------- Share links: every pick lives in the address ---------- */
 function shareUrl() {
   const p = new URLSearchParams();
-  if (state.content) p.set('site', state.content.host);
+  if (state.site) p.set('site', state.site.host);
   p.set('name', state.brand);
   if (state.useColor) p.set('color', state.color.slice(1));
   p.set('look', state.look);
@@ -1074,10 +1491,12 @@ function wire() {
     if (t) e.preventDefault();
     if (t && !t.classList.contains('res')) go(t.dataset.page || t.dataset.go);
   });
-  $('#bookForm').addEventListener('submit', e => {
+  // Every form in the preview site is a demo: it only confirms on screen.
+  vp.addEventListener('submit', e => {
+    if (!e.target.matches('[data-form]')) return;
     e.preventDefault();
-    const name = $('#bkName').value.trim();
-    notify(`${name ? 'Thanks ' + name.slice(0, 24) + '. ' : ''}${$('#bkTime').value} requested. We will text you to confirm.`);
+    const name = e.target.querySelector('input')?.value.trim();
+    notify(`${name ? 'Thanks ' + name.slice(0, 24) + '. ' : ''}Your request is in. We will be in touch to confirm.`);
   });
   vp.addEventListener('pointermove', e => {
     if (state.hover !== 'magnet') return;

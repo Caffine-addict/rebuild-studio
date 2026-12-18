@@ -133,11 +133,11 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
 }
 /* ---------- Templates ---------- */
 .tpls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.tpl{display:grid;gap:6px;padding:6px;border:1px solid var(--line,#dfe3ea);border-radius:10px;background:#fff;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:border-color .15s,transform .18s cubic-bezier(.2,.8,.2,1)}
+.tpl{display:grid;gap:8px;padding:8px;border:1px solid var(--line,#dfe3ea);border-radius:10px;background:#fff;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:border-color .15s,transform .18s cubic-bezier(.2,.8,.2,1)}
 .tpl:hover{transform:translateY(-2px)}
 .tpl[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .tpl:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.tpl-t{display:grid;gap:1px;padding:0 2px 2px}
+.tpl-t{display:grid;gap:2px;padding:0 4px 4px}
 .tpl-t b{font-size:12.5px}
 .tpl-t small{font-size:11px;color:var(--muted,#5b6475);line-height:1.3}
 /* The wireframe: menu, header and three cards in the template's colours and layout. */
@@ -164,6 +164,35 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
 .th-stack .tt-img{grid-column:1;grid-row:auto;min-height:12px}
 .tt-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
 .tt-cards i{height:9px;background:var(--ink);opacity:.14}
+/* ---------- Panel in three steps ---------- */
+.steps{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 -18px;padding:10px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+.step{display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px;border:0;border-radius:8px;background:none;color:var(--muted);font:600 13px/1 inherit;font-family:inherit;cursor:pointer}
+.step i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid currentColor;font:700 11px/1 var(--f-mono);font-style:normal}
+.step[aria-selected=true]{background:var(--chip);color:var(--ink)}
+.step[aria-selected=true] i{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.step:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pane[hidden]{display:none}
+.next{justify-self:start;margin-top:14px}
+.fine{display:block}
+.fine > summary{cursor:pointer;display:grid;gap:4px;list-style:none}
+.fine > summary::-webkit-details-marker{display:none}
+.fine > summary b{font-size:14px}
+.fine > summary b::after{content:' ▸';color:var(--muted)}
+.fine[open] > summary b::after{content:' ▾'}
+.fine > summary span{font-size:12px;color:var(--muted)}
+.fine-k{margin:18px 0 10px;font:600 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cat>summary{display:grid;gap:5px;padding:14px 0;list-style:none}
+.cat>summary::-webkit-details-marker{display:none}
+.cat>summary b::after{content:' ▸';color:var(--muted)}
+.cat[open]>summary b::after{content:' ▾'}
+.cat-picks{font:500 12px/1.4 inherit;font-family:var(--f-body,inherit);letter-spacing:0;text-transform:none;color:var(--muted)}
+.spec-d > summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.more{position:relative}
+.more > summary{list-style:none;cursor:pointer}
+.more > summary::-webkit-details-marker{display:none}
+.more > summary::after{content:' ▾'}
+.more-m{position:absolute;right:0;top:calc(100% + 6px);z-index:30;display:grid;gap:4px;min-width:190px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35)}
+.more-m .tb{justify-content:flex-start;text-align:left;width:100%}
 
 /* ---------- Preview site: each look is a token set ---------- */
 .vpwrap[data-look=legacy]{--page:#c3ccd8;--s-bg:#ffffff;--s-ink:#222;--s-muted:#555;--s-card:#f1f1f1;--s-line:#b5b5b5;--accent:#2b4c7e;--on-accent:#fff;--head-bg:#2b4c7e;--head-ink:#fff;--f-head:Georgia,"Times New Roman",serif;--f-body:"Times New Roman",Times,serif;--hw:700;--tt:none;--ls:0;--r-def:0px;--bd:1px solid #b5b5b5;--sh:none;--btn-bd:1px solid #1d3558;--btn-sh:inset 0 1px 0 rgba(255,255,255,.35);--hero:1.55rem;--em:normal;--ghost-bd:1px solid #888}
@@ -679,15 +708,9 @@ body.in-story .top,body.in-story .app{display:none}
 
 /* Plan */
 .st-plan{padding-block:24px 72px;border-top:1px solid var(--sline)}
-.st-plan-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;margin-top:36px}
-.st-price-card{background:#fff;border:1px solid var(--sline);border-radius:10px;padding:32px;display:grid;gap:6px;align-content:start}
 .st-k{font-size:14px;font-weight:600;color:var(--sm)}
 .st-price{font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1}
-.st-price-d{font-size:15px;color:var(--sm)}
 .st-plan h3{font-size:20px;margin-bottom:12px}
-.st-incl{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.st-incl li{padding-left:30px;position:relative;font-size:17px}
-.st-incl li::before{content:"";position:absolute;left:0;top:.45em;width:16px;height:9px;border-left:3px solid var(--sb);border-bottom:3px solid var(--sb);transform:rotate(-45deg)}
 .st-foot{padding-block:28px 48px;border-top:1px solid var(--sline);font-size:14px;color:var(--sm)}
 
 @media (max-width:1000px){
@@ -701,24 +724,12 @@ body.in-story .top,body.in-story .app{display:none}
 @media (prefers-reduced-motion:reduce){.st-dot,.st-w{animation:none}.st-btn,.st-tog,.st-tab,.st-cursor{transition:none}}
 .st-note-in{margin-top:8px;padding:14px 18px;border-radius:8px;background:#fff3c4;color:#161a26;font-size:16px;max-width:1132px}
 /* ---------- What kind of business: the front door ---------- */
-.st-kind{padding-block:8px 72px}
-.st-kind h2{font-size:clamp(30px,3.6vw,44px);line-height:1.08;font-weight:800;margin:0;padding-top:40px;border-top:2px solid var(--si)}
-.st-kind-sub{margin:10px 0 28px;color:var(--sm);max-width:44em}
-.st-kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
-.st-kind-i{display:grid;gap:4px;text-align:left;padding:16px 0;border:0;border-bottom:1px solid var(--sline);background:none;color:inherit;font:inherit;cursor:pointer}
-.st-kind-i b{font-size:19px;color:var(--sb);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
-.st-kind-i span{color:var(--sm);font-size:16px}
-.st-kind-i:hover b{text-decoration-thickness:3px}
-.st-kind-i[aria-current] b{color:var(--si);text-decoration:none}
-.st-kind-i[aria-current] b::after{content:'  · shown now';font-weight:500;color:var(--sm);font-size:15px}
-.st-kind-i:focus-visible{outline:3px solid #f2b705;outline-offset:3px}
 .st-check{margin-top:36px;display:grid;gap:10px;max-width:640px}
 .st-check label{font-weight:700;font-size:18px}
 .st-check-row{display:flex;gap:10px;flex-wrap:wrap}
 .st-check input{flex:1;min-width:220px;min-height:48px;padding:0 14px;border:2px solid var(--si);border-radius:6px;background:#fff;font:inherit;color:var(--si)}
 .st-check input:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
 .st-check-msg{margin:0;color:var(--sm);font-size:15px;min-height:1.6em}
-@media (max-width:720px){.st-kinds{grid-template-columns:1fr}}
 /* ---------- Three ways to do it ---------- */
 .st-tiers-w{margin-top:44px;overflow-x:auto}
 .st-tiers{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--sline);font-size:16px;min-width:560px}
@@ -733,13 +744,11 @@ body.in-story .top,body.in-story .app{display:none}
 /* ---------- Sections rise in as they scroll into view (browsers with scroll timelines) ---------- */
 @supports (animation-timeline:view()){
   @media (prefers-reduced-motion:no-preference){
-    .in-story :is(.st-guard h2,.st-g,.st-kind h2,.st-kinds,.st-check,.st-panel,.st-show h2,.sh-shot,.st-plan h2,.st-plan-g,.st-tiers-w){animation:stRise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+    .in-story :is(.st-panel,.st-show h2,.sh-shot,.st-binder,.st-plan h2,.st-tiers-w){animation:stRise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
   }
 }
 @keyframes stRise{from{opacity:0;transform:translateY(36px)}}
 /* ---------- Three working checks ---------- */
-.st-guard{padding-block:24px 72px}
-.st-guard h2{font-size:clamp(30px,3.6vw,44px);line-height:1.08;font-weight:800;margin:0;padding-top:40px;border-top:2px solid var(--si)}
 .st-guards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .st-g{background:#fff;border:1px solid var(--sline);border-radius:10px;padding:22px;display:grid;align-content:start;gap:8px}
 .st-g h3{margin:0;font-size:20px}
@@ -757,15 +766,41 @@ body.in-story .top,body.in-story .app{display:none}
 .st-g-demo .st-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 @media (max-width:900px){.st-guards{grid-template-columns:1fr}}
 /* ---------- Start from a template ---------- */
-.st-tpl{padding-block:8px 40px}
-.st-tpl h2{font-size:clamp(30px,3.6vw,44px);line-height:1.08;font-weight:800;margin:0;padding-top:40px;border-top:2px solid var(--si)}
-.st-tpls{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.st-tpls .tpl{padding:10px;border-radius:12px;border-color:var(--sline)}
+
+/* ---------- Declutter: a sticky header with where you are, and lighter sections ---------- */
+.in-story .st-top{position:sticky;top:0;z-index:20;max-width:none;gap:20px;padding-block:12px;background:color-mix(in srgb,var(--sp) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--sline)}
+.st-steps{display:flex;gap:4px;margin-inline:auto}
+.st-steps a{padding:8px 12px;border-radius:999px;color:var(--sm);text-decoration:none;font-size:15px;font-weight:600}
+.st-steps a:hover{color:var(--si)}
+.st-steps a[aria-current]{background:var(--si);color:#fff}
+.st-steps a:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.st-kindsel{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sm)}
+.st-kindsel select{min-height:40px;padding:0 10px;border:1px solid var(--sline);border-radius:6px;background:#fff;font:600 14px "Inter",system-ui,sans-serif;color:var(--si)}
+.st-hero .st-check{margin-top:28px;max-width:460px}
+.st-hero .st-check label{font-size:15px;font-weight:600;color:var(--sm)}
+.st-show .st-tpls{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;margin-top:24px;scrollbar-width:thin}
+.st-tpls .tpl{flex:none;grid-template-columns:64px auto;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:999px;border:1px solid var(--sline);background:#fff}
+.st-tpls .tpl-thumb{padding:5px;gap:3px;border-radius:999px 10px 10px 999px}
+.st-tpls .tpl-t small{display:none}
+.st-tpls .tpl-t b{font-size:15px;white-space:nowrap}
 .st-tpls .tpl[aria-pressed=true]{border-color:var(--sb);box-shadow:inset 0 0 0 2px var(--sb)}
-.st-tpls .tpl-thumb{padding:12px;gap:9px;border-radius:9px}
-.st-tpls .tpl-t b{font-size:17px}
-.st-tpls .tpl-t small{font-size:14px;color:var(--sm)}
-@media (max-width:900px){.st-tpls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sh-all{margin-top:36px}
+.sh-all > summary{list-style:none;width:max-content}
+.sh-all > summary::-webkit-details-marker{display:none}
+.st-t0{background:#f2d24a}
+.st-page.st-t0{border-left-color:#f2d24a}
+.st-page .st-guards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:8px}
+.st-page .st-g{padding:16px}
+.st-plan .st-lede{margin-top:8px}
+.st-plan .st-price{font-size:clamp(30px,3vw,40px);font-weight:800}
+.st-plan .st-cta{margin-top:22px}
+@media (max-width:980px){.st-steps{display:none}}
+@media (max-width:640px){.st-kindsel{font-size:0}.st-kindsel select{max-width:150px}}
+.st-page .st-g,.st-page .st-g-demo{min-width:0}
+.st-page .st-g-demo input:not([type=range]){width:100%;min-width:0}
+.st-page .st-g h3{font-size:17px}
+.st-page .st-g > p{font-size:14.5px}
+@media (max-width:640px){.in-story .st-top{flex-wrap:wrap;gap:10px}.st-logo > span{display:none}.st-kindsel{order:3;width:100%}.st-kindsel select{flex:1;max-width:none}}
 
 /* ---------- Showcase: the rebuilt site as a design shot ---------- */
 .st-show{padding-block:24px 88px;border-top:1px solid var(--sline)}
@@ -818,28 +853,14 @@ body.in-story .top,body.in-story .app{display:none}
 .sh-fan .sh-phone:nth-child(1){transform:translateX(-104px) rotate(-12deg) translateY(16px)}
 .sh-fan .sh-phone:nth-child(3){transform:translateX(104px) rotate(12deg) translateY(16px)}
 .sh-fan .sh-phone:nth-child(2){z-index:1;top:22px}
-/* A laptop-style browser on a dark backdrop */
-.sh-dark .sh-art{background:linear-gradient(180deg,#14161e 0%,#14161e 62%,color-mix(in srgb,var(--sh-a) 28%,#14161e) 62%)}
-.sh-dark .sh-browser{position:absolute;left:30px;top:44px;border-radius:9px;animation:none}
-.sh-dark .sh-bar{height:18px;padding:0 8px;gap:4px}
-.sh-dark .sh-bar i{width:6px;height:6px}
-.sh-dark .sh-url{display:none}
 /* The top of the home page, full bleed, with a phone floating over it */
 .sh-hero .sh-art{background:#ddd}
 .sh-hero .sh-phone{position:absolute;left:236px;top:110px;transform:rotate(-6deg);box-shadow:0 24px 40px -12px rgba(0,0,0,.6)}
-/* One section blown up */
-.sh-detail .sh-art{background:color-mix(in srgb,var(--sh-a) 18%,#fff)}
-.sh-detail .sh-art > .sh-screen{position:absolute;left:20px;top:25px;border-radius:10px;box-shadow:0 20px 40px -20px rgba(0,0,0,.4)}
-.sh-detail .site{transition:none}
 /* The page scrolling on a phone */
-.sh-move .sh-art,.sh-alt .sh-art{background:linear-gradient(160deg,color-mix(in srgb,var(--sh-a) 22%,var(--sh-b)),color-mix(in srgb,var(--sh-a) 55%,#111))}
+.sh-move .sh-art{background:linear-gradient(160deg,color-mix(in srgb,var(--sh-a) 22%,var(--sh-b)),color-mix(in srgb,var(--sh-a) 55%,#111))}
 .sh-move .sh-phone{left:119px;top:14px}
 .sh-scroll{animation:sh-scroll 14s 1s ease-in-out infinite alternate}
 @keyframes sh-scroll{0%,12%{transform:translateY(0)}88%,100%{transform:translateY(var(--travel))}}
-/* The same page in another look, side by side */
-.sh-alt .sh-phone{top:20px}
-.sh-alt .sh-phone:first-child{left:56px;transform:rotate(-4deg)}
-.sh-alt .sh-phone:last-child{left:186px;transform:rotate(4deg) translateY(14px)}
 @media (max-width:820px){.sh-shots{grid-template-columns:360px}}
 @media (prefers-reduced-motion:reduce){.sh-scroll{animation:none}.sh-art{transition:none}}
 
@@ -851,11 +872,17 @@ body.in-story .top,body.in-story .app{display:none}
     <h1>Rebuild Studio</h1>
   </div>
   <button class="tb pri st-open" id="storyBtn" type="button">Client story</button>
-  <p class="intro">Pick a look and how each part behaves. Then run Swarm rebuild to show your client their current site turning into the new one.</p>
+  <p class="intro">Pick a template, then show your client their site rebuilt.</p>
 </header>
 
 <main class="app">
   <aside class="panel" aria-label="Build options">
+    <div class="steps" role="tablist" aria-label="Steps">
+      <button class="step" role="tab" type="button" id="tabClient" data-tab="client" aria-controls="paneClient" aria-selected="true"><i>1</i>Client</button>
+      <button class="step" role="tab" type="button" id="tabDesign" data-tab="design" aria-controls="paneDesign" aria-selected="false" tabindex="-1"><i>2</i>Design</button>
+      <button class="step" role="tab" type="button" id="tabPresent" data-tab="present" aria-controls="panePresent" aria-selected="false" tabindex="-1"><i>3</i>Present</button>
+    </div>
+    <div class="pane" id="paneClient" data-pane="client" role="tabpanel" aria-labelledby="tabClient">
     <section class="blk">
       <h2>Client</h2>
       <p class="hint link-note" id="linkNote" role="status" hidden></p>
@@ -866,7 +893,7 @@ body.in-story .top,body.in-story .app{display:none}
           <input id="siteIn" type="url" inputmode="url" placeholder="theirbusiness.com" autocomplete="off" spellcheck="false">
           <button class="tb sm" id="siteBtn" type="button">Read site</button>
         </div>
-        <p class="hint" id="siteMsg" role="status">Reads their pages, logo, colour and a screenshot, then rebuilds their content in the look you pick.</p>
+        <p class="hint" id="siteMsg" role="status">Reads their pages and rebuilds them in your template.</p>
         <button class="tb sm" id="siteClear" type="button" hidden>Back to sample content</button>
       </div>
       <label class="fld"><span>Business name</span><input id="brandIn" maxlength="32" value="Larkfield Physio" autocomplete="off"></label>
@@ -876,29 +903,23 @@ body.in-story .top,body.in-story .app{display:none}
       </div>
       <label class="fld"><span>Screenshot of their current site (optional)</span><input type="file" id="shotIn" accept="image/png,image/jpeg,image/webp"></label>
       <div class="fld-row" id="shotRow" hidden><span class="tog">Used as the Before view</span><button class="tb sm" id="shotClear" type="button">Remove</button></div>
+      <button class="tb sm next" type="button" data-go-tab="design">Next: design →</button>
     </section>
+    </div>
+    <div class="pane" id="paneDesign" data-pane="design" role="tabpanel" aria-labelledby="tabDesign" hidden>
     <section class="blk">
       <h2>Template</h2>
-      <p class="hint">A whole starting point: look, layout and motion together. Change any part after.</p>
       <div class="tpls" id="tplList"></div>
     </section>
-    <section class="blk">
-      <h2>Look</h2>
+    <details class="blk fine">
+      <summary><b>Fine-tune</b><span>Look, layout, type and behaviour, one part at a time</span></summary>
+      <h3 class="fine-k">Look</h3>
       <div class="looks" id="looks"></div>
-    </section>
-    <div id="groups"></div>
-    <section class="blk spec">
-      <div class="spec-head"><h2>Build spec</h2><span><button class="tb sm" id="shareBtn" type="button">Copy share link</button> <button class="tb sm" id="copyBtn" type="button">Copy</button></span></div>
-      <dl id="spec"></dl>
-    </section>
-    <section class="blk">
-      <h2>Web laws</h2>
-      <p class="hint">Every site is checked against laws.md before it is rebuilt.</p>
-      <details class="laws">
-        <summary id="lawSum">Checking…</summary>
-        <ol class="law-list" id="lawList"></ol>
-      </details>
-    </section>
+      <div id="groups"></div>
+    </details>
+    <button class="tb sm next" type="button" data-go-tab="present">Next: present →</button>
+    </div>
+    <div class="pane" id="panePresent" data-pane="present" role="tabpanel" aria-labelledby="tabPresent" hidden>
     <section class="blk">
       <h2>Client meeting</h2>
       <div class="meet-btns">
@@ -918,6 +939,21 @@ body.in-story .top,body.in-story .app{display:none}
         </div>
       </details>
     </section>
+    <section class="blk">
+      <div class="spec-head"><h2>Build spec</h2><span><button class="tb sm" id="shareBtn" type="button">Copy share link</button> <button class="tb sm" id="copyBtn" type="button">Copy</button></span></div>
+      <details class="spec-d">
+        <summary id="specSum">Show the full spec</summary>
+        <dl id="spec"></dl>
+      </details>
+    </section>
+    <section class="blk">
+      <h2>Web laws</h2>
+      <details class="laws">
+        <summary id="lawSum">Checking…</summary>
+        <ol class="law-list" id="lawList"></ol>
+      </details>
+    </section>
+    </div>
   </aside>
 
   <section class="stage" id="stage">
@@ -932,11 +968,16 @@ body.in-story .top,body.in-story .app{display:none}
         <label><input type="radio" name="device" value="phone" id="dPhone"><span>Phone</span></label>
       </div>
       <div class="acts">
-        <button class="tb" id="ldBtn" type="button">Replay loading</button>
-        <button class="tb" id="ntBtn" type="button">Show notification</button>
         <button class="tb pri" id="swBtn" type="button">Swarm rebuild</button>
         <button class="tb" id="prBtn" type="button">Present to client</button>
-        <button class="tb" id="qrBtn" type="button">Open on phone</button>
+        <details class="more">
+          <summary class="tb">More</summary>
+          <div class="more-m">
+            <button class="tb" id="ldBtn" type="button">Replay loading</button>
+            <button class="tb" id="ntBtn" type="button">Show notification</button>
+            <button class="tb" id="qrBtn" type="button">Open on phone</button>
+          </div>
+        </details>
       </div>
     </div>
 
@@ -990,19 +1031,27 @@ body.in-story .top,body.in-story .app{display:none}
 <div class="story" id="story">
   <header class="st-top">
     <span class="st-logo"><i aria-hidden="true"></i><b class="st-brand"></b> <span>rebuilt</span></span>
+    <nav class="st-steps" aria-label="Story">
+      <a href="#stHero" data-step="stHero">Question</a><a href="#stDemo" data-step="stDemo">Try it</a><a href="#stShow" data-step="stShow">New site</a><a href="#stProof" data-step="stProof">Checks</a><a href="#stPlan" data-step="stPlan">Plan</a>
+    </nav>
+    <label class="st-kindsel">Showing <select id="stKind"></select></label>
     <button class="st-btn st-ghost" id="studioBtn" type="button">Studio</button>
   </header>
 
   <p class="st-wrap st-note-in" id="stNote" hidden></p>
-  <section class="st-hero st-wrap">
+  <section class="st-hero st-wrap" id="stHero">
     <h1 id="stQ"></h1>
     <div class="st-hero-g">
       <div>
         <p class="st-lede" id="stLede"></p>
         <div class="st-cta">
           <button class="st-btn" id="stTry" type="button">Try it their way</button>
-          <a class="st-btn st-ghost" href="#stProof">What changes</a>
         </div>
+        <form class="st-check" id="stCheck">
+          <label for="stCheckIn">Or check your own website</label>
+          <div class="st-check-row"><input id="stCheckIn" placeholder="yourbusiness.com" autocomplete="url" inputmode="url" spellcheck="false"><button class="st-btn st-ghost" type="submit">Check</button></div>
+          <p class="st-check-msg" id="stCheckMsg" role="status"></p>
+        </form>
       </div>
       <figure class="st-index">
         <div class="st-dots" id="stDots" aria-hidden="true"></div>
@@ -1011,21 +1060,10 @@ body.in-story .top,body.in-story .app{display:none}
     </div>
   </section>
 
-  <section class="st-kind st-wrap" aria-labelledby="stKindT">
-    <h2 id="stKindT">What kind of business are you?</h2>
-    <p class="st-kind-sub">Each one opens a demo built for that kind of business, checked and tested the same way.</p>
-    <div class="st-kinds" id="stKinds"></div>
-    <form class="st-check" id="stCheck">
-      <label for="stCheckIn">Or check your own website</label>
-      <div class="st-check-row"><input id="stCheckIn" placeholder="yourbusiness.com" autocomplete="url" inputmode="url" spellcheck="false"><button class="st-btn" type="submit">Check my website</button></div>
-      <p class="st-check-msg" id="stCheckMsg" role="status"></p>
-    </form>
-  </section>
-
   <section class="st-demo st-wrap" id="stDemo" aria-labelledby="stDemoT">
     <div class="st-panel">
       <h2 id="stDemoT"></h2>
-      <p class="st-sub">Turn on one person at a time, or all three. Then switch to the rebuild.</p>
+      <p class="st-sub">Turn on a person, then switch to the rebuild.</p>
       <div class="st-grid">
         <div class="st-togs">
           <button class="st-tog" data-p="eyes" type="button" aria-pressed="false"><b>Her eyesight</b><span>Margaret, 74 · reads at 170% zoom</span><em></em></button>
@@ -1039,38 +1077,31 @@ body.in-story .top,body.in-story .app{display:none}
           <div class="st-box"><h3>His taps</h3><div class="st-taps" id="stTaps" aria-live="polite"></div></div>
         </div>
       </div>
-      <p class="st-note">The “before” is a specimen: <span class="st-brand"></span>'s content laid out the way older sites commonly are, with the faults they commonly have. It is not a scan of their live site. Taps and sizes are measured on the page shown.</p>
+      <p class="st-note">The “before” is a specimen of common faults, not a scan of their live site.</p>
     </div>
   </section>
 
-  <section class="st-tpl st-wrap" aria-labelledby="stTplT">
-    <h2 id="stTplT">Start from a template.</h2>
-    <p class="st-kind-sub">Each one changes the look, layout and motion of the whole site at once. Pick one, then see it below.</p>
-    <div class="tpls st-tpls" id="stTpls"></div>
-  </section>
-
-  <section class="st-show st-wrap" aria-labelledby="shT">
+  <section class="st-show st-wrap" id="stShow" aria-labelledby="shT">
     <h2 id="shT">Your new site.</h2>
-    <p class="st-lede">Every screen below is the real rebuilt page, live. Move your pointer over it.</p>
+    <div class="tpls st-tpls" id="stTpls" aria-label="Templates"></div>
     <div class="sh-scene" id="shScene"></div>
     <p class="sh-cap" id="shCap"></p>
     <div class="sh-shots" id="shShots" aria-label="Design shots of the rebuilt site"></div>
-    <div class="sh-strip" id="shStrip" aria-label="Every page, on a phone"></div>
+    <details class="sh-all">
+      <summary class="st-btn st-ghost">See every page</summary>
+      <div class="sh-strip" id="shStrip" aria-label="Every page, on a phone"></div>
+    </details>
   </section>
 
   <section class="st-proof st-wrap" id="stProof">
     <h2>What we change, and how we check it.</h2>
-    <p class="st-lede">Every page is checked against 22 web page laws before anyone sees it: from WCAG 2.2, Nielsen's usability heuristics and the laws of UX. Fixes are made in the rebuild; anything we can't judge alone, we look at together.</p>
+    <p class="st-lede">22 checks on every page, from WCAG 2.2 and the laws of UX. Try three of them.</p>
     <div class="st-binder">
       <div class="st-tabs" id="stTabs"></div>
       <div class="st-page" id="stPage"></div>
     </div>
-  </section>
-
-  <section class="st-guard st-wrap" aria-labelledby="stGuardT">
-    <h2 id="stGuardT">Three things the rebuild won't let through.</h2>
-    <p class="st-kind-sub">The same checks run on every page before launch, and on every change after. Try them.</p>
-    <div class="st-guards">
+    <div hidden id="stGuardHome">
+    <div class="st-guards" id="stGuards">
       <article class="st-g">
         <h3>A photo nobody can hear</h3>
         <p>A screen reader skips a picture with no description. Describe it and it can go live.</p>
@@ -1103,28 +1134,19 @@ body.in-story .top,body.in-story .app{display:none}
         </div>
       </article>
     </div>
+    </div>
   </section>
 
-  <section class="st-plan st-wrap">
+  <section class="st-plan st-wrap" id="stPlan">
     <h2>What it takes.</h2>
-    <div class="st-plan-g">
-      <div class="st-price-card">
-        <span class="st-k">Estimate</span>
-        <b class="st-price" id="stPrice"></b>
-        <span class="st-price-d" id="stPriceD"></span>
-        <div class="st-cta">
-          <button class="st-btn" id="stPdf" type="button">Save the plan as PDF</button>
-          <button class="st-btn st-ghost" id="stQr" type="button">Open on your phone</button>
-          <button class="st-btn st-ghost" id="stLink" type="button">Copy link</button>
-        </div>
-      </div>
-      <div>
-        <h3>What's included</h3>
-        <ul class="st-incl" id="stIncl"></ul>
-      </div>
-    </div>
+    <p class="st-lede">This plan: <b class="st-price" id="stPrice"></b></p>
     <div class="st-tiers-w"><table class="st-tiers" id="stTiers"></table></div>
-    <p class="st-tiers-n">Prices come from your rates in the studio. They are estimates until the scope is agreed.</p>
+    <p class="st-tiers-n">Estimates from your rates, until the scope is agreed.</p>
+    <div class="st-cta">
+      <button class="st-btn" id="stPdf" type="button">Save the plan as PDF</button>
+      <button class="st-btn st-ghost" id="stQr" type="button">Open on your phone</button>
+      <button class="st-btn st-ghost" id="stLink" type="button">Copy link</button>
+    </div>
   </section>
 
   <footer class="st-foot st-wrap">
@@ -3574,6 +3596,7 @@ function apply() {
   renderSpec();
   scheduleLiveLaws();
   renderTemplates();
+  renderPicks();
   renderStory();
 }
 const set = patch => { state = { ...state, ...patch }; apply(); };
@@ -4195,9 +4218,9 @@ function buildControls() {
   $('#groups').replaceChildren(...[...new Set(GROUPS.map(g => g[3]))].map(cat => {
     const d = document.createElement('details');
     d.className = 'cat';
-    d.open = true;
+    d.dataset.cat = cat;
     const sum = document.createElement('summary');
-    sum.textContent = cat;
+    sum.append(el('b', '', cat), el('span', 'cat-picks'));
     d.append(sum, ...GROUPS.filter(g => g[3] === cat).map(group));
     return d;
   }));
@@ -4219,6 +4242,14 @@ function renderSpec() {
     return d;
   }));
   return rows;
+}
+
+// Each closed group says what is picked in it, so nothing needs opening just to read it.
+function renderPicks() {
+  $$('#groups .cat').forEach(d => {
+    const picks = GROUPS.filter(g => g[3] === d.dataset.cat).map(([k, , opts]) => opts.find(o => o[0] === state[k])?.[1]).filter(Boolean);
+    $('.cat-picks', d).textContent = picks.join(' · ');
+  });
 }
 
 /* ---------- Pages & transitions ---------- */
@@ -5790,15 +5821,12 @@ const KIND_Q = {
   estate: 'Can a seller book a valuation in one go?', shop: 'Can a customer check delivery before they pay?',
   software: 'Can a buyer see the price without a sales call?', nursery: 'Can a parent book a visit around work?',
 };
+// "Showing" in the header: which kind of business the demo is, or the client's own site once read.
 function renderKinds() {
-  $('#stKinds').replaceChildren(...Object.entries(SAMPLES).map(([id, s]) => {
-    const b = el('button', 'st-kind-i');
-    b.type = 'button';
-    b.dataset.kind = id;
-    if (!state.site && state.sample === id) b.setAttribute('aria-current', 'true');
-    b.append(el('b', '', s.label), el('span', '', KIND_Q[id] || 'Can every customer find what they need?'));
-    return b;
-  }));
+  const sel = $('#stKind');
+  const opts = Object.entries(SAMPLES).map(([id, s]) => new Option(s.label, id, false, !state.site && state.sample === id));
+  if (state.site) opts.unshift(new Option('Their site: ' + state.site.host, '', true, true));
+  sel.replaceChildren(...opts);
 }
 
 function openStory() {
@@ -5824,7 +5852,7 @@ function renderStory() {
   if (!storyOn()) return;
   const s = currentSite(), host = state.site?.host || slug(state.brand) + '.com';
   $('#stQ').textContent = storyQuestion();
-  $('#stLede').textContent = `${state.brand}'s customers include people who see less, tap less precisely, or listen instead of look. Try the site their way. Then watch it rebuilt.`;
+  $('#stLede').textContent = `Try ${state.brand}'s site the way some of their customers have to. Then watch it rebuilt.`;
   $('#stDemoT').textContent = `${state.brand}, the way their customers meet it`;
   $$('.st-brand').forEach(e => { e.textContent = state.brand; });
   $$('.st-host').forEach(e => { e.textContent = host; });
@@ -5930,8 +5958,10 @@ async function tapTest() {
 }
 
 /* ---------- Evidence binder: the laws, tab by tab ---------- */
-const BINDER = [['Structure', 'st-t1'], ['Content', 'st-t2'], ['On screen', 'st-t3'], ['For a person to judge', 'st-t4']];
-let binderTab = 'Structure';
+// The first tab holds the three working checks; the rest list the laws by group.
+const TRY_TAB = 'Try the checks';
+const BINDER = [[TRY_TAB, 'st-t0'], ['Structure', 'st-t1'], ['Content', 'st-t2'], ['On screen', 'st-t3'], ['For a person to judge', 'st-t4']];
+let binderTab = TRY_TAB;
 function renderBinder() {
   const r = lawReport();
   $('#stTabs').replaceChildren(...BINDER.map(([g, cls], i) => {
@@ -5943,6 +5973,9 @@ function renderBinder() {
   }));
   const page = $('#stPage');
   page.className = 'st-page ' + BINDER.find(([g]) => g === binderTab)[1];
+  if (binderTab === TRY_TAB) { page.replaceChildren(el('h3', '', 'Three things the rebuild won\'t let through'), $('#stGuards')); return; }
+  // The checks keep their place (and their state) while another tab is open.
+  if ($('#stGuards').parentElement === page) $('#stGuardHome').append($('#stGuards'));
   page.replaceChildren(el('h3', '', binderTab), ...r.filter(l => l.group === binderTab).map(l => {
     const row = el('div', 'st-law st-' + l.status);
     row.append(el('span', 'st-chip', LAW_STATUS[l.status]), el('b', '', l.title), el('p', '', l.detail || (l.status === 'person' ? l.rebuild : l.good)));
@@ -5952,8 +5985,7 @@ function renderBinder() {
 
 /* ---------- The plan and price ---------- */
 function renderPlan(s) {
-  const { total, detail } = estimate();
-  $('#stPrice').textContent = total;
+  $('#stPrice').textContent = estimate().total;
   const tiers = estimateTiers(), rows = [['For', t => t.for], ['Pages', t => String(t.pages)], ['Extra features', t => String(t.features)], ['Price', t => t.price]];
   const head = el('tr');
   head.append(el('td'), ...tiers.map(t => { const h = el('th', t.pick ? 'st-pick' : '', t.name); h.scope = 'col'; if (t.pick) h.append(el('small', '', 'This plan')); return h; }));
@@ -5964,10 +5996,15 @@ function renderPlan(s) {
     tr.append(th, ...tiers.map(t => el('td', t.pick ? 'st-pick' : '', f(t))));
     return tr;
   }));
-  $('#stPriceD').textContent = detail;
-  const look = lookName(), picks = GROUPS.filter(([k, , opts]) => k !== 'sim' && state[k] !== opts[0][0]).map(([k, label, opts]) => `${label}: ${opts.find(o => o[0] === state[k])[1]}`);
-  $('#stIncl').replaceChildren(...[`${s.pages.length} pages, rebuilt from ${state.site ? 'your current content' : 'sample content'}`, `The ${look} look`, ...picks.slice(0, 6),
-    'Checked against 22 web page laws before launch'].map(t => el('li', '', t)));
+}
+
+// The header's step links follow the section in view.
+function wireSteps() {
+  const links = $$('.st-steps a');
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.toggleAttribute('aria-current', a.dataset.step === e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach(a => io.observe($('#' + a.dataset.step)));
 }
 
 /* ---------- Three working checks (laws L14, L18, L16) ---------- */
@@ -6008,12 +6045,8 @@ function wireStory() {
   $('#storyBtn').addEventListener('click', openStory);
   wireShowcase();
   $('#studioBtn').addEventListener('click', closeStory);
-  $('#stKinds').addEventListener('click', e => {
-    const b = e.target.closest('[data-kind]');
-    if (!b) return;
-    pickSample(b.dataset.kind);
-    $('#stQ').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
-  });
+  $('#stKind').addEventListener('change', e => { if (e.target.value) pickSample(e.target.value); });
+  wireSteps();
   // Their own address goes through the same reader as the studio; its messages show here too.
   $('#stCheck').addEventListener('submit', e => {
     e.preventDefault();
@@ -6038,12 +6071,11 @@ const SHOT_W = { desktop: 1280, phone: 390 };
 let shotKey = '';
 
 // One page of the rebuilt site at a real device width, scaled down to fit `width` pixels.
-// `look` shows the same site in another look (their brand colour, if chosen, carries over).
-function shotScreen(pageId, device, width, height, look = state.look) {
+function shotScreen(pageId, device, width, height) {
   const real = SHOT_W[device], k = width / real;
-  const style = afterStyle(), cls = style.cls, vars = look === state.look || state.useColor ? style.vars : {};
+  const { cls, vars } = afterStyle();
   const w = el('div', ['vpwrap', 'sh-wrap', ...cls].join(' '));
-  w.dataset.look = look;
+  w.dataset.look = state.look;
   Object.entries(vars).forEach(([p, v]) => w.style.setProperty(p, v));
   w.style.width = real + 'px';
   w.style.height = Math.round(height / k) + 'px';
@@ -6070,24 +6102,14 @@ function browser(pageId, width, height) {
   b.append(bar, shotScreen(pageId, 'desktop', width, height));
   return b;
 }
-function phone(pageId, width, height, look) {
+function phone(pageId, width, height) {
   const p = el('div', 'sh-phone');
-  p.append(shotScreen(pageId, 'phone', width, height, look));
+  p.append(shotScreen(pageId, 'phone', width, height));
   return p;
 }
 
 /* ---------- Shots: a grid of design-board compositions, like a portfolio page ----------
    Each is built from live copies of the rebuilt pages. Sizes are for a 360×270 card. */
-const DARK_LOOKS = new Set(['bold', 'glass']);
-// Moves a copied page so `sel` (a section in it) sits near the top of its screen; false if absent.
-function focusOn(screen, sel) {
-  const t = screen.querySelector('.pg ' + sel);
-  if (!t) return false;
-  const site = screen.querySelector('.site'), top = t.getBoundingClientRect().top - site.getBoundingClientRect().top;
-  const k = screen.getBoundingClientRect().width / screen.firstChild.offsetWidth;
-  site.style.transform = `translateY(${-Math.max(0, top / k - 40)}px)`;
-  return true;
-}
 // The page scrolls by itself inside the phone, down and back, like a screen recording.
 function autoScroll(screen) {
   const site = screen.querySelector('.site'), wrap = screen.firstChild;
@@ -6104,29 +6126,15 @@ function shot(cls, title, meta, ...parts) {
   return f;
 }
 function renderShots(s, ids, second, third) {
-  const alt = DARK_LOOKS.has(state.look) ? 'minimal' : 'glass';
-  const altName = LOOKS.find(l => l.id === alt).name;
-  const fan = [phone(ids[0], 118, 250), phone(second, 118, 250), phone(third, 118, 250)];
-  const laptop = browser(second, 300, 188);
-  const heroCrop = shotScreen('home', 'desktop', 360, 270);
-  const float = phone(third, 96, 200);
-  const detail = shotScreen('home', 'phone', 320, 220);
+  const name = id => (s.pages.find(p => p.id === id) || s.pages[0]).title.toLowerCase();
   const moving = phone('home', 112, 236);
-  const other = phone('home', 112, 236, alt);
-  const shots = [
-    shot('sh-fan', 'Three screens', 'Home and two pages, on a phone', ...fan),
-    shot('sh-dark', 'On a laptop', (s.pages.find(p => p.id === second) || s.pages[0]).title + ' page', laptop),
-    shot('sh-hero', 'First impression', 'The top of the home page, and the ' + (s.pages.find(p => p.id === third) || s.pages[0]).title.toLowerCase() + ' page', heroCrop, float),
-    shot('sh-detail', 'Up close', 'One section, at full size', detail),
+  $('#shShots').replaceChildren(
+    shot('sh-fan', 'Three screens', 'Home and two pages, on a phone', phone(ids[0], 118, 250), phone(second, 118, 250), phone(third, 118, 250)),
+    shot('sh-hero', 'First impression', `The top of the home page, and the ${name(third)} page`, shotScreen('home', 'desktop', 360, 270), phone(third, 96, 200)),
     shot('sh-move', 'In motion', 'The home page scrolling on a phone', moving),
-    shot('sh-alt', 'Another look', 'The same home page in ' + altName, other, phone('home', 112, 236)),
-  ];
-  $('#shShots').replaceChildren(...shots);
-  // Positions need the copies on the page first.
-  requestAnimationFrame(() => {
-    if (!focusOn(detail, '.bento') && !focusOn(detail, '.stats')) focusOn(detail, '.b-cards');
-    autoScroll(moving.querySelector('.sh-screen'));
-  });
+  );
+  // Its height is known once it is on the page.
+  requestAnimationFrame(() => autoScroll(moving.querySelector('.sh-screen')));
 }
 
 function renderShowcase() {
@@ -6213,6 +6221,7 @@ function wire() {
   wireRates();
   wireStory();
   wireTemplates();
+  wirePanelSteps();
   showLinkNote();
   $('#qrClose').addEventListener('click', () => $('#qrDlg').close());
 
@@ -6268,6 +6277,35 @@ function start(saved) {
 const hot = window.claude?.hot;
 hot?.snapshot(() => ({ ...state, shot: '' }));
 if (hot?.ready) hot.ready(start); else start(hot?.data ?? {});
+// The panel shows one step at a time: Client, Design, Present. Arrow keys move between the tabs.
+function showStep(name) {
+  $$('.steps [role=tab]').forEach(t => {
+    const on = t.dataset.tab === name;
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex = on ? 0 : -1;
+  });
+  $$('.panel [data-pane]').forEach(p => { p.hidden = p.dataset.pane !== name; });
+  $('.panel').scrollTop = 0;
+}
+function wirePanelSteps() {
+  const tabs = $$('.steps [role=tab]');
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => showStep(t.dataset.tab));
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      const n = tabs[(i + d + tabs.length) % tabs.length];
+      showStep(n.dataset.tab);
+      n.focus();
+    });
+  });
+  $$('[data-go-tab]').forEach(b => b.addEventListener('click', () => { showStep(b.dataset.goTab); $(`[data-tab=${b.dataset.goTab}]`).focus(); }));
+  // The More menu closes once something in it is used, or on a click elsewhere.
+  const more = $('.more');
+  more.addEventListener('click', e => { if (e.target.closest('.more-m button')) more.open = false; });
+  document.addEventListener('click', e => { if (!more.contains(e.target)) more.open = false; });
+}
+
 })();
 </script>
 </body>

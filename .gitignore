@@ -7,3 +7,6 @@
 !fonts/
 !fonts/*
 !laws.md
+!third-party/
+!third-party/agent-swarm-build/
+!third-party/agent-swarm-build/*

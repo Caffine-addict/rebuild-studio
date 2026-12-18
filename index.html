@@ -141,7 +141,7 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
 .vpwrap[data-look=brutal]{--s-bg:#ffd6e8;--s-ink:#111;--s-muted:#333;--s-card:#ffffff;--s-line:#111;--accent:#3b5bff;--on-accent:#fff;--head-bg:transparent;--head-ink:#111;--f-head:"Space Grotesk",system-ui,sans-serif;--f-body:"Space Grotesk",system-ui,sans-serif;--hw:700;--tt:none;--ls:-.02em;--r-def:4px;--bd:3px solid #111;--sh:6px 6px 0 #111;--btn-bd:3px solid #111;--btn-sh:4px 4px 0 #111;--hero:2.8rem;--em:normal;--ghost-bd:3px solid #111}
 .vpwrap[data-look=glass]{--s-bg:#0b1020;--s-img:radial-gradient(620px 320px at 85% 0%,rgba(110,231,200,.2),transparent 60%),radial-gradient(520px 320px at 0% 35%,rgba(120,120,255,.24),transparent 60%);--s-ink:#eef2ff;--s-muted:#a5b0d0;--s-card:rgba(255,255,255,.06);--s-line:rgba(255,255,255,.13);--accent:#6ee7c8;--on-accent:#07201a;--head-bg:transparent;--head-ink:#eef2ff;--f-head:"Sora",system-ui,sans-serif;--f-body:"Sora",system-ui,sans-serif;--hw:600;--tt:none;--ls:-.025em;--r-def:18px;--bd:1px solid rgba(255,255,255,.14);--sh:0 20px 50px -22px rgba(0,0,0,.7);--btn-bd:0;--btn-sh:none;--hero:2.6rem;--em:normal}
 
-.site{min-height:100%;display:flex;flex-direction:column;background-color:var(--s-bg);background-image:var(--s-img,none);color:var(--s-ink);font:15px/1.55 var(--f-body)}
+.site{min-height:100%;display:flex;flex-direction:column;background-color:var(--s-bg);background-image:var(--s-img,none);color:var(--s-ink);font:16px/1.6 var(--f-body)}
 .s-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;padding:14px 28px;background:var(--head-bg);color:var(--head-ink);border-bottom:1px solid var(--s-line)}
 .s-logo{display:flex;align-items:center;gap:9px;font:var(--hw) 1.05rem/1.1 var(--f-head);letter-spacing:var(--ls)}
 .mark{width:22px;height:22px;flex:none;border-radius:calc(var(--rr) * .5);background:var(--accent);box-shadow:inset -6px -6px 0 rgba(0,0,0,.15)}
@@ -428,6 +428,60 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
   .vpwrap.hero-banner .hero{padding:24px}
 }
 
+/* Client meeting tools */
+.meet-btns{display:flex;flex-wrap:wrap;gap:8px}
+.fld textarea{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:8px 10px;resize:vertical}
+.rates summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.rate-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.rate-grid label{display:grid;gap:4px;font-size:12px;color:var(--muted)}
+.rate-grid input{min-width:0;font:inherit;font-size:14px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.rate-grid input:invalid{border-color:#c4321f}
+.link-note{padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--ink)}
+.tour-cap{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:46;max-width:80%;padding:10px 18px;border-radius:999px;background:rgba(12,14,20,.82);color:#fff;font:600 15px/1.3 system-ui,sans-serif;letter-spacing:.01em;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.cmp{width:min(1400px,96vw);max-width:none;height:90vh;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--panel);color:var(--ink)}
+.cmp::backdrop{background:rgba(10,12,20,.55)}
+.cmp[open]{display:grid;grid-template-rows:auto 1fr;gap:12px}
+.cmp-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cmp-head h2{font-size:16px;margin:0}
+.cmp-l{font-weight:600}
+.cmp-r{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px}
+.cmp-r select{font:inherit;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.cmp-head .tb{margin-left:auto}
+.cmp-panes{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:0}
+.cmp-pane{height:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+/* Accessibility views */
+.vpwrap.sim-lowvision .vp{filter:blur(1.4px) contrast(.8)}
+.vpwrap.sim-colour .vp{filter:url(#cbDeut)}
+.sr-panel{position:absolute;top:0;right:0;bottom:0;z-index:24;width:min(340px,60%);overflow:auto;padding:16px;background:#0e1016;color:#e7e9ef;font:13px/1.5 ui-monospace,Menlo,monospace;box-shadow:-10px 0 30px rgba(0,0,0,.3)}
+.sr-panel h3{margin:0 0 10px;font:700 13px/1.2 system-ui;letter-spacing:.04em;text-transform:uppercase;color:#9fb4ff}
+.sr-panel ol{margin:0;padding-left:20px;display:grid;gap:4px}
+.sr-panel b{color:#9fb4ff;font-weight:600}
+/* Printable spec sheet: only thing shown when printing */
+.print-sheet{display:none}
+@media print{
+  body > :not(.print-sheet){display:none!important}
+  .print-sheet{display:block;color:#000;font:12pt/1.5 Georgia,serif;padding:10mm}
+  .print-sheet h1{font-size:22pt;margin:0 0 2mm}
+  .print-sheet h2{font-size:14pt;margin:8mm 0 2mm}
+  .print-sheet dl{display:grid;gap:1.5mm;margin:6mm 0}
+  .print-sheet dl div{display:grid;grid-template-columns:55mm 1fr;border-bottom:.3mm solid #ccc;padding-bottom:1mm}
+  .print-sheet dt{color:#555}
+  .print-sheet dd{margin:0}
+  .ps-date{color:#555;margin:0}
+  .ps-link{font:9pt/1.4 monospace;word-break:break-all}
+  .ps-qr svg{width:40mm;height:40mm}
+}
+/* Web laws report */
+.laws summary{cursor:pointer;font-size:14px;font-weight:600}
+.law-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.law{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px}
+.law-h{display:flex;gap:8px;align-items:baseline}
+.law p{margin:4px 0 0;color:var(--muted)}
+.law-s{flex:none;min-width:44px;text-align:center;font-size:11px;font-weight:700;padding:2px 6px;border-radius:999px;background:var(--chip)}
+.law-fixed .law-s{background:#d9efe4;color:#0f5132}
+.law-warn .law-s{background:#fbe3c8;color:#7a3e00}
+.law-person .law-s{background:#e2e6f3;color:#2a3560}
+
 </style>
 </head>
 <body>
@@ -442,6 +496,7 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
   <aside class="panel" aria-label="Build options">
     <section class="blk">
       <h2>Client</h2>
+      <p class="hint link-note" id="linkNote" role="status" hidden></p>
       <label class="fld"><span>Sample business (shown until you read their site)</span><select id="sampleIn"></select></label>
       <div class="fld">
         <label for="siteIn">Their current website</label>
@@ -469,6 +524,33 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
       <div class="spec-head"><h2>Build spec</h2><span><button class="tb sm" id="shareBtn" type="button">Copy share link</button> <button class="tb sm" id="copyBtn" type="button">Copy</button></span></div>
       <dl id="spec"></dl>
     </section>
+    <section class="blk">
+      <h2>Web laws</h2>
+      <p class="hint">Every site is checked against laws.md before it is rebuilt.</p>
+      <details class="laws">
+        <summary id="lawSum">Checking…</summary>
+        <ol class="law-list" id="lawList"></ol>
+      </details>
+    </section>
+    <section class="blk">
+      <h2>Client meeting</h2>
+      <div class="meet-btns">
+        <button class="tb sm" id="tourBtn" type="button">Play tour</button>
+        <button class="tb sm" id="cmpBtn" type="button">Compare looks</button>
+        <button class="tb sm" id="printBtn" type="button">Save as PDF</button>
+      </div>
+      <label class="fld"><span>Note to send with the link (optional)</span><textarea id="noteIn" rows="3" maxlength="500" placeholder="e.g. We prefer the Bold look but with round corners"></textarea></label>
+      <button class="tb sm" id="noteBtn" type="button">Copy link with note</button>
+      <details class="rates">
+        <summary>Your prices (used for the estimate, saved in this browser only)</summary>
+        <div class="rate-grid">
+          <label>Currency<input id="rateCur" maxlength="4"></label>
+          <label>Base site<input id="rateBase" type="number" min="0" step="50"></label>
+          <label>Each extra page<input id="ratePage" type="number" min="0" step="10"></label>
+          <label>Each extra feature<input id="rateFeat" type="number" min="0" step="10"></label>
+        </div>
+      </details>
+    </section>
   </aside>
 
   <section class="stage" id="stage">
@@ -490,6 +572,15 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
         <button class="tb" id="qrBtn" type="button">Open on phone</button>
       </div>
     </div>
+    <dialog class="cmp" id="cmpDlg" aria-labelledby="cmpTitle">
+      <div class="cmp-head">
+        <h2 id="cmpTitle">Compare looks</h2>
+        <span class="cmp-l" id="cmpLeft"></span>
+        <label class="cmp-r">against <select id="cmpLook"></select></label>
+        <button class="tb sm" id="cmpClose" type="button">Close</button>
+      </div>
+      <div class="cmp-panes" id="cmpPanes"></div>
+    </dialog>
     <dialog class="qr" id="qrDlg" aria-labelledby="qrTitle">
       <h2 id="qrTitle">Scan to open this demo on a phone</h2>
       <div id="qrBox"></div>
@@ -543,6 +634,11 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
     </div>
   </section>
 </main>
+<div class="print-sheet" id="printSheet" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Deuteranopia (red-green colour blindness) simulation for the accessibility view -->
+  <filter id="cbDeut"><feColorMatrix type="matrix" values="0.367 0.861 -0.228 0 0  0.280 0.673 0.047 0 0  -0.012 0.043 0.969 0 0  0 0 0 1 0"/></filter>
+</svg>
 
 <script>
 (() => {
@@ -2879,6 +2975,7 @@ const GROUPS = [
   ['success', 'After a form is sent', [['note', 'Notification'], ['tick', 'Check mark'], ['confetti', 'Confetti']], 'Behaviour'],
   ['cookie', 'Cookie notice', [['none', 'None'], ['bar', 'Bottom bar'], ['card', 'Corner card']], 'Extras'],
   ['chat', 'Chat', [['none', 'None'], ['bubble', 'Chat bubble'], ['ask', 'Ask bar']], 'Extras'],
+  ['sim', 'Accessibility view', [['none', 'Normal'], ['lowvision', 'Low vision'], ['colour', 'Colour blindness'], ['sr', 'Screen reader']], 'Accessibility'],
 ];
 // Groups shown as a class on the preview (e.g. "nav-side"); the rest drive behaviour in code.
 const CLASS_GROUPS = ['nav', 'hero', 'cards', 'buttons', 'forms', 'fonts', 'theme', 'scroll'];
@@ -2957,12 +3054,16 @@ function apply() {
   $$('[name=view]').forEach(r => { r.checked = r.value === state.view; });
   $$('[name=device]').forEach(r => { r.checked = r.value === state.device; });
   $('#stage').dataset.device = state.device;
+  setMode('sim', state.sim);
+  updateSR();
   renderSpec();
+  scheduleLiveLaws();
 }
 const set = patch => { state = { ...state, ...patch }; apply(); };
 
 // The preview shows the client's site once one is read, otherwise the sample business.
-const currentSite = () => state.site || SAMPLES[state.sample] || SAMPLE_SITE;
+// Every site goes through laws.md's checks first (laws.js); the checked copy is what renders.
+const currentSite = () => checked(state.site || SAMPLES[state.sample] || SAMPLES.physio).site;
 const sampleName = () => (SAMPLES[state.sample] || SAMPLE_SITE).name;
 let shown = null, INDEX = [];
 function renderCurrent() {
@@ -2972,6 +3073,8 @@ function renderCurrent() {
   renderSite(s);
   watchScroll();
   INDEX = buildIndex(s);
+  liveResults = {};
+  renderLaws();
   if (!s.pages.some(p => p.id === state.page)) state = { ...state, page: 'home' };
   $$('.pg').forEach(p => { p.hidden = p.dataset.pg !== state.page; });
   markNav();
@@ -3212,7 +3315,7 @@ const BLOCKS = {
     grid.style.setProperty('--cols', b.cols || (n === 4 || n > 6 ? 2 : Math.min(3, n)));
     b.items.forEach(it => {
       const c = el('div', 'card');
-      if (it.image) c.append(photo(it.image, '', 'card-img'));
+      if (it.image) c.append(photo(it.image, it.alt || '', 'card-img'));
       c.append(el('h3', '', it.title));
       if (it.text) c.append(el('p', '', it.text));
       grid.append(c);
@@ -3314,9 +3417,12 @@ function renderSite(site) {
     sec.dataset.pg = p.id;
     sec.hidden = i > 0;
     p.blocks.forEach(b => {
-      const part = el('div', 'b b-' + b.t);
-      part.append(...(BLOCKS[b.t]?.(b, site) || []).filter(Boolean));
-      sec.append(part);
+      // One odd block must not blank the whole page: it is skipped and the rest still show.
+      try {
+        const part = el('div', 'b b-' + b.t);
+        part.append(...(BLOCKS[b.t]?.(b, site) || []).filter(Boolean));
+        sec.append(part);
+      } catch (e) { console.error(`Skipped a ${b.t} block on ${p.title}`, e); }
     });
     return sec;
   }));
@@ -3567,7 +3673,9 @@ function renderSpec() {
     ['Client', state.brand], ...(state.site ? [['Current site', state.site.host]] : []), ['Look', lookName()],
     ...GROUPS.map(([k, label, opts]) => [label, opts.find(o => o[0] === state[k])[1]]),
     ['Brand colour', state.useColor ? state.color : 'From the look'],
-  ];
+    ['Estimate', (({ total, detail }) => `${total} (${detail})`)(estimate())],
+    ['Web laws', lawSummary()],
+  ].filter(([k]) => k !== 'Accessibility view');
   $('#spec').replaceChildren(...rows.map(([k, v]) => {
     const d = document.createElement('div');
     d.className = 'kv';
@@ -3581,14 +3689,14 @@ function renderSpec() {
 /* ---------- Pages & transitions ---------- */
 function markNav() { $$('.s-nav a').forEach(a => { if (a.dataset.page === state.page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
 async function go(page, instant) {
-  if (page === state.page) return;
+  if (page === state.page || !$$('.pg').some(p => p.dataset.pg === page)) return;
   const cur = $(`.pg[data-pg="${state.page}"]`);
   state = { ...state, page };
   markNav();
-  const show = () => { $$('.pg').forEach(p => { p.hidden = p.dataset.pg !== page; }); vp.scrollTop = 0; };
+  const show = () => { $$('.pg').forEach(p => { p.hidden = p.dataset.pg !== page; }); vp.scrollTop = 0; updateSR(); scheduleLiveLaws(); };
   if (instant || reduced()) return show();
   const [out, inn] = TRANS[state.trans];
-  try { await cur.animate(out, { duration: 200, easing: 'ease-in' }).finished; } catch (e) { /* interrupted: continue */ }
+  if (cur) try { await cur.animate(out, { duration: 200, easing: 'ease-in' }).finished; } catch (e) { /* interrupted: continue */ }
   show();
   $(`.pg[data-pg="${page}"]`).animate(inn, { duration: 340, easing: 'cubic-bezier(.2,.8,.2,1)' });
 }
@@ -3998,7 +4106,8 @@ async function playReveal() {
     set({ view: 'before' });
     go('home', true);
     vp.scrollTop = 0;
-    await sleep(document.body.classList.contains('presenting') ? 1600 : 700);
+    const until = performance.now() + (document.body.classList.contains('presenting') ? 1600 : 700);
+    while (!stopSwarm && performance.now() < until) await sleep(50);
     if (stopSwarm) return;
     if (reduced() && state.reveal !== 'slider') {
       set({ view: 'after' });
@@ -4163,6 +4272,227 @@ function onOption(name) {
   if (name === 'reveal') $('#swBtn').textContent = revealLabel();
 }
 
+/* ---------- Client meeting tools: guided tour, compare looks, accessibility views ---------- */
+
+// Guided tour: a captioned walk through the rebuild. Stops on Esc, the button, or leaving present mode.
+let touring = false;
+function caption(text) {
+  let cap = $('.tour-cap', wrap);
+  if (!text) return cap?.remove();
+  if (!cap) { cap = el('div', 'tour-cap'); cap.setAttribute('aria-live', 'polite'); wrap.append(cap); }
+  cap.textContent = text;
+}
+const tourWait = async ms => { const end = performance.now() + ms; while (touring && performance.now() < end) await sleep(80); return touring; };
+async function smoothScroll(to, ms) {
+  if (reduced()) { vp.scrollTop = to; return; }
+  const from = vp.scrollTop, t0 = performance.now();
+  while (touring) {
+    const k = clamp((performance.now() - t0) / ms);
+    vp.scrollTop = from + (to - from) * ease(k);
+    if (k >= 1) break;
+    await sleep(16);
+  }
+}
+async function playTour() {
+  if (touring) return stopTour();
+  if (busy) return;
+  touring = true;
+  $('#tourBtn').textContent = 'Stop tour';
+  try {
+    caption(`${state.brand} today`);
+    set({ view: 'before' });
+    go('home', true);
+    if (!await tourWait(2200)) return;
+    caption(`Rebuilt: ${lookName()}`);
+    await playReveal();
+    if (!touring) return;
+    const site_ = currentSite();
+    for (const p of site_.pages.slice(0, 5)) {
+      caption(p.title === 'Home' ? 'The new home page' : p.title);
+      await go(p.id);
+      if (!await tourWait(900)) return;
+      await smoothScroll(Math.max(0, vp.scrollHeight - vp.clientHeight), 2200);
+      if (!await tourWait(500)) return;
+      await smoothScroll(0, 700);
+    }
+    const term = INDEX.find(e => e[2] !== 'home')?.[0] || INDEX[0]?.[0] || '';
+    if (term) {
+      caption('Search');
+      await go('home', true);
+      if (state.search === 'palette' || state.search === 'overlay') openLayer();
+      const inp = state.search === 'palette' || state.search === 'overlay' ? $('#sxIn2') : $('#sxIn');
+      if (inp === $('#sxIn')) { $('#sxBar').classList.add('open'); inp.focus({ preventScroll: true }); }
+      for (const ch of term.slice(0, 14)) { if (!touring) return; inp.value += ch; inp.dispatchEvent(new Event('input')); await sleep(90); }
+      if (!await tourWait(1600)) return;
+      closeSearch();
+    }
+    const formPage = site_.pages.find(p => p.blocks.some(b => b.t === 'form'));
+    if (formPage) {
+      caption('Booking and enquiries');
+      await go(formPage.id);
+      if (!await tourWait(700)) return;
+      const f = $(`.pg[data-pg="${formPage.id}"] [data-form]`);
+      const first = f?.querySelector('input');
+      if (first) { for (const ch of 'Alex') { first.value += ch; await sleep(110); } }
+      if (!await tourWait(500)) return;
+      if (f) formSent(f);
+      if (!await tourWait(2600)) return;
+      if (first) first.value = '';
+    }
+    caption(`That's the new ${state.brand}`);
+    await go('home');
+    await tourWait(2600);
+  } finally {
+    stopTour();
+  }
+}
+function stopTour() {
+  touring = false;
+  stopSwarm = true;
+  caption('');
+  $('#tourBtn').textContent = 'Play tour';
+}
+
+// Compare looks: the current preview cloned twice, each pane with its own look.
+function openCompare() {
+  const dlg = $('#cmpDlg');
+  const sel = $('#cmpLook');
+  if (!sel.options.length) sel.replaceChildren(...LOOKS.map(l => new Option(l.name, l.id)));
+  sel.value = LOOKS.find(l => l.id !== state.look).id;
+  const pane = look => {
+    const w = el('div', wrap.className.replace(/\bswarming\b/, '') + ' cmp-pane');
+    w.setAttribute('style', wrap.getAttribute('style') || '');
+    w.dataset.look = look;
+    const v = el('div', 'vp');
+    const copy = site.cloneNode(true);
+    copy.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+    v.append(copy);
+    w.append(v);
+    w.inert = true;
+    return w;
+  };
+  const draw = () => $('#cmpPanes').replaceChildren(pane(state.look), pane(sel.value));
+  sel.onchange = draw;
+  $('#cmpLeft').textContent = lookName();
+  draw();
+  dlg.showModal();
+}
+
+// Screen reader view: what a screen reader would announce on this page, in order.
+function srLines() {
+  const out = [];
+  const label = e => e.getAttribute('aria-label') || e.closest('label')?.childNodes[0]?.textContent?.trim() || e.placeholder || '';
+  const walk = root => {
+    for (const e of root.children) {
+      if (e.hidden || e.closest('[hidden]') || getComputedStyle(e).display === 'none') continue;
+      const tag = e.tagName;
+      const text = e.textContent.replace(/\s+/g, ' ').trim().slice(0, 140);
+      if (tag === 'NAV') { out.push(['navigation', e.getAttribute('aria-label') || '']); walk(e); continue; }
+      if (/^H[1-6]$/.test(tag)) { out.push([`heading level ${tag[1]}`, text]); continue; }
+      if (tag === 'A') { out.push(['link', text]); continue; }
+      if (tag === 'BUTTON') { out.push(['button', e.getAttribute('aria-label') || text]); continue; }
+      if (tag === 'INPUT') { out.push(['edit text', label(e)]); continue; }
+      if (tag === 'SELECT') { out.push(['pop-up button', label(e) + ', ' + (e.value || '')]); continue; }
+      if (tag === 'IMG') { if (e.alt) out.push(['image', e.alt]); else out.push(['image', '(no description)']); continue; }
+      if (tag === 'P' || tag === 'DD' || tag === 'BLOCKQUOTE' || tag === 'SUMMARY') { if (text) out.push(['text', text]); continue; }
+      walk(e);
+    }
+  };
+  walk(site);
+  return out;
+}
+function updateSR() {
+  $('.sr-panel', wrap)?.remove();
+  if (state.sim !== 'sr') return;
+  const panel = el('aside', 'sr-panel');
+  panel.setAttribute('aria-label', 'Screen reader transcript');
+  panel.append(el('h3', '', 'What a screen reader says'));
+  const ol = el('ol');
+  srLines().forEach(([role, text]) => { const li = el('li'); li.append(el('b', '', role), ' ' + text); ol.append(li); });
+  panel.append(ol);
+  wrap.append(panel);
+}
+
+/* ---------- Price estimate, client note, printable spec ---------- */
+
+// Your prices live only in this browser (localStorage). Defaults are placeholders to edit.
+const RATES_KEY = 'rebuild-studio-rates';
+const DEFAULT_RATES = { currency: '£', base: 1500, page: 150, feature: 120 };
+function loadRates() {
+  try {
+    const r = JSON.parse(localStorage.getItem(RATES_KEY) || '{}');
+    const num = (v, d) => Number.isFinite(+v) && +v >= 0 && +v <= 1e7 ? +v : d;
+    return { currency: typeof r.currency === 'string' ? r.currency.slice(0, 4) : DEFAULT_RATES.currency,
+      base: num(r.base, DEFAULT_RATES.base), page: num(r.page, DEFAULT_RATES.page), feature: num(r.feature, DEFAULT_RATES.feature) };
+  } catch (e) {
+    return { ...DEFAULT_RATES };
+  }
+}
+let rates = loadRates();
+function saveRates(patch) {
+  rates = { ...rates, ...patch };
+  try { localStorage.setItem(RATES_KEY, JSON.stringify(rates)); } catch (e) { console.warn('Could not save prices in this browser', e); }
+  renderSpec();
+}
+// Extra features: behaviour and extras picked beyond the defaults (look and layout are part of the base).
+function featureCount() {
+  return GROUPS.filter(([k, , opts, cat]) => (cat === 'Behaviour' || cat === 'Extras') && state[k] !== opts[0][0]).length;
+}
+function estimate() {
+  const pages = currentSite().pages.length;
+  const extraPages = Math.max(0, pages - 3), features = featureCount();
+  const total = rates.base + extraPages * rates.page + features * rates.feature;
+  const money = n => rates.currency + n.toLocaleString('en-GB');
+  return { total: money(total), detail: `base ${money(rates.base)} + ${extraPages} extra page${extraPages === 1 ? '' : 's'} + ${features} feature${features === 1 ? '' : 's'}` };
+}
+function wireRates() {
+  $('#rateCur').value = rates.currency;
+  $('#rateBase').value = rates.base;
+  $('#ratePage').value = rates.page;
+  $('#rateFeat').value = rates.feature;
+  $('#rateCur').addEventListener('input', e => saveRates({ currency: e.target.value.slice(0, 4) }));
+  [['#rateBase', 'base'], ['#ratePage', 'page'], ['#rateFeat', 'feature']].forEach(([id, key]) => {
+    $(id).addEventListener('input', e => {
+      const v = +e.target.value;
+      e.target.setCustomValidity(Number.isFinite(v) && v >= 0 && v <= 1e7 ? '' : 'Enter a number from 0 to 10,000,000');
+      if (e.target.checkValidity()) saveRates({ [key]: v });
+    });
+  });
+}
+
+// Client note: travels inside the share link, shown to whoever opens it.
+async function copyNoteLink() {
+  const note = $('#noteIn').value.trim().slice(0, 500);
+  const url = shareUrl() + (note ? (shareUrl().includes('?') ? '&' : '?') + 'note=' + encodeURIComponent(note) : '');
+  const btn = $('#noteBtn');
+  try { await navigator.clipboard.writeText(url); btn.textContent = 'Link copied'; } catch (e) { window.prompt('Copy this link:', url); }
+  setTimeout(() => { btn.textContent = 'Copy link with note'; }, 1800);
+}
+function showLinkNote() {
+  const note = cleanText(new URLSearchParams(location.search).get('note'), 500);
+  if (!note) return;
+  const box = $('#linkNote');
+  box.replaceChildren(el('b', '', 'Note from the link: '), note);
+  box.hidden = false;
+}
+
+// Printable spec: a plain sheet with the picks, estimate, link and QR code. "Save as PDF" in the print dialog.
+function printSpec() {
+  const sheet = $('#printSheet');
+  const rows = renderSpec();
+  const url = shareUrl();
+  const qr = qrcode(0, 'M');
+  qr.addData(url);
+  qr.make();
+  const dl = el('dl');
+  rows.forEach(([k, v]) => { const d = el('div'); d.append(el('dt', '', k), el('dd', '', v)); dl.append(d); });
+  const qrBox = el('div', 'ps-qr');
+  qrBox.innerHTML = qr.createSvgTag({ cellSize: 3, margin: 1, scalable: true });
+  sheet.replaceChildren(el('h1', '', `${state.brand}: website plan`), el('p', 'ps-date', new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })),
+    dl, el('h2', '', 'See it live'), el('p', 'ps-link', url), qrBox);
+  window.print();
+}
+
 /* ---------- Present mode ---------- */
 function present(on) {
   document.body.classList.toggle('presenting', on);
@@ -4170,9 +4500,9 @@ function present(on) {
   if (on) {
     const p = $('#stage').requestFullscreen?.();
     if (p) p.catch(() => {});
-    playReveal();
+    playTour();
   } else {
-    stopSwarm = true;
+    stopTour();
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   }
 }
@@ -4245,6 +4575,9 @@ async function readMeta(href) {
 async function readText(href) {
   const body = await getJson(JINA + href, { headers: { Accept: 'application/json', 'X-Engine': 'browser', 'X-With-Links-Summary': 'true' } }, 'The page reader');
   const d = body.data || {};
+  // A reply without page text is treated as a failed read, so a good site is never swapped for an empty one.
+  const hasText = typeof d.content === 'string' && d.content.trim();
+  if ((d.content != null && typeof d.content !== 'string') || (!hasText && !(typeof d.title === 'string' && d.title.trim()))) throw new ReadError('nothing readable came back');
   const links = d.links && typeof d.links === 'object' ? (Array.isArray(d.links) ? d.links.map(l => [l.text || l[0], l.href || l[1]]) : Object.entries(d.links)) : [];
   return { md: String(d.content || ''), title: cleanText(d.title, 90), description: cleanText(d.description, 200), links };
 }
@@ -4256,23 +4589,27 @@ function siteSay(text, err) { const m = $('#siteMsg'); m.textContent = text; m.c
 const DEFAULT_SITE_HINT = 'Reads their pages, logo, colour and a screenshot, then rebuilds their content in the look you pick.';
 
 // keep: name/colour from a share link, which win over what the site says.
+// Each read gets a number; a newer read, a sample pick or Back to sample cancels the older one.
+let readSeq = 0;
 async function readSite(raw, keep = {}) {
+  const my = ++readSeq;
+  const say = (m, err) => { if (my === readSeq) siteSay(m, err); };
   const href = normalizeSite(raw);
-  if (!href) return siteSay('Enter a web address, like theirbusiness.com.', true);
+  if (!href) return say('Enter a web address, like theirbusiness.com.', true);
   const host = new URL(href).hostname.replace(/^www\./, '');
   const btn = $('#siteBtn');
   btn.disabled = true;
-  siteSay(`Reading ${host}. This can take up to a minute.`);
+  say(`Reading ${host}. This can take up to a minute.`);
   try {
     const [metaR, homeR] = await Promise.allSettled([readMeta(href), readText(href)]);
     const meta = metaR.status === 'fulfilled' ? metaR.value : null;
     const home = homeR.status === 'fulfilled' ? homeR.value : null;
-    if (!meta && !home) {
+    if (!home && !meta?.title && !meta?.description) {
       const why = [metaR.reason, homeR.reason].find(r => r instanceof ReadError);
       if (why) throw new ReadError(`Couldn't read ${host} (${why.message}). Try again later, or upload a screenshot instead.`);
       throw homeR.reason;
     }
-    siteSay(`Reading ${host}: found the home page, now reading their other pages.`);
+    say(`Reading ${host}: found the home page, now reading their other pages.`);
     const picks = home ? pickPages(home.links, href) : [];
     const subs = (await Promise.allSettled(picks.map(p => readText(p.href))))
       .map((r, i) => r.status === 'fulfilled' && r.value.md.length > 80 ? { title: picks[i].title, md: r.value.md } : null).filter(Boolean);
@@ -4282,6 +4619,7 @@ async function readSite(raw, keep = {}) {
     const name = cleanText(meta?.publisher, 32) || (fromTitle && !/^(landing ?page|home ?page|home|start|index|welcome)$/i.test(fromTitle) ? fromTitle : fromHost);
     const site = buildSiteModel([{ md: home?.md || metaAsMarkdown(meta) }, ...subs], home?.links || [],
       { name, host, title: home?.title || cleanText(meta?.title, 90), description: home?.description || cleanText(meta?.description, 200) });
+    if (my !== readSeq) return;
     const logo = safeHttp(meta?.logo?.url);
     const shotUrl = safeHttp(meta?.screenshot?.url);
     let gotShot = false;
@@ -4289,29 +4627,351 @@ async function readSite(raw, keep = {}) {
       try { const img = await fetch(shotUrl); if (img.ok) { await useShot(await img.blob()); gotShot = !!state.shot; } }
       catch (e) { console.warn('Screenshot download failed', e); }
     }
+    if (my !== readSeq) return;
+    // A tour, reveal or comparison of the old site stops before the new one goes in.
+    stopTour();
+    stopSwarm = true;
+    if ($('#cmpDlg').open) $('#cmpDlg').close();
     const color = keep.color || pickColor(meta?.logo?.palette || [], meta?.image?.palette || []);
     set({ site: { ...site, logo }, brand: keep.brand || name, page: 'home', ...(color ? { color, useColor: true } : {}) });
     syncInputs();
-    const pages = site.pages.length - 1;
-    siteSay(`Rebuilt ${host}: home plus ${pages} page${pages === 1 ? '' : 's'}.` +
+    const pages = currentSite().pages.length - 1;
+    const res = Object.values(checked(state.site).results), fixed = res.filter(r => r.status === 'fixed').length, warn = res.filter(r => r.status === 'warn').length;
+    say(`Rebuilt ${host}: home plus ${pages} page${pages === 1 ? '' : 's'}. Web laws: ${fixed} fixed, ${warn} to check.` +
       (gotShot ? ' Their real site is the Before view.' : ' No screenshot came back, so Before shows their content in a dated style.') +
       (home ? '' : ' Only headings could be read, so some sections are thin.'));
   } catch (e) {
-    siteSay(e.name === 'TimeoutError' ? 'That site took too long to answer. Try again, or upload a screenshot instead.'
+    if (my !== readSeq) return;
+    say(e.name === 'TimeoutError' ? 'That site took too long to answer. Try again, or upload a screenshot instead.'
       : e instanceof ReadError ? e.message
       : e instanceof TypeError ? 'Couldn\'t reach the site readers. Check your internet connection and try again.'
       : `Something went wrong reading that site (${cleanText(e.message, 80)}).`, true);
     if (!(e instanceof ReadError || e instanceof TypeError || e.name === 'TimeoutError')) console.error(e);
   } finally {
-    btn.disabled = false;
+    if (my === readSeq) btn.disabled = false;
   }
 }
 function clearSite() {
+  readSeq++;
+  $('#siteBtn').disabled = false;
   clearShot();
   set({ site: null, brand: sampleName(), useColor: false, page: 'home' });
   $('#siteIn').value = '';
   syncInputs();
   siteSay(DEFAULT_SITE_HINT);
+}
+
+/* ---------- Web page laws: every site is made safe, then checked against laws.md, before it renders ----------
+   The law titles and texts come from laws.md (build.py puts them here). Each law that is not for a
+   person to judge has a check below with the same id; build.py stops if the two lists disagree.
+   Checks never change the site they are given: they return a new copy. */
+const LAWS = [{"id": "L01", "title": "One clear main heading", "good": "Every page opens with one heading that says what the business does, in under 80 characters.", "bad": "No heading, a logo as the only heading, or a slogan that says nothing (\"Welcome\").", "mode": "fixes", "rebuild": "an empty heading becomes the business name; a long one is cut at a word."}, {"id": "L02", "title": "One obvious next step", "good": "The home page has one main button (\"Book a session\", \"Order online\") that goes somewhere real.", "bad": "No button, or five equal buttons competing for attention.", "mode": "fixes", "rebuild": "a missing or broken main button is pointed at the contact page; extra buttons beyond two are dropped."}, {"id": "L03", "title": "Short navigation", "good": "Seven menu items or fewer, so the whole menu can be taken in at once.", "bad": "Long menus with every page listed, which slow every choice.", "mode": "fixes", "rebuild": "keeps the home page, the first five pages and the contact page."}, {"id": "L04", "title": "Clear, unique page names", "good": "Short menu labels (under 24 characters) that each name a different page.", "bad": "Two \"Services\" items, \"Click here\", or a whole sentence in the menu.", "mode": "fixes", "rebuild": "long labels are cut at a word and repeats are numbered."}, {"id": "L05", "title": "Contact is one click away", "good": "A contact page with a short form, reachable from the menu on every page.", "bad": "Contact details buried in the footer of one page, or missing.", "mode": "fixes", "rebuild": "adds a Contact page with an enquiry form when none exists."}, {"id": "L06", "title": "No dead ends", "good": "Every button and link goes to a page that exists.", "bad": "Buttons that do nothing, or point at a page that was removed.", "mode": "fixes", "rebuild": "broken buttons are pointed at the contact page."}, {"id": "L07", "title": "Short paragraphs", "good": "Paragraphs of 80 words or fewer, so people can scan.", "bad": "Walls of text copied from a brochure.", "mode": "fixes", "rebuild": "long paragraphs are split at sentence ends."}, {"id": "L08", "title": "Headings that say something", "good": "Each section has its own heading, under 70 characters, never repeated on the same page.", "bad": "Empty headings, the same heading twice, or a paragraph set as a heading.", "mode": "fixes", "rebuild": "repeats are removed and long headings are cut at a word."}, {"id": "L09", "title": "A few choices at a time", "good": "Up to 9 cards, 12 prices, 10 questions or 12 photos in one section.", "bad": "Forty service tiles in one grid.", "mode": "fixes", "rebuild": "trims long lists to those limits and says what was left out."}, {"id": "L10", "title": "No empty or placeholder sections", "good": "Every section has real content.", "bad": "\"Lorem ipsum\", \"Coming soon\", \"Under construction\", empty grids.", "mode": "fixes", "rebuild": "removes empty sections and placeholder text."}, {"id": "L11", "title": "No repeated content", "good": "Each piece of text appears once per page.", "bad": "The same paragraph or card shown twice (common when a page is read twice by a carousel).", "mode": "fixes", "rebuild": "drops the second copy."}, {"id": "L12", "title": "Calm, plain text", "good": "Sentence case and plain words.", "bad": "WHOLE SENTENCES IN CAPITALS, or \"Book now!!!\".", "mode": "fixes", "rebuild": "capital-letter sentences become sentence case; repeated ! and ? are reduced to one."}, {"id": "L13", "title": "Short forms with labels", "good": "Five fields or fewer, each with a visible label, and a button that says what happens (\"Request booking\").", "bad": "Long forms, placeholder-only fields, and a button that just says \"Submit\".", "mode": "fixes", "rebuild": "keeps the first five fields, labels any unlabelled field, and renames vague buttons."}, {"id": "L14", "title": "Pictures are described", "good": "Pictures that carry meaning have alt text; decorative ones are marked as decorative.", "bad": "Product photos with no description for screen reader users.", "mode": "fixes", "rebuild": "card photos take the card's title as their description; hero and gallery photos are marked decorative."}, {"id": "L15", "title": "Proof that builds trust", "good": "Real reviews, a real address or phone number, opening hours.", "bad": "No way to tell the business is real.", "mode": "checks", "rebuild": "reports when none were found. It never invents reviews or details."}, {"id": "L16", "title": "Readable contrast", "good": "Body text and button text at least 4.5 to 1 against their background.", "bad": "Light grey on white, or white text on a pale brand colour.", "mode": "live", "rebuild": "measures the body text and main button in the current look and colour."}, {"id": "L17", "title": "Readable text size", "good": "Body text at 16px or more on a computer (15px or more on a phone), with lines of no more than about 85 characters.", "bad": "12px grey text in lines that run the full width of a wide screen.", "mode": "live", "rebuild": "measures the body text size and line length."}, {"id": "L18", "title": "Big enough tap targets", "good": "Buttons and menu links at least 24 by 24 pixels (44 on a phone is better).", "bad": "Tiny links squeezed together that are easy to miss.", "mode": "live", "rebuild": "measures every visible button and menu link."}, {"id": "L19", "title": "No sideways scrolling", "good": "The page fits the screen width on phones, tablets and computers.", "bad": "A page that has to be dragged sideways to read.", "mode": "live", "rebuild": "checks the page width on the current device."}, {"id": "L20", "title": "Fast to load", "good": "Main content visible within 2.5 seconds, reacts to taps within 0.2 seconds, nothing jumps around while loading.", "bad": "Huge images, slow scripts, adverts that push the text down.", "mode": "person", "rebuild": "confirm with Google PageSpeed on the finished site. Rebuilt pages already shrink photos to 1200px WebP."}, {"id": "L21", "title": "Looks like what people expect", "good": "Logo top left, menu at the top, contact in the footer, the familiar patterns of the client's industry.", "bad": "Novel layouts that make visitors relearn how a website works.", "mode": "person", "rebuild": "the looks follow these patterns; check any custom changes."}, {"id": "L22", "title": "Honest and legal", "good": "A privacy notice, cookie choice where required, real prices and real photos.", "bad": "Hidden fees, fake urgency, stock photos passed off as the team.", "mode": "person", "rebuild": "confirm with the client before launch."}];
+
+// Size caps that keep a strange or huge page from breaking the preview.
+const CAP = { pages: 12, blocks: 40, items: 40, paras: 30, short: 120, long: 1200 };
+const BLOCK_TYPES = new Set(['hero', 'intro', 'cards', 'prices', 'faq', 'quotes', 'gallery', 'text', 'contact', 'form', 'note']);
+const txt = (v, max = CAP.short) => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : '';
+const link = v => { try { const u = new URL(v); return /^https?:$/.test(u.protocol) ? u.href : ''; } catch (e) { return ''; } };
+const list = (v, max = CAP.items) => Array.isArray(v) ? v.slice(0, max) : [];
+const pair = v => Array.isArray(v) ? [txt(v[0], 40), txt(v[1], 200)] : null;
+
+function safeBlock(b) {
+  if (!b || !BLOCK_TYPES.has(b.t)) return null;
+  const base = { t: b.t, title: txt(b.title, 200), ...(b.hideTitle ? { hideTitle: true } : {}) };
+  const item = f => list(b.items).filter(i => i && typeof i === 'object').map(f);
+  switch (b.t) {
+    case 'hero': return { ...base, text: txt(b.text, 600), image: link(b.image),
+      ctas: list(b.ctas, 4).filter(Boolean).map(c => ({ label: txt(c.label, 40), go: txt(c.go, 40) })).filter(c => c.label),
+      ...(b.aside && typeof b.aside === 'object' ? { aside: { title: txt(b.aside.title), rows: list(b.aside.rows, 6).map(pair).filter(Boolean), note: txt(b.aside.note) } } : {}) };
+    case 'intro': case 'note': return { ...base, text: txt(b.text, CAP.long) };
+    case 'cards': return { ...base, cols: Number.isInteger(b.cols) ? Math.min(4, Math.max(1, b.cols)) : undefined,
+      items: item(i => ({ title: txt(i.title), text: txt(i.text, 600), image: link(i.image), alt: txt(i.alt) })) };
+    case 'prices': return { ...base, items: item(i => ({ name: txt(i.name), note: txt(i.note), price: txt(i.price, 40) })) };
+    case 'faq': return { ...base, items: item(i => ({ q: txt(i.q, 200), a: txt(i.a, CAP.long) })) };
+    case 'quotes': return { ...base, items: item(i => ({ text: txt(i.text, 600), by: txt(i.by, 80) })) };
+    case 'gallery': return { ...base, images: list(b.images).map(link).filter(Boolean) };
+    case 'text': return { ...base, paras: list(b.paras, CAP.paras).map(p => txt(p, 3000)).filter(Boolean), image: link(b.image) };
+    case 'contact': return { ...base, lines: list(b.lines, 8).map(pair).filter(Boolean) };
+    case 'form': return { ...base, button: txt(b.button, 40), fields: list(b.fields, 12).filter(f => f && typeof f === 'object').map(f => ({
+      label: txt(f.label, 60), placeholder: txt(f.placeholder, 60), ...(f.name ? { name: true } : {}),
+      ...(f.options === 'services' ? { options: 'services' } : Array.isArray(f.options) ? { options: list(f.options, 20).map(o => txt(o, 60)).filter(Boolean) } : {}) })) };
+  }
+}
+
+// Stable loading: whatever comes in (a parsed client page, a sample, a shared link) leaves as a well-formed site.
+function makeSafe(raw) {
+  const src = raw && typeof raw === 'object' ? raw : {};
+  const used = new Set();
+  const pages = list(src.pages, CAP.pages).filter(p => p && typeof p === 'object').map((p, i) => {
+    let id = i === 0 ? 'home' : (txt(p.id, 40).toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, '') || 'page');
+    while (used.has(id)) id += '-2';
+    used.add(id);
+    return { id, title: txt(p.title, 60) || (i === 0 ? 'Home' : 'Page'), blocks: list(p.blocks, CAP.blocks).map(safeBlock).filter(Boolean) };
+  });
+  const name = txt(src.name, 60) || 'Your business';
+  return {
+    name, host: txt(src.host, 120), logo: link(src.logo), footer: txt(src.footer, 200), label: txt(src.label, 40),
+    extraSearch: list(src.extraSearch).filter(Array.isArray).map(([a, b, c]) => [txt(a), txt(b), txt(c, 40)]),
+    pages: pages.length ? pages : [{ id: 'home', title: 'Home', blocks: [] }],
+  };
+}
+
+/* ---------- Helpers for the checks ---------- */
+const mapPages = (s, f) => ({ ...s, pages: s.pages.map(f) });
+const mapBlocks = (s, f) => mapPages(s, p => ({ ...p, blocks: p.blocks.flatMap(b => f(b, p)) }));
+const cutWords = (t, max) => t.length <= max ? t : t.slice(0, max + 1).replace(/\s+\S*$/, '').replace(/[\s,;:–—-]+$/, '') + '…';
+const contactId = s => (s.pages.find(p => p.blocks.some(b => b.t === 'form')) || s.pages.find(p => p.blocks.some(b => b.t === 'contact')) || s.pages[0]).id;
+// Every text field, for checks that rewrite wording. Ids, links and page targets are left alone.
+const KEEP = new Set(['t', 'id', 'go', 'image', 'images', 'logo', 'host', 'options']);
+function mapStrings(v, f, key) {
+  if (KEEP.has(key)) return v;
+  if (typeof v === 'string') return f(v);
+  if (Array.isArray(v)) return v.map(x => mapStrings(x, f));
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, mapStrings(x, f, k)]));
+  return v;
+}
+function splitPara(p, max = 80) {
+  if (words(p) <= max) return [p];
+  const out = [];
+  let cur = '';
+  for (const s of p.match(/[^.!?]+[.!?]+["”’)]*\s*|[^.!?]+$/g) || [p]) {
+    if (cur && words(cur + s) > max) { out.push(cur.trim()); cur = ''; }
+    cur += s;
+  }
+  return [...out, cur.trim()].filter(Boolean);
+}
+const PLACEHOLDER = /lorem ipsum|coming soon|under construction|placeholder text|sample text/i;
+const LIMITS = { cards: 9, prices: 12, faq: 10, quotes: 6, gallery: 12 };
+const hasContent = b => ({
+  cards: () => b.items.length, prices: () => b.items.length, faq: () => b.items.length, quotes: () => b.items.length,
+  gallery: () => b.images.length, text: () => b.paras.length, contact: () => b.lines.length, form: () => b.fields.length,
+  note: () => b.text, hero: () => b.title || b.text, intro: () => b.title || b.text,
+}[b.t]());
+
+/* ---------- The checks. Each takes a site and returns [new site, what was done] or a warning. ---------- */
+const LAW_CHECKS = {
+  L01(s) {
+    let n = 0;
+    const out = mapPages(s, (p, i) => {
+      const first = p.blocks[0];
+      const blocks = first && (first.t === 'hero' || first.t === 'intro') ? p.blocks : [{ t: 'intro', title: i ? p.title : s.name, text: '' }, ...p.blocks];
+      const fixed = blocks.map((b, j) => j ? b : { ...b, title: cutWords(b.title || (i ? p.title : s.name), 80) });
+      if (JSON.stringify(fixed[0]) !== JSON.stringify(p.blocks[0])) n++;
+      return { ...p, blocks: fixed };
+    });
+    return [out, `Gave ${n} page${n === 1 ? '' : 's'} a clear main heading.`];
+  },
+  L02(s) {
+    const go = contactId(s);
+    return [mapBlocks(s, (b, p) => {
+      if (b.t !== 'hero' || p.id !== 'home') return [b];
+      const ctas = b.ctas.length ? b.ctas.slice(0, 2) : [{ label: 'Get in touch', go }];
+      return [{ ...b, ctas }];
+    }), 'Home page now has one main button.'];
+  },
+  L03(s) {
+    if (s.pages.length <= 7) return [s, ''];
+    const cid = contactId(s);
+    const keep = [s.pages[0], ...s.pages.slice(1).filter(p => p.id !== cid).slice(0, 5), ...s.pages.filter(p => p.id === cid && p.id !== 'home')];
+    const left = s.pages.filter(p => !keep.includes(p)).map(p => p.title);
+    return [{ ...s, pages: keep }, `Menu cut to ${keep.length} items. Left out: ${left.join(', ')}.`];
+  },
+  L04(s) {
+    const seen = new Map();
+    return [mapPages(s, p => {
+      const base = cutWords(p.title, 24);
+      const n = (seen.get(base.toLowerCase()) || 0) + 1;
+      seen.set(base.toLowerCase(), n);
+      return { ...p, title: n > 1 ? `${base} ${n}` : base };
+    }), 'Shortened or renamed menu labels.'];
+  },
+  L05(s) {
+    if (s.pages.some(p => p.blocks.some(b => b.t === 'form'))) return [s, ''];
+    const ids = new Set(s.pages.map(p => p.id));
+    const id = ids.has('contact') ? 'contact-us' : 'contact';
+    const lines = s.pages.flatMap(p => p.blocks).find(b => b.t === 'contact')?.lines || [];
+    return [{ ...s, pages: [...s.pages, { id, title: 'Contact', blocks: [{ t: 'intro', title: 'Contact', text: '' },
+      ...(lines.length ? [{ t: 'contact', title: 'Find us', lines }] : []),
+      { t: 'form', title: 'Send an enquiry', button: 'Send enquiry', fields: [{ label: 'Your name', placeholder: 'Your name', name: true }, { label: 'Email or phone', placeholder: 'How we reach you' }, { label: 'Message', placeholder: 'How can we help?' }] }] }] },
+      'Added a Contact page with an enquiry form.'];
+  },
+  L06(s) {
+    const ids = new Set(s.pages.map(p => p.id)), to = contactId(s);
+    return [mapBlocks(s, b => b.t === 'hero' ? [{ ...b, ctas: b.ctas.map(c => ids.has(c.go) ? c : { ...c, go: to }) }] : [b]), 'Pointed broken buttons at the contact page.'];
+  },
+  L07(s) {
+    return [mapBlocks(s, b => b.t === 'text' ? [{ ...b, paras: b.paras.flatMap(p => splitPara(p)) }] : [b]), 'Split long paragraphs.'];
+  },
+  L08(s) {
+    return [mapPages(s, p => {
+      const seen = new Set();
+      return { ...p, blocks: p.blocks.map((b, i) => {
+        if (!i || !b.title) return b;
+        const title = cutWords(b.title, 70), key = title.toLowerCase();
+        if (seen.has(key)) return { ...b, title: '' };
+        seen.add(key);
+        return { ...b, title };
+      }) };
+    }), 'Removed repeated headings and shortened long ones.'];
+  },
+  L09(s) {
+    const cut = [];
+    const out = mapBlocks(s, b => {
+      const max = LIMITS[b.t], key = b.t === 'gallery' ? 'images' : 'items';
+      if (!max || b[key].length <= max) return [b];
+      cut.push(`${b.title || b.t} (${b[key].length} to ${max})`);
+      return [{ ...b, [key]: b[key].slice(0, max) }];
+    });
+    return [out, `Trimmed long lists: ${cut.join('; ')}.`];
+  },
+  L10(s) {
+    const clean = v => PLACEHOLDER.test(v) ? '' : v;
+    const out = mapBlocks(s, b => {
+      const c = { ...b };
+      if (c.text) c.text = clean(c.text);
+      if (c.paras) c.paras = c.paras.filter(p => !PLACEHOLDER.test(p));
+      if (c.items) c.items = c.items.filter(i => !PLACEHOLDER.test(JSON.stringify(i)));
+      return hasContent(c) ? [c] : [];
+    });
+    return [{ ...out, pages: out.pages.filter((p, i) => !i || p.blocks.some(b => b.t !== 'intro')) }, 'Removed empty or placeholder sections.'];
+  },
+  L11(s) {
+    const once = (arr, key) => arr.filter((x, i) => arr.findIndex(y => key(y) === key(x)) === i);
+    return [mapPages(s, p => {
+      const deduped = p.blocks.map(b => ({ ...b,
+        ...(b.items ? { items: once(b.items, i => JSON.stringify(i).toLowerCase()) } : {}),
+        ...(b.paras ? { paras: once(b.paras, x => x.toLowerCase()) } : {}) }));
+      const key = b => JSON.stringify({ ...b, title: '' });
+      return { ...p, blocks: deduped.filter((b, i) => b.t === 'hero' || b.t === 'intro' || deduped.findIndex(y => key(y) === key(b)) === i) };
+    }), 'Dropped repeated text.'];
+  },
+  L12(s) {
+    const calm = t => {
+      let v = t.replace(/!{2,}/g, '!').replace(/\?{2,}/g, '?');
+      if (/[A-Z]/.test(v) && !/[a-z]/.test(v) && words(v) >= 3) v = v.toLowerCase().replace(/(^|[.!?]\s+)(\p{L})/gu, (m, a, c) => a + c.toUpperCase());
+      return v;
+    };
+    return [{ ...s, pages: mapStrings(s.pages, calm) }, 'Turned shouting capitals and repeated !! into plain text.'];
+  },
+  L13(s) {
+    const vague = /^(submit|go|ok|okay|click here|send it)?$/i;
+    return [mapBlocks(s, b => b.t !== 'form' ? [b] : [{ ...b,
+      button: vague.test(b.button) ? 'Send enquiry' : b.button,
+      fields: b.fields.slice(0, 5).map(f => ({ ...f, label: f.label || f.placeholder || 'Your answer' })) }]),
+    'Shortened forms, labelled every field and named the send button.'];
+  },
+  L14(s) {
+    return [mapBlocks(s, b => b.t === 'cards' ? [{ ...b, items: b.items.map(i => i.image && !i.alt ? { ...i, alt: i.title } : i) }] : [b]),
+      'Described card photos with their titles.'];
+  },
+  L15(s) {
+    const blocks = s.pages.flatMap(p => p.blocks);
+    const proof = blocks.some(b => b.t === 'quotes' || (b.t === 'contact' && b.lines.length) || (b.t === 'hero' && b.aside)) || /\d/.test(s.footer);
+    return proof ? [s, ''] : [s, '', 'No reviews, address or phone number were found. Ask the client for real ones; none are made up.'];
+  },
+};
+// Order the checks run in: clean first, then structure, then the links that depend on it.
+const LAW_ORDER = ['L10', 'L11', 'L09', 'L12', 'L07', 'L08', 'L01', 'L03', 'L05', 'L04', 'L06', 'L02', 'L13', 'L14', 'L15'];
+
+function applyLaws(raw) {
+  let site = makeSafe(raw);
+  const results = {};
+  for (const id of LAW_ORDER) {
+    try {
+      const [next, did, warn] = LAW_CHECKS[id](site);
+      const changed = JSON.stringify(next) !== JSON.stringify(site);
+      results[id] = warn ? { status: 'warn', detail: warn } : changed ? { status: 'fixed', detail: did } : { status: 'pass' };
+      site = next;
+    } catch (e) {
+      // A broken check must never stop a site from showing: report it and carry on with the last good copy.
+      console.error(`Law ${id} check failed`, e);
+      results[id] = { status: 'warn', detail: 'This check could not run on this site.' };
+    }
+  }
+  return { site, results };
+}
+// Each source site is checked once; the same object comes back after, so renders and searches agree.
+const lawCache = new WeakMap();
+function checked(raw) {
+  if (!lawCache.has(raw)) lawCache.set(raw, applyLaws(raw));
+  return lawCache.get(raw);
+}
+
+/* ---------- Live checks on the rendered page ---------- */
+function rgbHex(c) {
+  const m = c.match(/[\d.]+/g);
+  if (!m || (m[3] !== undefined && +m[3] < 0.5)) return null;
+  return '#' + m.slice(0, 3).map(v => Math.round(+v).toString(16).padStart(2, '0')).join('');
+}
+function bgOf(e) {
+  for (let n = e; n && n !== document.body; n = n.parentElement) {
+    const h = rgbHex(getComputedStyle(n).backgroundColor);
+    if (h) return h;
+  }
+  return rgbHex(getComputedStyle(document.body).backgroundColor) || '#ffffff';
+}
+const LIVE = {
+  L16() {
+    const p = $('.pg:not([hidden]) p:not(.lede)', vp) || $('.pg:not([hidden]) p', vp), b = $('.pg:not([hidden]) .btn', vp);
+    const r = [];
+    if (p) { const c = contrast(rgbHex(getComputedStyle(p).color) || '#000000', bgOf(p)); if (c < 4.5) r.push(`body text ${c.toFixed(1)} to 1`); }
+    if (b) { const c = contrast(rgbHex(getComputedStyle(b).color) || '#000000', bgOf(b)); if (c < 4.5) r.push(`button text ${c.toFixed(1)} to 1`); }
+    return r.length ? `Low contrast: ${r.join(', ')} (needs 4.5). Try another look, theme or brand colour.` : '';
+  },
+  L17() {
+    const p = $('.pg:not([hidden]) .prose p, .pg:not([hidden]) .card p, .pg:not([hidden]) p', vp);
+    if (!p) return '';
+    const cs = getComputedStyle(p), size = parseFloat(cs.fontSize), min = state.device === 'phone' ? 15 : 16;
+    const chars = Math.round(p.clientWidth / (size * 0.5));
+    if (size < min - 0.5) return `Body text is ${Math.round(size)}px (needs ${min}px).`;
+    return chars > 95 ? `Lines run to about ${chars} characters (aim for 85 or fewer).` : '';
+  },
+  L18() {
+    const small = $$('.pg:not([hidden]) .btn, .s-nav a', wrap).map(e => e.getBoundingClientRect())
+      .filter(r => r.width > 0 && r.height > 0 && (r.width < 24 || r.height < 24));
+    return small.length ? `${small.length} button${small.length === 1 ? '' : 's'} or link${small.length === 1 ? ' is' : 's are'} smaller than 24 by 24 pixels.` : '';
+  },
+  L19() {
+    return vp.scrollWidth > vp.clientWidth + 1 ? `The page is ${vp.scrollWidth - vp.clientWidth}px wider than the screen.` : '';
+  },
+};
+let liveResults = {};
+function runLiveLaws() {
+  // Only the rebuilt page counts, and only when it is not mid-animation.
+  if (state.view !== 'after' || busy || wrap.classList.contains('swarming')) return;
+  liveResults = Object.fromEntries(Object.entries(LIVE).map(([id, f]) => {
+    try { const w = f(); return [id, w ? { status: 'warn', detail: w } : { status: 'pass' }]; }
+    catch (e) { console.error(`Live law ${id} failed`, e); return [id, { status: 'warn', detail: 'This check could not run.' }]; }
+  }));
+  renderLaws();
+}
+let liveTimer;
+const scheduleLiveLaws = () => { clearTimeout(liveTimer); liveTimer = setTimeout(runLiveLaws, 400); };
+
+/* ---------- The Web laws panel ---------- */
+const LAW_STATUS = { pass: 'Pass', fixed: 'Fixed', warn: 'Check', person: 'You', wait: '…' };
+function lawReport() {
+  const model = checked(state.site || SAMPLES[state.sample]).results;
+  return LAWS.map(l => ({ ...l, ...(l.mode === 'person' ? { status: 'person' } : model[l.id] || liveResults[l.id] || { status: 'wait' }) }));
+}
+function lawSummary() {
+  const r = lawReport(), n = s => r.filter(x => x.status === s).length;
+  return `${n('pass')} pass, ${n('fixed')} fixed, ${n('warn')} to check, ${n('person')} for you`;
+}
+function renderLaws() {
+  const box = $('#lawList');
+  if (!box) return;
+  $('#lawSum').textContent = lawSummary();
+  box.replaceChildren(...lawReport().map(l => {
+    const li = el('li', 'law law-' + l.status);
+    const head = el('div', 'law-h');
+    head.append(el('span', 'law-s', LAW_STATUS[l.status]), el('b', '', `${l.id} ${l.title}`));
+    li.append(head);
+    li.title = `Good: ${l.good}\nBad: ${l.bad}`;
+    if (l.detail) li.append(el('p', '', l.detail));
+    else if (l.status === 'person') li.append(el('p', '', l.rebuild));
+    return li;
+  }));
 }
 
 /* ---------- Share links: every pick lives in the address ---------- */
@@ -4369,7 +5029,10 @@ async function copySpec() {
 // A different sample business replaces any client site that was read.
 function pickSample(id) {
   if (!SAMPLES[id]) return;
-  if (state.site) { clearShot(); $('#siteIn').value = ''; siteSay(DEFAULT_SITE_HINT); }
+  const reading = $('#siteBtn').disabled;
+  readSeq++;
+  $('#siteBtn').disabled = false;
+  if (state.site || reading) { clearShot(); $('#siteIn').value = ''; siteSay(DEFAULT_SITE_HINT); }
   set({ sample: id, site: null, brand: SAMPLES[id].name, page: 'home' });
   syncInputs();
   playLoading();
@@ -4419,6 +5082,16 @@ function wire() {
   $('#sampleIn').addEventListener('change', e => pickSample(e.target.value));
   $$('[name=device]').forEach(r => r.addEventListener('change', () => set({ device: r.value })));
   $('#qrBtn').addEventListener('click', showQr);
+  $('#tourBtn').addEventListener('click', playTour);
+  $('#cmpBtn').addEventListener('click', openCompare);
+  $('#cmpClose').addEventListener('click', () => $('#cmpDlg').close());
+  // The copies only live while the dialog is open, so nothing else ever finds them.
+  $('#cmpDlg').addEventListener('close', () => $('#cmpPanes').replaceChildren());
+  $('#printBtn').addEventListener('click', printSpec);
+  $('#noteBtn').addEventListener('click', copyNoteLink);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && touring) stopTour(); });
+  wireRates();
+  showLinkNote();
   $('#qrClose').addEventListener('click', () => $('#qrDlg').close());
 
   vp.addEventListener('click', e => {

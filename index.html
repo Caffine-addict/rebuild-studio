@@ -159,7 +159,7 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
 .s-nav a[aria-current]{opacity:1;box-shadow:inset 0 -2px 0 var(--accent)}
 .vpwrap[data-look=legacy] .s-nav a{text-decoration:underline;opacity:1;box-shadow:none}
 .vpwrap[data-look=legacy] .s-nav a[aria-current]{font-weight:700}
-.s-pages{flex:1;padding:40px 28px 32px}
+.s-pages{flex:1;--pad-t:40px;--pad-x:28px;padding:var(--pad-t) var(--pad-x) 32px}
 .hero{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:center}
 .hero.solo{grid-template-columns:minmax(0,1fr)}
 .site h1,.site h2{font-family:var(--f-head);font-weight:var(--hw);text-transform:var(--tt);letter-spacing:var(--ls);text-wrap:balance}
@@ -273,7 +273,7 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
   .sx{margin-left:auto}
   .sx-btn span,.sx-btn kbd{display:none}
   .sx-bar input{width:100px}
-  .s-pages{padding:26px 16px}
+  .s-pages{--pad-t:26px;--pad-x:16px;padding:var(--pad-t) var(--pad-x)}
   .site h1{font-size:calc(var(--hero) * .72)}
   .s-foot{padding:16px}
 }
@@ -314,6 +314,67 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
   .vpwrap .cards,.gallery,.prose.with-img{grid-template-columns:1fr}
 }
 .vpwrap[data-look=bold] .quote blockquote{font-family:var(--f-body);font-weight:600;text-transform:none}
+
+/* ---------- Composed sections (compose.js). The dated "before" look keeps none of this. ---------- */
+.vpwrap[data-look=legacy] :is(.b-stats,.b-trust,.hero-mesh-art){display:none}
+.vpwrap[data-look=legacy] .hero-bg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.vpwrap[data-look=legacy] .site h1 em{color:inherit;font-style:normal}
+
+/* Photo-led hero: their own photo full width, a dark scrim, big two-tone type, a frosted card. */
+.vpwrap:not([data-look=legacy]) .hero-photo{position:relative;isolation:isolate;overflow:hidden;margin:calc(-1 * var(--pad-t)) calc(-1 * var(--pad-x)) 0;padding:120px var(--pad-x) 56px;min-height:500px;align-items:end;background:#101014;color:#fff}
+.vpwrap:not([data-look=legacy]) .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:heroZoom 18s ease-out both}
+.vpwrap:not([data-look=legacy]) .hero-photo::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,8,12,.82),rgba(8,8,12,.38) 60%,rgba(8,8,12,.12)),linear-gradient(0deg,rgba(8,8,12,.7),transparent 55%)}
+.vpwrap:not([data-look=legacy]) .hero-photo h1{color:#fff;font-size:calc(var(--hero) * 1.45);max-width:13ch}
+.vpwrap:not([data-look=legacy]) .hero-photo h1 em{color:color-mix(in srgb,var(--accent) 40%,#fff)}
+.vpwrap:not([data-look=legacy]) .hero-photo .lede{color:#e9e9ee;max-width:46ch}
+.vpwrap:not([data-look=legacy]) .hero-photo .btn.ghost{--btn-ink:#fff;border:1px solid rgba(255,255,255,.55)}
+.vpwrap:not([data-look=legacy]) .hero-photo .art{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(16px);color:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.8);transform:rotate(-1.5deg)}
+.vpwrap:not([data-look=legacy]) .hero-photo .art-k{color:#dcdce4}
+.vpwrap:not([data-look=legacy]) .hero-photo .row{background:rgba(255,255,255,.1)}
+/* No photo to work with: a soft mesh in their colours behind a floating card. */
+.vpwrap:not([data-look=legacy]) .hero-mesh{position:relative;isolation:isolate;overflow:hidden;margin:calc(-1 * var(--pad-t)) calc(-1 * var(--pad-x)) 0;padding:88px var(--pad-x) 64px}
+.vpwrap:not([data-look=legacy]) .hero-mesh-art{position:absolute;inset:-25% -10% -25% 35%;z-index:-1;filter:blur(36px);opacity:.75;-webkit-mask-image:linear-gradient(transparent,#000 20%,#000 55%,transparent 85%);mask-image:linear-gradient(transparent,#000 20%,#000 55%,transparent 85%);animation:meshDrift 16s ease-in-out infinite alternate;
+  background:radial-gradient(38% 46% at 70% 35%,color-mix(in srgb,var(--accent) 70%,transparent),transparent 70%),radial-gradient(30% 40% at 30% 75%,color-mix(in srgb,var(--accent) 35%,#ffcf8a),transparent 70%),radial-gradient(34% 42% at 90% 80%,color-mix(in srgb,var(--accent) 30%,#9fd8ff),transparent 70%)}
+.vpwrap:not([data-look=legacy]) .hero-mesh h1{font-size:calc(var(--hero) * 1.15)}
+.vpwrap:not([data-look=legacy]) .hero-mesh .art{background:color-mix(in srgb,var(--s-card) 78%,transparent);backdrop-filter:blur(14px);box-shadow:0 30px 60px -28px rgba(0,0,0,.35);transform:rotate(-1.5deg)}
+@keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes meshDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(-4%,3%) scale(1.08)}}
+/* Trust lines and figures, quoted from the site. */
+.b-hero + .b-trust,.b-hero + .b-stats{margin-top:0}
+.vpwrap:not([data-look=legacy]) .trust{list-style:none;margin:0;padding:16px 0;display:flex;flex-wrap:wrap;gap:8px 28px;border-bottom:1px solid var(--s-line);color:var(--s-muted);font-size:.9rem}
+.vpwrap:not([data-look=legacy]) .trust li::before{content:'✓';margin-right:8px;color:var(--accent-text,var(--accent));font-weight:700}
+.b-trust + .b-stats{margin-top:28px}
+.vpwrap:not([data-look=legacy]) .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:0;background:var(--s-card);border:var(--bd);border-radius:var(--rr);box-shadow:var(--sh);overflow:hidden}
+.vpwrap:not([data-look=legacy]) .stat{padding:24px 22px}
+.vpwrap:not([data-look=legacy]) .stat + .stat{border-left:1px solid var(--s-line)}
+.vpwrap:not([data-look=legacy]) .stat dt{font:var(--hw) calc(var(--hero) * .95)/1 var(--f-head);letter-spacing:-.02em;color:var(--accent-text,var(--accent));font-variant-numeric:tabular-nums}
+.vpwrap:not([data-look=legacy]) .stat dd{margin:8px 0 0;color:var(--s-muted)}
+.vpwrap:not([data-look=legacy]) .stat dd::first-letter{text-transform:uppercase}
+/* Mixed-size grid: the first item leads in their colour, the rest are numbered. */
+.vpwrap:not([data-look=legacy]) .cards.bento{grid-template-columns:repeat(4,minmax(0,1fr));counter-reset:bento}
+.vpwrap:not([data-look=legacy]) .bento .card{counter-increment:bento;display:flex;flex-direction:column}
+.vpwrap:not([data-look=legacy]) .bento .card::before{content:counter(bento,decimal-leading-zero);font:600 .8rem/1 var(--f-body);color:var(--s-muted);margin-bottom:18px}
+.vpwrap:not([data-look=legacy]) .bento .card:first-child{grid-column:span 2;grid-row:span 2;min-height:280px;padding:24px;background:var(--accent);color:var(--on-accent);border-color:transparent;justify-content:flex-end}
+.vpwrap:not([data-look=legacy]) .bento .card:first-child::before{color:inherit;margin-bottom:auto}
+.vpwrap:not([data-look=legacy]) .bento .card:first-child h3{font-size:1.7rem;line-height:1.1;color:inherit}
+.vpwrap:not([data-look=legacy]) .bento .card:first-child p{color:inherit;font-size:1rem}
+.vpwrap:not([data-look=legacy]) .bento-3 .card:not(:first-child),.vpwrap:not([data-look=legacy]) .bento-4 .card:nth-child(2){grid-column:span 2}
+.vpwrap:not([data-look=legacy]) .bento-6 .card:last-child{grid-column:span 4}
+/* Text beside a picture: every second one swaps sides. */
+.vpwrap:not([data-look=legacy]) .pg > .b-text:nth-child(even) .with-img{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.vpwrap:not([data-look=legacy]) .pg > .b-text:nth-child(even) .side-img{order:-1}
+@container (max-width:620px){
+  .vpwrap:not([data-look=legacy]) .hero-photo{min-height:440px;padding-top:96px}
+  .vpwrap:not([data-look=legacy]) :is(.hero-photo,.hero-mesh){grid-template-columns:1fr}
+  .vpwrap:not([data-look=legacy]) .hero-photo h1{font-size:calc(var(--hero) * .9)}
+  .vpwrap:not([data-look=legacy]) .hero-mesh h1{font-size:calc(var(--hero) * .8)}
+  .vpwrap:not([data-look=legacy]) .cards.bento{grid-template-columns:1fr}
+  .vpwrap:not([data-look=legacy]) .bento .card{grid-column:auto !important;grid-row:auto !important}
+  .vpwrap:not([data-look=legacy]) .bento .card:first-child{min-height:200px}
+  .vpwrap:not([data-look=legacy]) .stat + .stat{border-left:0;border-top:1px solid var(--s-line)}
+  .vpwrap:not([data-look=legacy]) .pg > .b-text:nth-child(even) .side-img{order:0}
+}
+@media (prefers-reduced-motion:reduce){.vpwrap:not([data-look=legacy]) :is(.hero-bg,.hero-mesh-art){animation:none}}
 
 /* Option groups. Each is a class on .vpwrap ("nav-side", "cards-flat"…) and overrides look tokens,
    so it works with every look. `.vpwrap.x` beats `.vpwrap[data-look]` by coming later at equal weight. */
@@ -3516,9 +3577,14 @@ const el = (tag, cls, text) => {
   return e;
 };
 // "Back to *sooner*" → text with one <em>, built safely.
-function withEm(tag, text) {
+function withEm(tag, text, auto) {
   const e = el(tag);
-  String(text).split('*').forEach((part, i) => { if (part) e.append(i % 2 ? el('em', '', part) : part); });
+  let t = String(text);
+  if (auto && !t.includes('*')) {
+    const w = t.split(' ');
+    if (w.length >= 3) { const k = Math.min(3, Math.ceil(w.length / 3)); t = w.slice(0, -k).join(' ') + ' *' + w.slice(-k).join(' ') + '*'; }
+  }
+  t.split('*').forEach((part, i) => { if (part) e.append(i % 2 ? el('em', '', part) : part); });
   return e;
 }
 // Client photos go through wsrv.nl: it resizes them and allows the Swarm to read their pixels.
@@ -3537,9 +3603,11 @@ const heading = (b, level = 'h2') => b.title ? el(level, b.hideTitle ? 'sr' : ''
 
 const BLOCKS = {
   hero(b, site) {
-    const box = el('div', 'hero' + (b.aside || b.image ? '' : ' solo'));
-    const main = el('div');
-    main.append(withEm('h1', b.title));
+    const box = el('div', 'hero' + (b.aside || b.image ? '' : ' solo') + (b.layout ? ' hero-' + b.layout : ''));
+    const main = el('div', 'hero-main');
+    if (b.layout === 'photo' && b.image) box.append(photo(b.image, '', 'hero-bg'));
+    if (b.layout === 'mesh') box.append(el('div', 'hero-mesh-art'));
+    main.append(withEm('h1', b.title, !!b.layout));
     if (b.text) main.append(el('p', 'lede', b.text));
     const btns = el('div', 'btns');
     (b.ctas || []).forEach((c, i) => {
@@ -3556,13 +3624,13 @@ const BLOCKS = {
       b.aside.rows.forEach(([k, v]) => { const r = el('div', 'row'); r.append(el('b', '', k), el('span', '', v)); art.append(r); });
       if (b.aside.note) art.append(el('p', 'art-k', b.aside.note));
       box.append(art);
-    } else if (b.image) box.append(photo(b.image, '', 'hero-img'));
+    } else if (b.image && b.layout !== 'photo') box.append(photo(b.image, '', 'hero-img'));
     return [box];
   },
   intro: b => [el('h2', '', b.title), ...(b.text ? [el('p', 'lede', b.text)] : [])],
   cards(b) {
-    const grid = el('div', 'cards');
     const n = b.items.length;
+    const grid = el('div', 'cards' + (b.layout === 'bento' ? ' bento bento-' + n : ''));
     grid.style.setProperty('--cols', b.cols || (n === 4 || n > 6 ? 2 : Math.min(3, n)));
     b.items.forEach(it => {
       const c = el('div', 'card');
@@ -3647,6 +3715,17 @@ const BLOCKS = {
     return [heading(b), f];
   },
   note: b => [el('div', 'note', b.text)],
+  // Figures quoted from the site itself (compose.js), shown big.
+  stats(b) {
+    const row = el('dl', 'stats');
+    b.items.forEach(it => { const d = el('div', 'stat'); d.append(el('dt', '', it.n), el('dd', '', it.label)); row.append(d); });
+    return [heading(b), row];
+  },
+  trust(b) {
+    const ul = el('ul', 'trust');
+    b.items.forEach(t => ul.append(el('li', '', t)));
+    return [heading(b), ul];
+  },
 };
 
 // Card titles on the services-like page, for a booking form's service list.
@@ -5148,15 +5227,17 @@ function applyLaws(raw) {
 // Each source site is checked once; the same object comes back after, so renders and searches agree.
 const lawCache = new WeakMap();
 function checked(raw) {
-  if (!lawCache.has(raw)) lawCache.set(raw, applyLaws(raw));
+  if (!lawCache.has(raw)) { const r = applyLaws(raw); lawCache.set(raw, { ...r, site: compose(r.site) }); }
   return lawCache.get(raw);
 }
 
 /* ---------- Live checks on the rendered page ---------- */
+// Reads rgb()/rgba() and the color(srgb …) form browsers give for color-mix(). Mostly see-through → null.
 function rgbHex(c) {
   const m = c.match(/[\d.]+/g);
   if (!m || (m[3] !== undefined && +m[3] < 0.5)) return null;
-  return '#' + m.slice(0, 3).map(v => Math.round(+v).toString(16).padStart(2, '0')).join('');
+  const k = c.startsWith('color(') ? 255 : 1;
+  return '#' + m.slice(0, 3).map(v => Math.min(255, Math.round(+v * k)).toString(16).padStart(2, '0')).join('');
 }
 function bgOf(e) {
   for (let n = e; n && n !== document.body; n = n.parentElement) {
@@ -5227,6 +5308,93 @@ function renderLaws() {
     else if (l.status === 'person') li.append(el('p', '', l.rebuild));
     return li;
   }));
+}
+
+/* ---------- Compose: give each rebuilt site a layout that fits what was read ----------
+   Runs on the copy laws.md has already checked. It only re-arranges what is there: figures and
+   trust lines are quoted from the site's own words, never invented, and a band only appears when
+   the site says enough to fill it. The dated "before" look ignores all of this (site.css). */
+const STAT_UNITS = /^(am|pm|mm|cm|m|km|kg|g|ml|l|x|st|nd|rd|th|min|mins|hr|hrs|h|s|pages?|of|to|and|or)$/i;
+const STAT_TAIL = /\s+(from|of|in|a|an|the|and|to|with|for|per|on|at|by|over|across|our|your|we|you|is|are|was)$/i;
+// Only figures that say how many people, how well rated or how long trusted: not durations or terms.
+const STAT_KINDS = /\b(reviews?|ratings?|average|stars?|customers?|clients?|patients?|members?|families|students?|users?|guests?|diners|homes|properties|projects|countries|currencies|cities|locations|branches|stores|awards?|cases|companies|businesses|teams|partners|integrations|orders|products|years (of|in)|years' experience|sold|served|treated|delivered|built|won)\b/i;
+const TRUST_RE = /\b(accredited|certified|registered|licensed|fully insured|insured|award[- ]winning|member of|approved by|regulated by|trusted by|rated)\b[^.;:!?\n]*/gi;
+
+// Plain words of a block, for looking for figures. Prices, contact lines and forms are skipped:
+// their numbers are phone numbers, times and costs, not achievements.
+function blockWords(b) {
+  if (['prices', 'contact', 'form', 'gallery'].includes(b.t)) return [];
+  const out = [b.text, ...(b.paras || []), b.aside?.note];
+  (b.items || []).forEach(i => out.push(i.text, i.title, i.a));
+  return out.filter(s => typeof s === 'string' && s);
+}
+
+function findStats(site) {
+  const seen = new Set(), out = [];
+  const re = /(^|[\s(])((?:\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)(?:\+|%)?)\s+([a-z][a-z'’-]*(?:\s+[a-z][a-z'’-]*){0,3})/gi;
+  site.pages.flatMap(p => p.blocks).flatMap(blockWords).forEach(s => {
+    for (const m of s.matchAll(re)) {
+      const n = m[2], prev = s.slice(0, m.index + m[1].length);
+      if (/[£$€¥₹:#]\s*$|\d[\s,.]*$/.test(prev)) continue;           // money, times, phone groups
+      if (/^0\d/.test(n) || /^(19|20)\d\d$/.test(n) || n === '1' || n === '0') continue;
+      let label = m[3].toLowerCase();
+      while (STAT_TAIL.test(label)) label = label.replace(STAT_TAIL, '');
+      if (!label || STAT_UNITS.test(label.split(' ')[0]) || !STAT_KINDS.test(label)) continue;
+      if (seen.has(label)) continue;
+      seen.add(label);
+      out.push({ n, label });
+    }
+  });
+  return out.slice(0, 4);
+}
+
+function findTrust(site) {
+  const seen = new Set(), out = [];
+  site.pages.flatMap(p => p.blocks).flatMap(blockWords).forEach(s => {
+    for (const m of s.matchAll(TRUST_RE)) {
+      const line = m[0].split(/\s+(?:and|so|but|which|who|because|since)\s+|,/)[0].trim().split(/\s+/).slice(0, 6).join(' ');
+      if (line.split(' ').length < 2) continue;
+      const key = line.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(line[0].toUpperCase() + line.slice(1));
+    }
+  });
+  return out.slice(0, 4);
+}
+
+const firstImage = site => {
+  for (const b of site.pages.flatMap(p => p.blocks)) {
+    if (b.image) return b.image;
+    const i = (b.items || []).find(x => x.image);
+    if (i) return i.image;
+    if (b.images?.length) return b.images[0];
+  }
+  return '';
+};
+
+function compose(site) {
+  const stats = findStats(site), trust = findTrust(site), image = firstImage(site);
+  return mapPages(site, (p, pi) => {
+    let bentoDone = false;
+    const blocks = p.blocks.flatMap((b, bi) => {
+      if (b.t === 'hero') {
+        const hero = { ...b, layout: b.image || (!b.aside && image) ? 'photo' : 'mesh', image: b.image || (b.aside ? '' : image) };
+        if (pi !== 0) return [hero];
+        const extra = [];
+        if (trust.length >= 2) extra.push({ t: 'trust', title: 'Why people trust us', hideTitle: true, items: trust });
+        if (stats.length >= 2) extra.push({ t: 'stats', title: 'In numbers', hideTitle: true, items: stats });
+        return [hero, ...extra];
+      }
+      // The first short set of cards on the home page becomes a mixed-size grid.
+      if (pi === 0 && !bentoDone && b.t === 'cards' && b.items.length >= 3 && b.items.length <= 6) {
+        bentoDone = true;
+        return [{ ...b, layout: 'bento' }];
+      }
+      return [b];
+    });
+    return { ...p, blocks };
+  });
 }
 
 /* ---------- Share links: every pick lives in the address ---------- */

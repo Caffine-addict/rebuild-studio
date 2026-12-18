@@ -54,6 +54,10 @@ button{font:inherit;cursor:pointer}
 .fld input{width:100%;min-width:0;font:inherit;font-size:14px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
 .fld-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .tog{display:flex;align-items:center;gap:8px;font-size:13px}
+.fld-row .tb{flex:none}
+.hint{margin:0;font-size:12px;line-height:1.4;color:var(--muted)}
+.hint.err{color:var(--ink);font-weight:600}
+.mark.logo{background:#fff center/contain no-repeat;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
 input[type=color]{width:40px;height:30px;border:1px solid var(--line);border-radius:8px;background:var(--chip);padding:2px}
 
 .opts{display:flex;flex-wrap:wrap;gap:6px}
@@ -145,6 +149,7 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
 .vpwrap[data-look=legacy] .s-nav a[aria-current]{font-weight:700}
 .s-pages{flex:1;padding:40px 28px 32px}
 .hero{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:center}
+.hero.solo{grid-template-columns:minmax(0,1fr)}
 .site h1,.site h2{font-family:var(--f-head);font-weight:var(--hw);text-transform:var(--tt);letter-spacing:var(--ls);text-wrap:balance}
 .site h1{font-size:var(--hero);line-height:1.04;margin:0 0 .35em}
 .site h1 em{font-style:var(--em);color:var(--accent-text,var(--accent))}
@@ -277,6 +282,15 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
   <aside class="panel" aria-label="Build options">
     <section class="blk">
       <h2>Client</h2>
+      <div class="fld">
+        <label for="siteIn">Their current website</label>
+        <div class="fld-row">
+          <input id="siteIn" type="url" inputmode="url" placeholder="theirbusiness.com" autocomplete="off" spellcheck="false">
+          <button class="tb sm" id="siteBtn" type="button">Read site</button>
+        </div>
+        <p class="hint" id="siteMsg" role="status">Pulls in their name, logo, colour, headings and a screenshot. Free for 5 sites a day.</p>
+        <button class="tb sm" id="siteClear" type="button" hidden>Back to sample content</button>
+      </div>
       <label class="fld"><span>Business name</span><input id="brandIn" maxlength="32" value="Larkfield Physio" autocomplete="off"></label>
       <div class="fld-row">
         <label class="tog"><input type="checkbox" id="useColor"><span>Use their brand colour</span></label>
@@ -291,7 +305,7 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
     </section>
     <div id="groups"></div>
     <section class="blk spec">
-      <div class="spec-head"><h2>Build spec</h2><button class="tb sm" id="copyBtn" type="button">Copy</button></div>
+      <div class="spec-head"><h2>Build spec</h2><span><button class="tb sm" id="shareBtn" type="button">Copy share link</button> <button class="tb sm" id="copyBtn" type="button">Copy</button></span></div>
       <dl id="spec"></dl>
     </section>
   </aside>
@@ -410,6 +424,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const DEFAULT_BRAND = 'Larkfield Physio';
+const PUBLIC_URL = 'https://caffine-addict.github.io/rebuild-studio/';
+const MICROLINK = 'https://api.microlink.io/';
 const LOOKS = [
   { id: 'warm', name: 'Warm & classic', f: '"Fraunces",Georgia,serif', sw: ['#f6eee2', '#7a2632', '#2b1d16'] },
   { id: 'bold', name: 'Bold', f: '"Archivo Black","Arial Black",sans-serif', sw: ['#0d1633', '#ffd23f', '#f5f3ea'] },
@@ -453,7 +469,18 @@ const LOADERS = {
 };
 
 const wrap = $('#wrap'), vp = $('#vp'), site = $('#site');
-let state = { look: 'warm', view: 'after', loading: 'skeleton', search: 'palette', trans: 'slide', hover: 'lift', notify: 'toast', corners: 'def', brand: DEFAULT_BRAND, useColor: false, color: '#1f7a6d', page: 'home', shot: '' };
+let state = { look: 'warm', view: 'after', loading: 'skeleton', search: 'palette', trans: 'slide', hover: 'lift', notify: 'toast', corners: 'def', brand: DEFAULT_BRAND, useColor: false, color: '#1f7a6d', page: 'home', shot: '', content: null };
+const homePg = $('.pg[data-pg="home"]');
+// The sample site's own copy, restored when no client site is loaded.
+const SAMPLE = {
+  head: $('.hero h1', homePg).innerHTML,
+  lede: $('.hero .lede', homePg).textContent,
+  cards: $$('.cards .card', homePg).map(c => [c.children[0].textContent, c.children[1].textContent]),
+  nav: $$('.s-nav a').map(a => a.textContent),
+  btns: $$('.hero .btn', homePg).map(b => b.textContent),
+  foot: $('.s-foot > span').textContent,
+};
+const CLIENT_BTNS = ['Get in touch', 'Learn more'];
 let busy = false;
 
 const lookName = () => LOOKS.find(l => l.id === state.look).name;
@@ -490,13 +517,44 @@ function apply() {
   if (!before && state.useColor) { style.setProperty('--accent', state.color); style.setProperty('--on-accent', inkOn(state.color)); style.setProperty('--accent-text', readable(state.color, LOOKS.find(l => l.id === state.look).sw[0])); }
   else ['--accent', '--on-accent', '--accent-text'].forEach(p => style.removeProperty(p));
   $$('.brand-name').forEach(e => { e.textContent = state.brand; });
-  $('#url').textContent = slug(state.brand) + '.com';
+  $('#url').textContent = state.content?.host || slug(state.brand) + '.com';
+  renderContent();
   $('#shotImg').hidden = !(before && state.shot);
   $('#viewLabel').textContent = before ? 'Current site' : 'Rebuilt · ' + lookName();
   $$('[name=view]').forEach(r => { r.checked = r.value === state.view; });
   renderSpec();
 }
 const set = patch => { state = { ...state, ...patch }; apply(); };
+
+function renderContent() {
+  const C = state.content;
+  const h1 = $('.hero h1', homePg);
+  if (C?.head) h1.textContent = C.head; else h1.innerHTML = SAMPLE.head;
+  $('.hero .lede', homePg).textContent = C?.lede || SAMPLE.lede;
+  // The sample's booking panel, buttons and address are physio-specific, so a client site swaps them out.
+  $('.hero', homePg).classList.toggle('solo', !!C);
+  $('.hero .art', homePg).style.display = C ? 'none' : '';
+  $$('.hero .btn', homePg).forEach((b, i) => { b.textContent = C ? CLIENT_BTNS[i] : SAMPLE.btns[i]; });
+  $('.s-foot > span').textContent = C ? C.host : SAMPLE.foot;
+  $$('.cards .card', homePg).forEach((card, i) => {
+    const t = C?.cards.length ? C.cards[i] : null;
+    card.style.display = C?.cards.length && !t ? 'none' : '';
+    card.children[0].textContent = t || SAMPLE.cards[i][0];
+    card.children[1].textContent = t ? '' : SAMPLE.cards[i][1];
+    card.children[1].style.display = t ? 'none' : '';
+  });
+  $$('.s-nav a').forEach((a, i) => { a.textContent = C?.nav[i] || SAMPLE.nav[i]; });
+  const mark = $('.mark');
+  mark.classList.toggle('logo', !!C?.logo);
+  mark.style.backgroundImage = C?.logo ? `url("${C.logo}")` : '';
+}
+function syncInputs() {
+  $('#brandIn').value = state.brand;
+  $('#colorIn').value = state.color;
+  $('#useColor').checked = state.useColor;
+  $('#siteIn').value = state.content?.host || $('#siteIn').value;
+  $('#siteClear').hidden = !state.content;
+}
 
 /* ---------- Controls ---------- */
 function buildControls() {
@@ -526,7 +584,7 @@ function buildControls() {
 
 function renderSpec() {
   const rows = [
-    ['Client', state.brand], ['Look', lookName()],
+    ['Client', state.brand], ...(state.content ? [['Current site', state.content.host]] : []), ['Look', lookName()],
     ...GROUPS.map(([k, label, opts]) => [label, opts.find(o => o[0] === state[k])[1]]),
     ['Brand colour', state.useColor ? state.color : 'From the look'],
   ];
@@ -851,6 +909,119 @@ function clearShot() {
   set({ shot: '', view: 'after' });
 }
 
+/* ---------- Read a client's live site (through Microlink, which allows browser requests) ---------- */
+const cleanText = (v, max) => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : '';
+const asList = v => Array.isArray(v) ? v : v ? [v] : [];
+const isHex = c => /^#[0-9a-f]{6}$/i.test(c);
+const safeHttp = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch (e) { return ''; } };
+const NAV_JUNK = /skip|close|menu|toggle|search|log ?in|sign ?(in|up)|cart|account|^\W*$/i;
+function normalizeSite(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  const href = safeHttp(/^https?:\/\//i.test(s) ? s : 'https://' + s);
+  return href && new URL(href).hostname.includes('.') ? href : '';
+}
+// First clearly coloured entry in the logo's palette, then the page image's: skips whites, greys and blacks.
+function pickColor(...palettes) {
+  return palettes.flat().filter(isHex).find(c => {
+    const n = parseInt(c.slice(1), 16), ch = [n >> 16, (n >> 8) & 255, n & 255];
+    return Math.max(...ch) - Math.min(...ch) > 60;
+  })?.toLowerCase() || '';
+}
+function siteContent(d, href) {
+  const host = new URL(href).hostname.replace(/^www\./, '');
+  const title = cleanText(d.title, 90);
+  const uniq = a => [...new Set(a)];
+  const h1 = cleanText(asList(d.h1)[0], 90);
+  return {
+    site: href, host,
+    name: cleanText(d.publisher, 32) || cleanText(title.split(/\s[|–—·:-]\s/)[0], 32) || host,
+    head: h1.length >= 4 ? h1 : title,
+    lede: cleanText(d.description, 180),
+    nav: uniq(asList(d.nav).map(t => cleanText(t, 18)).filter(t => t.length > 1 && !NAV_JUNK.test(t))).slice(0, 3),
+    cards: uniq(asList(d.h2).map(t => cleanText(t, 48)).filter(t => t.length > 2)).slice(0, 3),
+    logo: safeHttp(d.logo?.url),
+    color: pickColor(d.logo?.palette || [], d.image?.palette || []),
+    shot: safeHttp(d.screenshot?.url),
+  };
+}
+function siteSay(text, err) { const m = $('#siteMsg'); m.textContent = text; m.classList.toggle('err', !!err); }
+// keep: name/colour from a share link, which win over what the site says.
+async function readSite(raw, keep = {}) {
+  const href = normalizeSite(raw);
+  if (!href) return siteSay('Enter a web address, like theirbusiness.com.', true);
+  const btn = $('#siteBtn');
+  btn.disabled = true;
+  siteSay(`Reading ${new URL(href).hostname}. This can take 20 seconds.`);
+  try {
+    const q = new URLSearchParams({
+      url: href, palette: 'true', screenshot: 'true', meta: 'true',
+      'data.h1.selector': 'h1', 'data.h1.attr': 'text', 'data.h2.selectorAll': 'h2', 'data.h2.attr': 'text',
+      'data.nav.selectorAll': 'header a, nav a', 'data.nav.attr': 'text',
+    });
+    const res = await fetch(MICROLINK + '?' + q, { signal: AbortSignal.timeout(45000) });
+    if (res.status === 429) throw new Error('Today\'s free limit of 5 sites is used up. Try again tomorrow, or upload a screenshot instead.');
+    const body = await res.json().catch(() => null);
+    if (!res.ok || body?.status !== 'success') {
+      throw new Error(`Couldn't read that site${body?.message ? ` (${cleanText(body.message, 100)})` : ''}. Check the address, or upload a screenshot instead.`);
+    }
+    const c = siteContent(body.data || {}, href);
+    let gotShot = false;
+    if (c.shot) {
+      try { const img = await fetch(c.shot); if (img.ok) { await useShot(await img.blob()); gotShot = !!state.shot; } } catch (e) { console.warn('Screenshot download failed', e); }
+    }
+    const color = keep.color || c.color;
+    set({ content: { site: c.site, host: c.host, head: c.head, lede: c.lede, nav: c.nav, cards: c.cards, logo: c.logo },
+          brand: keep.brand || c.name, ...(color ? { color, useColor: true } : {}) });
+    syncInputs();
+    siteSay(`Loaded ${c.host}.${gotShot ? ' Their site is the Before view.' : ' No screenshot came back, so Before shows the sample old site.'} Run Swarm rebuild to show the change.`);
+  } catch (e) {
+    siteSay(e.name === 'TimeoutError' ? 'That site took too long to answer. Try again, or upload a screenshot instead.'
+      : e instanceof TypeError ? 'Couldn\'t reach the site reader. Check your internet connection and try again.'
+      : e.message, true);
+  } finally {
+    btn.disabled = false;
+  }
+}
+function clearSite() {
+  clearShot();
+  set({ content: null, brand: DEFAULT_BRAND, useColor: false });
+  $('#siteIn').value = '';
+  syncInputs();
+  siteSay('Pulls in their name, logo, colour, headings and a screenshot. Free for 5 sites a day.');
+}
+
+/* ---------- Share links: every pick lives in the address ---------- */
+function shareUrl() {
+  const p = new URLSearchParams();
+  if (state.content) p.set('site', state.content.host);
+  p.set('name', state.brand);
+  if (state.useColor) p.set('color', state.color.slice(1));
+  p.set('look', state.look);
+  GROUPS.forEach(([k]) => p.set(k, state[k]));
+  return PUBLIC_URL + '?' + p;
+}
+function fromLink() {
+  const p = new URLSearchParams(location.search), picks = {};
+  if (LOOKS.some(l => l.id === p.get('look'))) picks.look = p.get('look');
+  GROUPS.forEach(([k, , opts]) => { if (opts.some(o => o[0] === p.get(k))) picks[k] = p.get(k); });
+  const name = cleanText(p.get('name'), 32);
+  if (name) picks.brand = name;
+  const color = '#' + (p.get('color') || '');
+  if (isHex(color)) Object.assign(picks, { color: color.toLowerCase(), useColor: true });
+  return { picks, site: normalizeSite(p.get('site')) };
+}
+async function copyShare() {
+  const url = shareUrl(), btn = $('#shareBtn');
+  try {
+    await navigator.clipboard.writeText(url);
+    btn.textContent = 'Link copied';
+  } catch (e) {
+    window.prompt('Copy this link:', url);
+  }
+  setTimeout(() => { btn.textContent = 'Copy share link'; }, 1800);
+}
+
 /* ---------- Copy spec ---------- */
 async function copySpec() {
   const rows = renderSpec();
@@ -893,6 +1064,10 @@ function wire() {
   $('#swBtn').addEventListener('click', swarmRebuild);
   $('#prBtn').addEventListener('click', () => present(!document.body.classList.contains('presenting')));
   $('#copyBtn').addEventListener('click', copySpec);
+  $('#shareBtn').addEventListener('click', copyShare);
+  $('#siteBtn').addEventListener('click', () => readSite($('#siteIn').value));
+  $('#siteIn').addEventListener('keydown', e => { if (e.key === 'Enter') readSite(e.target.value); });
+  $('#siteClear').addEventListener('click', clearSite);
 
   vp.addEventListener('click', e => {
     const t = e.target.closest('[data-page],[data-go]');
@@ -922,15 +1097,15 @@ function wire() {
 if (/Mac|iPhone|iPad/.test(navigator.platform)) $('.sx-btn kbd').textContent = '⌘K';
 function start(saved) {
   // Picks survive a page update; a screenshot does not, because it only exists in this tab.
-  state = { ...state, ...saved, shot: '', page: 'home' };
+  const link = fromLink();
+  state = { ...state, ...saved, ...link.picks, shot: '', page: 'home' };
   buildControls();
-  $('#brandIn').value = state.brand;
-  $('#colorIn').value = state.color;
-  $('#useColor').checked = state.useColor;
+  syncInputs();
   wireSearch();
   wire();
   apply();
   playLoading();
+  if (link.site) { $('#siteIn').value = link.site; readSite(link.site, { brand: link.picks.brand, color: link.picks.color }); }
 }
 const hot = window.claude?.hot;
 hot?.snapshot(() => ({ ...state, shot: '' }));

@@ -131,6 +131,39 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
   .panel{position:static;max-height:none}
   .dots,.scheme{display:none}
 }
+/* ---------- Templates ---------- */
+.tpls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tpl{display:grid;gap:6px;padding:6px;border:1px solid var(--line,#dfe3ea);border-radius:10px;background:#fff;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:border-color .15s,transform .18s cubic-bezier(.2,.8,.2,1)}
+.tpl:hover{transform:translateY(-2px)}
+.tpl[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.tpl:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tpl-t{display:grid;gap:1px;padding:0 2px 2px}
+.tpl-t b{font-size:12.5px}
+.tpl-t small{font-size:11px;color:var(--muted,#5b6475);line-height:1.3}
+/* The wireframe: menu, header and three cards in the template's colours and layout. */
+.tpl-thumb{--r:4px;position:relative;display:grid;grid-template-rows:auto 1fr auto;gap:6px;aspect-ratio:16/10;padding:7px;border-radius:7px;background:var(--bg);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.tc-sharp{--r:0px}.tc-round{--r:9px}
+.tpl-thumb i{display:block;border-radius:var(--r)}
+.tt-nav{height:5px;border-radius:3px;background:var(--ink);opacity:.25;width:100%}
+.tn-center .tt-nav{width:50%;justify-self:center}
+.tn-side{grid-template-columns:16% 1fr;grid-template-rows:1fr auto}
+.tn-side .tt-nav{grid-row:1/3;height:auto;width:auto}
+.tn-tabs .tt-nav{order:3;height:7px}
+.tt-hero{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:auto auto 1fr;gap:4px 8px;align-content:center}
+.tt-h1{height:7px;width:90%;background:var(--ink)}
+.tt-h2{height:4px;width:60%;background:var(--ink);opacity:.4}
+.tt-btn{height:6px;width:34%;background:var(--ac)}
+.tt-img{grid-column:2;grid-row:1/4;background:color-mix(in srgb,var(--ac) 45%,var(--bg));min-height:22px}
+.th-center .tt-hero,.th-banner .tt-hero{grid-template-columns:1fr;justify-items:center}
+.th-center .tt-img{display:none}
+.th-banner .tt-hero{background:var(--ac);padding:6px;border-radius:var(--r)}
+.th-banner .tt-h1,.th-banner .tt-h2{background:var(--bg)}
+.th-banner .tt-btn{background:var(--bg);opacity:.7}
+.th-banner .tt-img{display:none}
+.th-stack .tt-hero{grid-template-columns:1fr}
+.th-stack .tt-img{grid-column:1;grid-row:auto;min-height:12px}
+.tt-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.tt-cards i{height:9px;background:var(--ink);opacity:.14}
 
 /* ---------- Preview site: each look is a token set ---------- */
 .vpwrap[data-look=legacy]{--page:#c3ccd8;--s-bg:#ffffff;--s-ink:#222;--s-muted:#555;--s-card:#f1f1f1;--s-line:#b5b5b5;--accent:#2b4c7e;--on-accent:#fff;--head-bg:#2b4c7e;--head-ink:#fff;--f-head:Georgia,"Times New Roman",serif;--f-body:"Times New Roman",Times,serif;--hw:700;--tt:none;--ls:0;--r-def:0px;--bd:1px solid #b5b5b5;--sh:none;--btn-bd:1px solid #1d3558;--btn-sh:inset 0 1px 0 rgba(255,255,255,.35);--hero:1.55rem;--em:normal;--ghost-bd:1px solid #888}
@@ -723,6 +756,16 @@ body.in-story .top,body.in-story .app{display:none}
 .st-g-sample{margin:0;padding:14px;background:#fff;border-radius:6px;font-size:16px}
 .st-g-demo .st-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 @media (max-width:900px){.st-guards{grid-template-columns:1fr}}
+/* ---------- Start from a template ---------- */
+.st-tpl{padding-block:8px 40px}
+.st-tpl h2{font-size:clamp(30px,3.6vw,44px);line-height:1.08;font-weight:800;margin:0;padding-top:40px;border-top:2px solid var(--si)}
+.st-tpls{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.st-tpls .tpl{padding:10px;border-radius:12px;border-color:var(--sline)}
+.st-tpls .tpl[aria-pressed=true]{border-color:var(--sb);box-shadow:inset 0 0 0 2px var(--sb)}
+.st-tpls .tpl-thumb{padding:12px;gap:9px;border-radius:9px}
+.st-tpls .tpl-t b{font-size:17px}
+.st-tpls .tpl-t small{font-size:14px;color:var(--sm)}
+@media (max-width:900px){.st-tpls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ---------- Showcase: the rebuilt site as a design shot ---------- */
 .st-show{padding-block:24px 88px;border-top:1px solid var(--sline)}
@@ -833,6 +876,11 @@ body.in-story .top,body.in-story .app{display:none}
       </div>
       <label class="fld"><span>Screenshot of their current site (optional)</span><input type="file" id="shotIn" accept="image/png,image/jpeg,image/webp"></label>
       <div class="fld-row" id="shotRow" hidden><span class="tog">Used as the Before view</span><button class="tb sm" id="shotClear" type="button">Remove</button></div>
+    </section>
+    <section class="blk">
+      <h2>Template</h2>
+      <p class="hint">A whole starting point: look, layout and motion together. Change any part after.</p>
+      <div class="tpls" id="tplList"></div>
     </section>
     <section class="blk">
       <h2>Look</h2>
@@ -993,6 +1041,12 @@ body.in-story .top,body.in-story .app{display:none}
       </div>
       <p class="st-note">The “before” is a specimen: <span class="st-brand"></span>'s content laid out the way older sites commonly are, with the faults they commonly have. It is not a scan of their live site. Taps and sizes are measured on the page shown.</p>
     </div>
+  </section>
+
+  <section class="st-tpl st-wrap" aria-labelledby="stTplT">
+    <h2 id="stTplT">Start from a template.</h2>
+    <p class="st-kind-sub">Each one changes the look, layout and motion of the whole site at once. Pick one, then see it below.</p>
+    <div class="tpls st-tpls" id="stTpls"></div>
   </section>
 
   <section class="st-show st-wrap" aria-labelledby="shT">
@@ -3519,6 +3573,7 @@ function apply() {
   updateSR();
   renderSpec();
   scheduleLiveLaws();
+  renderTemplates();
   renderStory();
 }
 const set = patch => { state = { ...state, ...patch }; apply(); };
@@ -5632,6 +5687,83 @@ function showQr() {
   $('#qrDlg').showModal();
 }
 
+/* ---------- Templates: whole-site starting points ----------
+   A template is a look plus a set of picks from GROUPS, applied in one click. Every pick can still
+   be changed afterwards, and share links carry the result like any other choice. */
+const TEMPLATES = [
+  { id: 'calm', name: 'Clinic calm', blurb: 'Warm, reassuring, easy to book', look: 'warm',
+    picks: { nav: 'top', hero: 'split', cards: 'raised', buttons: 'pill', corners: 'soft', fonts: 'look', theme: 'look', scroll: 'fade', trans: 'fade', hover: 'lift', loading: 'skeleton' } },
+  { id: 'studio', name: 'Studio minimal', blurb: 'Quiet type, lots of space', look: 'minimal',
+    picks: { nav: 'center', hero: 'center', cards: 'outline', buttons: 'square', corners: 'sharp', fonts: 'look', theme: 'look', scroll: 'rise', trans: 'fade', hover: 'lift', loading: 'bar' } },
+  { id: 'magazine', name: 'Magazine', blurb: 'Big serif headlines, like a printed page', look: 'editorial',
+    picks: { nav: 'center', hero: 'banner', cards: 'flat', buttons: 'text', corners: 'sharp', fonts: 'editorial', theme: 'look', scroll: 'fade', trans: 'wipe', hover: 'fill', loading: 'type' } },
+  { id: 'launch', name: 'Night launch', blurb: 'Dark, glowing, made for a product', look: 'glass',
+    picks: { nav: 'top', hero: 'center', cards: 'glass', buttons: 'pill', corners: 'round', fonts: 'look', theme: 'look', scroll: 'rise', trans: 'zoom', hover: 'glow', loading: 'swarm' } },
+  { id: 'poster', name: 'Poster', blurb: 'Loud type, strong colour', look: 'bold',
+    picks: { nav: 'top', hero: 'banner', cards: 'flat', buttons: 'square', corners: 'sharp', fonts: 'heavy', theme: 'look', scroll: 'rise', trans: 'slide', hover: 'fill', loading: 'bar' } },
+  { id: 'playful', name: 'Playful', blurb: 'Chunky outlines and bright colour', look: 'brutal',
+    picks: { nav: 'top', hero: 'stack', cards: 'look', buttons: 'look', corners: 'def', fonts: 'look', theme: 'look', scroll: 'rise', trans: 'slide', hover: 'magnet', loading: 'dots' } },
+  { id: 'shop', name: 'Shopfront', blurb: 'Clean and bright, products first', look: 'minimal',
+    picks: { nav: 'top', hero: 'stack', cards: 'raised', buttons: 'pill', corners: 'soft', fonts: 'modern', theme: 'light', scroll: 'fade', trans: 'fade', hover: 'lift', loading: 'skeleton' } },
+  { id: 'app', name: 'App dark', blurb: 'A dashboard feel with a side menu', look: 'minimal',
+    picks: { nav: 'side', hero: 'split', cards: 'outline', buttons: 'outline', corners: 'soft', fonts: 'tech', theme: 'dark', scroll: 'none', trans: 'fade', hover: 'glow', loading: 'spinner' } },
+];
+
+// The template in use: every one of its choices matches the current state.
+const currentTemplate = () => TEMPLATES.find(t => t.look === state.look && Object.entries(t.picks).every(([k, v]) => state[k] === v));
+
+// A small wireframe in the template's colours: menu, header and three cards, laid out its way.
+function tplThumb(t) {
+  const look = LOOKS.find(l => l.id === t.look);
+  const dark = t.picks.theme === 'dark', light = t.picks.theme === 'light';
+  const th = el('span', `tpl-thumb tn-${t.picks.nav} th-${t.picks.hero} tc-${t.picks.corners}`);
+  th.style.setProperty('--bg', dark ? THEME_BG.dark : light ? THEME_BG.light : look.sw[0]);
+  th.style.setProperty('--ac', look.sw[1]);
+  th.style.setProperty('--ink', dark ? '#e8e8ec' : look.sw[2] === look.sw[0] ? '#111' : look.sw[2]);
+  th.setAttribute('aria-hidden', 'true');
+  const hero = el('span', 'tt-hero');
+  hero.append(el('i', 'tt-h1'), el('i', 'tt-h2'), el('i', 'tt-btn'), el('i', 'tt-img'));
+  const cards = el('span', 'tt-cards');
+  cards.append(el('i'), el('i'), el('i'));
+  th.append(el('span', 'tt-nav'), hero, cards);
+  return th;
+}
+
+function renderTemplates() {
+  const cur = currentTemplate()?.id;
+  ['#tplList', '#stTpls'].forEach(sel => {
+    const box = $(sel);
+    if (!box) return;
+    box.replaceChildren(...TEMPLATES.map(t => {
+      const b = el('button', 'tpl');
+      b.type = 'button';
+      b.dataset.tpl = t.id;
+      b.setAttribute('aria-pressed', String(t.id === cur));
+      const txt = el('span', 'tpl-t');
+      txt.append(el('b', '', t.name), el('small', '', t.blurb));
+      b.append(tplThumb(t), txt);
+      return b;
+    }));
+  });
+}
+
+function useTemplate(id) {
+  const t = TEMPLATES.find(x => x.id === id);
+  if (!t) return;
+  set({ look: t.look, ...t.picks });
+  // The radio buttons in the panel follow the new choices.
+  $$('#looks input, #groups input').forEach(i => { i.checked = state[i.name] === i.value; });
+  playLoading();
+}
+
+function wireTemplates() {
+  ['#tplList', '#stTpls'].forEach(sel => $(sel).addEventListener('click', e => {
+    const b = e.target.closest('[data-tpl]');
+    if (b) useTemplate(b.dataset.tpl);
+  }));
+  renderTemplates();
+}
+
 /* ---------- Story mode: the page the client sees ----------
    One question, three people trying their site, the rebuild, the evidence, the price.
    It reuses the live preview: the same frame moves into the story as a phone and back out again. */
@@ -6080,6 +6212,7 @@ function wire() {
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && touring) stopTour(); });
   wireRates();
   wireStory();
+  wireTemplates();
   showLinkNote();
   $('#qrClose').addEventListener('click', () => $('#qrDlg').close());
 

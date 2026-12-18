@@ -427,6 +427,9 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
   .vpwrap.nav-side .s-foot{grid-column:1}
   .vpwrap.hero-banner .hero{padding:24px}
 }
+/* Rebuilt sites give every menu link and button a 44px target (laws.md L18, Fitts's law); the dated Before keeps its small ones. */
+.vpwrap:not([data-look=legacy]) .s-nav a{min-height:44px;display:inline-flex;align-items:center}
+.vpwrap:not([data-look=legacy]) .btn{min-height:44px}
 
 /* Client meeting tools */
 .meet-btns{display:flex;flex-wrap:wrap;gap:8px}
@@ -482,6 +485,162 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
 .law-warn .law-s{background:#fbe3c8;color:#7a3e00}
 .law-person .law-s{background:#e2e6f3;color:#2a3560}
 
+/* ---------- Story mode: the client-facing page ---------- */
+.story{display:none;--sp:#f6f5f0;--si:#161a26;--sm:#4f5566;--sn:#1b2142;--sn2:#262e57;--sb:#2b3fc6;--sline:#d9d6cc;--sred:#ff7d6b;--sgreen:#6be3a8;background:var(--sp);color:var(--si);font:17px/1.6 "Inter",system-ui,sans-serif;min-height:100vh}
+body.in-story{background:#f6f5f0}
+body.in-story .story{display:block}
+body.in-story .top,body.in-story .app{display:none}
+.st-open{margin-left:auto}
+.st-wrap{max-width:1180px;margin:0 auto;padding-inline:max(24px,env(safe-area-inset-left,0px))}
+.story h1,.story h2,.story h3{font-family:"Inter",system-ui,sans-serif;letter-spacing:-.035em;margin:0}
+.st-top{max-width:1180px;margin:0 auto;padding:20px max(24px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between}
+.st-logo{display:flex;align-items:center;gap:10px;font-size:17px}
+.st-logo i{width:26px;height:26px;border-radius:7px;background:var(--si);box-shadow:inset -9px 0 0 var(--sb)}
+.st-logo span{color:var(--sm)}
+.st-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;border:2px solid var(--sb);background:var(--sb);color:#fff;font:600 16px/1 "Inter",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),background-color .18s}
+.st-btn:hover{transform:translateY(-1px)}
+.st-btn:active{transform:translateY(1px)}
+.st-btn:focus-visible,.st-tog:focus-visible,.st-tab:focus-visible{outline:3px solid #f2b705;outline-offset:3px}
+.st-ghost{background:transparent;color:var(--si);border-color:var(--si)}
+.st-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* Hero */
+.st-hero{padding-block:56px 72px}
+.st-hero h1{font-size:clamp(44px,7.2vw,96px);line-height:.98;font-weight:800;max-width:15ch;text-wrap:balance}
+.st-hero-g{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;margin-top:44px;align-items:start}
+.st-lede{font-size:20px;line-height:1.6;color:#2b3040;max-width:34em;margin:0}
+.st-index{margin:0;background:var(--sn);color:#e9ebf5;border-radius:10px;padding:28px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.st-dots{display:grid;grid-template-columns:repeat(6,14px);gap:8px}
+.st-dot{width:14px;height:14px;border-radius:50%;background:#3a4373;animation:st-pop .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 35ms)}
+.st-dot.st-fixed{background:var(--sred)}
+.st-dot.st-warn{background:#f2b705}
+.st-dot.st-person{background:#8f9bd6}
+.st-dot.st-pass{background:#3f4a80}
+.st-index figcaption{display:grid;gap:6px;font-size:15px;line-height:1.5}
+.st-index figcaption b{font-size:18px;color:#fff;letter-spacing:-.01em}
+@keyframes st-pop{from{transform:scale(0);opacity:0}}
+
+/* The three people */
+.st-demo{padding-block:8px 88px}
+.st-panel{background:var(--sn);color:#e9ebf5;border-radius:12px;padding:32px}
+.st-panel h2{font-size:26px;color:#fff;letter-spacing:-.02em}
+.st-sub{margin:6px 0 26px;color:#b9bfd8;font-size:16px}
+.st-grid{display:grid;grid-template-columns:250px minmax(0,400px) minmax(0,1fr);gap:24px;align-items:start}
+.st-togs{display:grid;gap:10px}
+.st-tog{display:grid;gap:4px;text-align:left;padding:14px 16px;border-radius:6px;border:1px solid #3b4478;background:var(--sn2);color:#fff;font:inherit;cursor:pointer;transition:background-color .2s,color .2s,transform .18s}
+.st-tog:hover{transform:translateX(2px)}
+.st-tog b{font-size:16px}
+.st-tog span{font-size:13.5px;color:#c4c9e0}
+.st-tog em{font-style:normal;font-size:12px;font-weight:700}
+.st-tog em::before{content:"Off"}
+.st-tog[aria-pressed=true]{background:#fff;color:var(--si)}
+.st-tog[aria-pressed=true] span{color:#4f5566}
+.st-tog[aria-pressed=true] em::before{content:"On"}
+.st-rb{margin-top:10px}
+.st-rb[aria-pressed=true]{background:#c3f0d6}
+.st-frame{display:block}
+.st-frame .frame{width:100%;border:12px solid #0d1122;border-radius:40px;box-shadow:0 30px 60px -25px rgba(0,0,0,.6)}
+.st-frame .chrome{display:none}
+.st-frame .vpwrap{height:min(640px,70vh)}
+.st-side{display:grid;gap:14px}
+.st-box{background:#0f1328;border-radius:8px;padding:18px 20px;min-height:110px}
+.st-box h3{font-size:13px;font-weight:600;color:#b9bfd8;letter-spacing:0;margin-bottom:10px}
+.st-say{font:15px/1.7 ui-monospace,"SF Mono",Menlo,monospace;color:var(--sred)}
+.st-say.st-good{color:var(--sgreen)}
+.st-w{animation:st-in .25s ease both}
+@keyframes st-in{from{opacity:0}}
+.st-quiet{margin:0;color:#c4c9e0;font:15px/1.5 "Inter",system-ui,sans-serif}
+.st-taps p{margin:0 0 6px;font-size:15px}
+.st-ok{color:var(--sgreen)}
+.st-no{color:var(--sred)}
+.st-note{margin:22px 0 0;font-size:13.5px;color:#aab0cc;max-width:70em}
+/* Margaret: zoomed in and slightly blurred; older builds also fade their text. */
+.vpwrap.p-eyes .site{zoom:1.7}
+.vpwrap.p-eyes .vp{filter:blur(.6px)}
+.vpwrap.p-eyes[data-look=legacy] .vp{filter:blur(.9px) contrast(.7)}
+/* Dev's tap: a dot that wobbles toward its target, then shows hit or miss. */
+.st-cursor{position:absolute;left:-14px;top:-14px;z-index:30;width:28px;height:28px;border-radius:50%;background:rgba(43,63,198,.35);border:2px solid #2b3fc6;pointer-events:none;transition:transform .14s ease}
+.st-cursor.hit{background:rgba(31,170,99,.35);border-color:#1faa63}
+.st-cursor.miss{background:rgba(220,60,40,.3);border-color:#d63c28}
+
+/* Evidence binder */
+.st-proof{padding-block:24px 88px;border-top:1px solid var(--sline)}
+.st-proof h2,.st-plan h2{font-size:clamp(34px,4.4vw,56px);line-height:1.04;font-weight:800;margin:56px 0 18px;max-width:20ch}
+.st-binder{display:grid;grid-template-columns:300px minmax(0,1fr);gap:0;margin-top:40px;align-items:start}
+.st-tabs{display:grid;gap:8px;padding-top:8px}
+.st-tab{text-align:left;padding:14px 16px;border:1px solid rgba(0,0,0,.25);border-radius:6px 0 0 6px;font:700 16px/1.2 "Inter",system-ui,sans-serif;color:#161a26;cursor:pointer;margin-right:-1px;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.st-tab[aria-pressed=true]{transform:translateX(14px)}
+.st-t1{background:#ec6650}.st-t2{background:#f3a04a}.st-t3{background:#62b56f}.st-t4{background:#a08ad8}
+.st-page{background:#fff;border:1px solid var(--sline);border-left:12px solid;border-radius:0 8px 8px 0;padding:30px 36px;min-height:360px;display:grid;gap:14px;align-content:start}
+.st-page.st-t1{border-left-color:#ec6650}.st-page.st-t2{border-left-color:#f3a04a}.st-page.st-t3{border-left-color:#62b56f}.st-page.st-t4{border-left-color:#a08ad8}
+.st-page h3{font-size:24px;margin-bottom:4px}
+.st-law{display:grid;grid-template-columns:72px 1fr;gap:2px 14px;padding-bottom:14px;border-bottom:1px solid #ece9e0}
+.st-law b{font-size:16.5px;letter-spacing:-.01em}
+.st-law p{grid-column:2;margin:0;font-size:15px;color:var(--sm)}
+.st-chip{grid-row:span 2;align-self:start;text-align:center;font-size:12px;font-weight:700;padding:4px 0;border-radius:999px;background:#eceae3}
+.st-fixed .st-chip{background:#ffe0d9;color:#8a2412}
+.st-pass .st-chip{background:#dcefe3;color:#145c34}
+.st-warn .st-chip{background:#fdecc0;color:#6b4a00}
+.st-person .st-chip{background:#e5e3f6;color:#3b3170}
+
+/* Plan */
+.st-plan{padding-block:24px 72px;border-top:1px solid var(--sline)}
+.st-plan-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;margin-top:36px}
+.st-price-card{background:#fff;border:1px solid var(--sline);border-radius:10px;padding:32px;display:grid;gap:6px;align-content:start}
+.st-k{font-size:14px;font-weight:600;color:var(--sm)}
+.st-price{font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.st-price-d{font-size:15px;color:var(--sm)}
+.st-plan h3{font-size:20px;margin-bottom:12px}
+.st-incl{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.st-incl li{padding-left:30px;position:relative;font-size:17px}
+.st-incl li::before{content:"";position:absolute;left:0;top:.45em;width:16px;height:9px;border-left:3px solid var(--sb);border-bottom:3px solid var(--sb);transform:rotate(-45deg)}
+.st-foot{padding-block:28px 48px;border-top:1px solid var(--sline);font-size:14px;color:var(--sm)}
+
+@media (max-width:1000px){
+  .st-hero-g,.st-plan-g,.st-binder{grid-template-columns:1fr}
+  .st-grid{grid-template-columns:1fr}
+  .st-togs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .st-tab{border-radius:6px}
+  .st-tab[aria-pressed=true]{transform:none;outline:3px solid #161a26}
+  .st-page{border-radius:8px}
+}
+@media (prefers-reduced-motion:reduce){.st-dot,.st-w{animation:none}.st-btn,.st-tog,.st-tab,.st-cursor{transition:none}}
+.st-note-in{margin-top:8px;padding:14px 18px;border-radius:8px;background:#fff3c4;color:#161a26;font-size:16px;max-width:1132px}
+
+/* ---------- Showcase: the rebuilt site as a design shot ---------- */
+.st-show{padding-block:24px 88px;border-top:1px solid var(--sline)}
+.st-show h2{font-size:clamp(34px,4.4vw,56px);line-height:1.04;font-weight:800;margin:56px 0 18px;max-width:20ch}
+.sh-scene{--rx:0deg;--ry:0deg;position:relative;margin-top:36px;height:640px;border-radius:18px;overflow:hidden;perspective:1600px;
+  background:radial-gradient(70% 90% at 18% 12%,color-mix(in srgb,var(--sh-a) 55%,#fff) 0%,transparent 62%),radial-gradient(60% 80% at 88% 90%,color-mix(in srgb,var(--sh-a) 80%,#000) 0%,transparent 60%),linear-gradient(135deg,color-mix(in srgb,var(--sh-a) 30%,var(--sh-b)) 0%,color-mix(in srgb,var(--sh-a) 65%,#111) 100%)}
+.sh-scene::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(rgba(255,255,255,.5) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(to bottom,#000,transparent 70%)}
+.sh-tilt{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.sh-browser{position:absolute;left:7%;top:80px;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 50px 90px -30px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.08);animation:sh-rise .9s cubic-bezier(.2,.8,.2,1) both}
+.sh-bar{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#f1f1f3;border-bottom:1px solid #e2e2e6}
+.sh-bar i{width:10px;height:10px;border-radius:50%;background:#d4d4da}
+.sh-url{margin-left:14px;flex:1;max-width:340px;height:20px;border-radius:6px;background:#fff;font:12px/20px ui-monospace,Menlo,monospace;color:#555;padding-left:10px;overflow:hidden}
+.sh-phone{position:absolute;padding:9px;border-radius:38px;background:#0d0f17;box-shadow:0 60px 80px -30px rgba(0,0,0,.6),inset 0 0 0 2px #2b2f3d}
+.sh-phone .sh-screen{border-radius:30px}
+.sh-p1{right:21%;top:118px;transform:translateZ(60px) rotate(-5deg);animation:sh-rise .9s .15s cubic-bezier(.2,.8,.2,1) both,sh-float 7s 1s ease-in-out infinite}
+.sh-p2{right:5%;top:70px;transform:translateZ(110px) rotate(6deg);animation:sh-rise .9s .3s cubic-bezier(.2,.8,.2,1) both,sh-float 8s 1.4s ease-in-out infinite reverse}
+.sh-screen{position:relative;overflow:hidden;background:#fff}
+.sh-wrap{position:absolute;left:0;top:0;transform-origin:0 0;border:0!important;border-radius:0!important}
+.sh-wrap .vp{height:100%;overflow:hidden}
+@keyframes sh-rise{from{opacity:0;translate:0 40px}}
+@keyframes sh-float{50%{translate:0 -12px}}
+.sh-cap{margin:14px 0 0;color:var(--sm);font-size:15px}
+.sh-strip{display:flex;justify-content:safe center;gap:28px;overflow-x:auto;padding:36px 4px 56px;margin-top:28px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.sh-card{margin:0;flex:none;scroll-snap-align:start;display:grid;gap:14px;justify-items:center}
+.sh-card .sh-phone{position:relative;box-shadow:0 22px 34px -22px rgba(0,0,0,.5),inset 0 0 0 2px #2b2f3d;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.sh-card:hover .sh-phone{transform:translateY(-10px)}
+.sh-card figcaption{font-weight:700;font-size:15px}
+@media (max-width:1000px){
+  .sh-scene{height:auto;aspect-ratio:auto;padding:24px;display:block}
+  .sh-tilt{position:relative;transform:none}
+  .sh-browser{position:relative;left:0;top:0;transform-origin:0 0;scale:.42;margin-bottom:-280px}
+  .sh-p1,.sh-p2{display:none}
+}
+@media (prefers-reduced-motion:reduce){.sh-browser,.sh-p1,.sh-p2{animation:none}.sh-tilt,.sh-card .sh-phone{transition:none}}
+
 </style>
 </head>
 <body>
@@ -489,6 +648,7 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
   <div>
     <h1>Rebuild Studio</h1>
   </div>
+  <button class="tb pri st-open" id="storyBtn" type="button">Client story</button>
   <p class="intro">Pick a look and how each part behaves. Then run Swarm rebuild to show your client their current site turning into the new one.</p>
 </header>
 
@@ -572,21 +732,6 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
         <button class="tb" id="qrBtn" type="button">Open on phone</button>
       </div>
     </div>
-    <dialog class="cmp" id="cmpDlg" aria-labelledby="cmpTitle">
-      <div class="cmp-head">
-        <h2 id="cmpTitle">Compare looks</h2>
-        <span class="cmp-l" id="cmpLeft"></span>
-        <label class="cmp-r">against <select id="cmpLook"></select></label>
-        <button class="tb sm" id="cmpClose" type="button">Close</button>
-      </div>
-      <div class="cmp-panes" id="cmpPanes"></div>
-    </dialog>
-    <dialog class="qr" id="qrDlg" aria-labelledby="qrTitle">
-      <h2 id="qrTitle">Scan to open this demo on a phone</h2>
-      <div id="qrBox"></div>
-      <p class="qr-link" id="qrLink"></p>
-      <button class="tb sm" id="qrClose" type="button">Close</button>
-    </dialog>
 
     <div class="frame">
       <div class="chrome">
@@ -634,6 +779,108 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
     </div>
   </section>
 </main>
+
+<div class="story" id="story">
+  <header class="st-top">
+    <span class="st-logo"><i aria-hidden="true"></i><b class="st-brand"></b> <span>rebuilt</span></span>
+    <button class="st-btn st-ghost" id="studioBtn" type="button">Studio</button>
+  </header>
+
+  <p class="st-wrap st-note-in" id="stNote" hidden></p>
+  <section class="st-hero st-wrap">
+    <h1 id="stQ"></h1>
+    <div class="st-hero-g">
+      <div>
+        <p class="st-lede" id="stLede"></p>
+        <div class="st-cta">
+          <button class="st-btn" id="stTry" type="button">Try it their way</button>
+          <a class="st-btn st-ghost" href="#stProof">What changes</a>
+        </div>
+      </div>
+      <figure class="st-index">
+        <div class="st-dots" id="stDots" aria-hidden="true"></div>
+        <figcaption><b>The <span class="st-host"></span> check</b><span id="stIdx"></span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="st-demo st-wrap" id="stDemo" aria-labelledby="stDemoT">
+    <div class="st-panel">
+      <h2 id="stDemoT"></h2>
+      <p class="st-sub">Turn on one person at a time, or all three. Then switch to the rebuild.</p>
+      <div class="st-grid">
+        <div class="st-togs">
+          <button class="st-tog" data-p="eyes" type="button" aria-pressed="false"><b>Her eyesight</b><span>Margaret, 74 · reads at 170% zoom</span><em></em></button>
+          <button class="st-tog" data-p="hand" type="button" aria-pressed="false"><b>His hand</b><span>Dev, 61 · a slight tremor</span><em></em></button>
+          <button class="st-tog" data-p="sr" type="button" aria-pressed="false"><b>Her screen reader</b><span>Amara, 29 · listens to every page</span><em></em></button>
+          <button class="st-tog st-rb" data-p="rebuilt" type="button" aria-pressed="false"><b>Rebuilt</b><span>The same site, rebuilt</span><em></em></button>
+        </div>
+        <div class="stage st-frame" id="stFrame" data-device="phone"></div>
+        <div class="st-side">
+          <div class="st-box"><h3>The screen reader says</h3><div class="st-say" id="stSay" aria-live="polite"></div></div>
+          <div class="st-box"><h3>His taps</h3><div class="st-taps" id="stTaps" aria-live="polite"></div></div>
+        </div>
+      </div>
+      <p class="st-note">The “before” is a specimen: <span class="st-brand"></span>'s content laid out the way older sites commonly are, with the faults they commonly have. It is not a scan of their live site. Taps and sizes are measured on the page shown.</p>
+    </div>
+  </section>
+
+  <section class="st-show st-wrap" aria-labelledby="shT">
+    <h2 id="shT">Your new site.</h2>
+    <p class="st-lede">Every screen below is the real rebuilt page, live. Move your pointer over it.</p>
+    <div class="sh-scene" id="shScene"></div>
+    <p class="sh-cap" id="shCap"></p>
+    <div class="sh-strip" id="shStrip" aria-label="Every page, on a phone"></div>
+  </section>
+
+  <section class="st-proof st-wrap" id="stProof">
+    <h2>What we change, and how we check it.</h2>
+    <p class="st-lede">Every page is checked against 22 web page laws before anyone sees it: from WCAG 2.2, Nielsen's usability heuristics and the laws of UX. Fixes are made in the rebuild; anything we can't judge alone, we look at together.</p>
+    <div class="st-binder">
+      <div class="st-tabs" id="stTabs"></div>
+      <div class="st-page" id="stPage"></div>
+    </div>
+  </section>
+
+  <section class="st-plan st-wrap">
+    <h2>What it takes.</h2>
+    <div class="st-plan-g">
+      <div class="st-price-card">
+        <span class="st-k">Estimate</span>
+        <b class="st-price" id="stPrice"></b>
+        <span class="st-price-d" id="stPriceD"></span>
+        <div class="st-cta">
+          <button class="st-btn" id="stPdf" type="button">Save the plan as PDF</button>
+          <button class="st-btn st-ghost" id="stQr" type="button">Open on your phone</button>
+          <button class="st-btn st-ghost" id="stLink" type="button">Copy link</button>
+        </div>
+      </div>
+      <div>
+        <h3>What's included</h3>
+        <ul class="st-incl" id="stIncl"></ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="st-foot st-wrap">
+    <p>An estimate, not a quote. The people above are illustrations, not real customers. Passing these checks is a record of tests, not a certificate of compliance.</p>
+  </footer>
+</div>
+<dialog class="cmp" id="cmpDlg" aria-labelledby="cmpTitle">
+  <div class="cmp-head">
+    <h2 id="cmpTitle">Compare looks</h2>
+    <span class="cmp-l" id="cmpLeft"></span>
+    <label class="cmp-r">against <select id="cmpLook"></select></label>
+    <button class="tb sm" id="cmpClose" type="button">Close</button>
+  </div>
+  <div class="cmp-panes" id="cmpPanes"></div>
+</dialog>
+<dialog class="qr" id="qrDlg" aria-labelledby="qrTitle">
+  <h2 id="qrTitle">Scan to open this demo on a phone</h2>
+  <div id="qrBox"></div>
+  <p class="qr-link" id="qrLink"></p>
+  <button class="tb sm" id="qrClose" type="button">Close</button>
+</dialog>
 <div class="print-sheet" id="printSheet" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <!-- Deuteranopia (red-green colour blindness) simulation for the accessibility view -->
@@ -3024,28 +3271,31 @@ function setMode(prefix, val) {
   wrap.classList.add(prefix + '-' + val);
 }
 
+// How the rebuilt site is dressed: its option classes and colour variables. The live preview and
+// the showcase copies both use this, so they always match.
+function afterStyle() {
+  const look = LOOKS.find(l => l.id === state.look);
+  const bg = THEME_BG[state.theme] || look.sw[0];
+  const vars = {};
+  if (state.corners !== 'def') vars['--rr'] = CORNERS[state.corners];
+  if (state.useColor || state.theme !== 'look') {
+    const base = state.useColor ? state.color : look.sw[1];
+    // A brand colour is used as given; a look's own accent is nudged if a theme makes it vanish.
+    const accent = state.useColor || contrast(base, bg) >= 3 ? base : readable(base, bg);
+    Object.assign(vars, { '--accent': accent, '--on-accent': inkOn(accent), '--accent-text': readable(base, bg) });
+  }
+  return { cls: CLASS_GROUPS.map(k => k + '-' + state[k]), vars };
+}
 function apply() {
   const before = state.view === 'before';
   wrap.dataset.look = before ? 'legacy' : state.look;
   setMode('hv', state.hover);
   setMode('sx', state.search);
-  const style = wrap.style;
-  if (before || state.corners === 'def') style.removeProperty('--rr'); else style.setProperty('--rr', CORNERS[state.corners]);
-  // Layout and type options apply to the rebuilt site only; Before keeps the dated look.
-  CLASS_GROUPS.forEach(k => {
-    [...wrap.classList].filter(c => c.startsWith(k + '-')).forEach(c => wrap.classList.remove(c));
-    if (!before) wrap.classList.add(k + '-' + state[k]);
-  });
-  const look = LOOKS.find(l => l.id === state.look);
-  const bg = THEME_BG[state.theme] || look.sw[0];
-  if (!before && (state.useColor || state.theme !== 'look')) {
-    const base = state.useColor ? state.color : look.sw[1];
-    // A brand colour is used as given; a look's own accent is nudged if a theme makes it vanish.
-    const accent = state.useColor || contrast(base, bg) >= 3 ? base : readable(base, bg);
-    style.setProperty('--accent', accent);
-    style.setProperty('--on-accent', inkOn(accent));
-    style.setProperty('--accent-text', readable(base, bg));
-  } else ['--accent', '--on-accent', '--accent-text'].forEach(p => style.removeProperty(p));
+  // Layout, type and colour options apply to the rebuilt site only; Before keeps the dated look.
+  const { cls, vars } = before ? { cls: [], vars: {} } : afterStyle();
+  CLASS_GROUPS.forEach(k => [...wrap.classList].filter(c => c.startsWith(k + '-')).forEach(c => wrap.classList.remove(c)));
+  wrap.classList.add(...cls);
+  ['--rr', '--accent', '--on-accent', '--accent-text'].forEach(p => { if (vars[p]) wrap.style.setProperty(p, vars[p]); else wrap.style.removeProperty(p); });
   $$('.brand-name').forEach(e => { e.textContent = state.brand; });
   $('#url').textContent = state.site?.host || slug(state.brand) + '.com';
   renderCurrent();
@@ -3058,6 +3308,7 @@ function apply() {
   updateSR();
   renderSpec();
   scheduleLiveLaws();
+  renderStory();
 }
 const set = patch => { state = { ...state, ...patch }; apply(); };
 
@@ -3076,9 +3327,9 @@ function renderCurrent() {
   liveResults = {};
   renderLaws();
   if (!s.pages.some(p => p.id === state.page)) state = { ...state, page: 'home' };
-  $$('.pg').forEach(p => { p.hidden = p.dataset.pg !== state.page; });
+  $$('.pg', site).forEach(p => { p.hidden = p.dataset.pg !== state.page; });
   markNav();
-  const mark = $('.mark');
+  const mark = $('.mark', site);
   mark.classList.toggle('logo', !!s.logo);
   mark.style.backgroundImage = s.logo ? `url("${s.logo}")` : '';
 }
@@ -3405,7 +3656,7 @@ function serviceNames(site) {
 }
 
 function renderSite(site) {
-  const nav = $('.s-nav');
+  const nav = $('#site .s-nav');
   nav.replaceChildren(...site.pages.map(p => {
     const a = el('a', '', p.title);
     a.href = '#';
@@ -3426,7 +3677,7 @@ function renderSite(site) {
     });
     return sec;
   }));
-  const foot = $('.s-foot');
+  const foot = $('#site .s-foot');
   const copy = el('span', '', '© ');
   copy.append(el('span', 'brand-name', state.brand));
   foot.replaceChildren(el('span', '', site.footer || site.host || ''), copy);
@@ -3687,18 +3938,18 @@ function renderSpec() {
 }
 
 /* ---------- Pages & transitions ---------- */
-function markNav() { $$('.s-nav a').forEach(a => { if (a.dataset.page === state.page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
+function markNav() { $$('.s-nav a', site).forEach(a => { if (a.dataset.page === state.page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
 async function go(page, instant) {
-  if (page === state.page || !$$('.pg').some(p => p.dataset.pg === page)) return;
-  const cur = $(`.pg[data-pg="${state.page}"]`);
+  if (page === state.page || !$$('.pg', site).some(p => p.dataset.pg === page)) return;
+  const cur = $(`.pg[data-pg="${state.page}"]`, site);
   state = { ...state, page };
   markNav();
-  const show = () => { $$('.pg').forEach(p => { p.hidden = p.dataset.pg !== page; }); vp.scrollTop = 0; updateSR(); scheduleLiveLaws(); };
+  const show = () => { $$('.pg', site).forEach(p => { p.hidden = p.dataset.pg !== page; }); vp.scrollTop = 0; updateSR(); scheduleLiveLaws(); };
   if (instant || reduced()) return show();
   const [out, inn] = TRANS[state.trans];
   if (cur) try { await cur.animate(out, { duration: 200, easing: 'ease-in' }).finished; } catch (e) { /* interrupted: continue */ }
   show();
-  $(`.pg[data-pg="${page}"]`).animate(inn, { duration: 340, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  $(`.pg[data-pg="${page}"]`, site).animate(inn, { duration: 340, easing: 'cubic-bezier(.2,.8,.2,1)' });
 }
 
 /* ---------- Loading ---------- */
@@ -4331,7 +4582,7 @@ async function playTour() {
       caption('Booking and enquiries');
       await go(formPage.id);
       if (!await tourWait(700)) return;
-      const f = $(`.pg[data-pg="${formPage.id}"] [data-form]`);
+      const f = $(`.pg[data-pg="${formPage.id}"] [data-form]`, site);
       const first = f?.querySelector('input');
       if (first) { for (const ch of 'Alex') { first.value += ch; await sleep(110); } }
       if (!await tourWait(500)) return;
@@ -4474,6 +4725,10 @@ function showLinkNote() {
   const box = $('#linkNote');
   box.replaceChildren(el('b', '', 'Note from the link: '), note);
   box.hidden = false;
+  // The client's note also shows on the story, where their link opens.
+  const st = $('#stNote');
+  st.replaceChildren(el('b', '', 'Note from the link: '), note);
+  st.hidden = false;
 }
 
 // Printable spec: a plain sheet with the picks, estimate, link and QR code. "Save as PDF" in the print dialog.
@@ -4665,7 +4920,7 @@ function clearSite() {
    The law titles and texts come from laws.md (build.py puts them here). Each law that is not for a
    person to judge has a check below with the same id; build.py stops if the two lists disagree.
    Checks never change the site they are given: they return a new copy. */
-const LAWS = [{"id": "L01", "title": "One clear main heading", "good": "Every page opens with one heading that says what the business does, in under 80 characters.", "bad": "No heading, a logo as the only heading, or a slogan that says nothing (\"Welcome\").", "mode": "fixes", "rebuild": "an empty heading becomes the business name; a long one is cut at a word."}, {"id": "L02", "title": "One obvious next step", "good": "The home page has one main button (\"Book a session\", \"Order online\") that goes somewhere real.", "bad": "No button, or five equal buttons competing for attention.", "mode": "fixes", "rebuild": "a missing or broken main button is pointed at the contact page; extra buttons beyond two are dropped."}, {"id": "L03", "title": "Short navigation", "good": "Seven menu items or fewer, so the whole menu can be taken in at once.", "bad": "Long menus with every page listed, which slow every choice.", "mode": "fixes", "rebuild": "keeps the home page, the first five pages and the contact page."}, {"id": "L04", "title": "Clear, unique page names", "good": "Short menu labels (under 24 characters) that each name a different page.", "bad": "Two \"Services\" items, \"Click here\", or a whole sentence in the menu.", "mode": "fixes", "rebuild": "long labels are cut at a word and repeats are numbered."}, {"id": "L05", "title": "Contact is one click away", "good": "A contact page with a short form, reachable from the menu on every page.", "bad": "Contact details buried in the footer of one page, or missing.", "mode": "fixes", "rebuild": "adds a Contact page with an enquiry form when none exists."}, {"id": "L06", "title": "No dead ends", "good": "Every button and link goes to a page that exists.", "bad": "Buttons that do nothing, or point at a page that was removed.", "mode": "fixes", "rebuild": "broken buttons are pointed at the contact page."}, {"id": "L07", "title": "Short paragraphs", "good": "Paragraphs of 80 words or fewer, so people can scan.", "bad": "Walls of text copied from a brochure.", "mode": "fixes", "rebuild": "long paragraphs are split at sentence ends."}, {"id": "L08", "title": "Headings that say something", "good": "Each section has its own heading, under 70 characters, never repeated on the same page.", "bad": "Empty headings, the same heading twice, or a paragraph set as a heading.", "mode": "fixes", "rebuild": "repeats are removed and long headings are cut at a word."}, {"id": "L09", "title": "A few choices at a time", "good": "Up to 9 cards, 12 prices, 10 questions or 12 photos in one section.", "bad": "Forty service tiles in one grid.", "mode": "fixes", "rebuild": "trims long lists to those limits and says what was left out."}, {"id": "L10", "title": "No empty or placeholder sections", "good": "Every section has real content.", "bad": "\"Lorem ipsum\", \"Coming soon\", \"Under construction\", empty grids.", "mode": "fixes", "rebuild": "removes empty sections and placeholder text."}, {"id": "L11", "title": "No repeated content", "good": "Each piece of text appears once per page.", "bad": "The same paragraph or card shown twice (common when a page is read twice by a carousel).", "mode": "fixes", "rebuild": "drops the second copy."}, {"id": "L12", "title": "Calm, plain text", "good": "Sentence case and plain words.", "bad": "WHOLE SENTENCES IN CAPITALS, or \"Book now!!!\".", "mode": "fixes", "rebuild": "capital-letter sentences become sentence case; repeated ! and ? are reduced to one."}, {"id": "L13", "title": "Short forms with labels", "good": "Five fields or fewer, each with a visible label, and a button that says what happens (\"Request booking\").", "bad": "Long forms, placeholder-only fields, and a button that just says \"Submit\".", "mode": "fixes", "rebuild": "keeps the first five fields, labels any unlabelled field, and renames vague buttons."}, {"id": "L14", "title": "Pictures are described", "good": "Pictures that carry meaning have alt text; decorative ones are marked as decorative.", "bad": "Product photos with no description for screen reader users.", "mode": "fixes", "rebuild": "card photos take the card's title as their description; hero and gallery photos are marked decorative."}, {"id": "L15", "title": "Proof that builds trust", "good": "Real reviews, a real address or phone number, opening hours.", "bad": "No way to tell the business is real.", "mode": "checks", "rebuild": "reports when none were found. It never invents reviews or details."}, {"id": "L16", "title": "Readable contrast", "good": "Body text and button text at least 4.5 to 1 against their background.", "bad": "Light grey on white, or white text on a pale brand colour.", "mode": "live", "rebuild": "measures the body text and main button in the current look and colour."}, {"id": "L17", "title": "Readable text size", "good": "Body text at 16px or more on a computer (15px or more on a phone), with lines of no more than about 85 characters.", "bad": "12px grey text in lines that run the full width of a wide screen.", "mode": "live", "rebuild": "measures the body text size and line length."}, {"id": "L18", "title": "Big enough tap targets", "good": "Buttons and menu links at least 24 by 24 pixels (44 on a phone is better).", "bad": "Tiny links squeezed together that are easy to miss.", "mode": "live", "rebuild": "measures every visible button and menu link."}, {"id": "L19", "title": "No sideways scrolling", "good": "The page fits the screen width on phones, tablets and computers.", "bad": "A page that has to be dragged sideways to read.", "mode": "live", "rebuild": "checks the page width on the current device."}, {"id": "L20", "title": "Fast to load", "good": "Main content visible within 2.5 seconds, reacts to taps within 0.2 seconds, nothing jumps around while loading.", "bad": "Huge images, slow scripts, adverts that push the text down.", "mode": "person", "rebuild": "confirm with Google PageSpeed on the finished site. Rebuilt pages already shrink photos to 1200px WebP."}, {"id": "L21", "title": "Looks like what people expect", "good": "Logo top left, menu at the top, contact in the footer, the familiar patterns of the client's industry.", "bad": "Novel layouts that make visitors relearn how a website works.", "mode": "person", "rebuild": "the looks follow these patterns; check any custom changes."}, {"id": "L22", "title": "Honest and legal", "good": "A privacy notice, cookie choice where required, real prices and real photos.", "bad": "Hidden fees, fake urgency, stock photos passed off as the team.", "mode": "person", "rebuild": "confirm with the client before launch."}];
+const LAWS = [{"id": "L01", "title": "One clear main heading", "good": "Every page opens with one heading that says what the business does, in under 80 characters.", "bad": "No heading, a logo as the only heading, or a slogan that says nothing (\"Welcome\").", "mode": "fixes", "rebuild": "an empty heading becomes the business name; a long one is cut at a word.", "group": "Structure"}, {"id": "L02", "title": "One obvious next step", "good": "The home page has one main button (\"Book a session\", \"Order online\") that goes somewhere real.", "bad": "No button, or five equal buttons competing for attention.", "mode": "fixes", "rebuild": "a missing or broken main button is pointed at the contact page; extra buttons beyond two are dropped.", "group": "Structure"}, {"id": "L03", "title": "Short navigation", "good": "Seven menu items or fewer, so the whole menu can be taken in at once.", "bad": "Long menus with every page listed, which slow every choice.", "mode": "fixes", "rebuild": "keeps the home page, the first five pages and the contact page.", "group": "Structure"}, {"id": "L04", "title": "Clear, unique page names", "good": "Short menu labels (under 24 characters) that each name a different page.", "bad": "Two \"Services\" items, \"Click here\", or a whole sentence in the menu.", "mode": "fixes", "rebuild": "long labels are cut at a word and repeats are numbered.", "group": "Structure"}, {"id": "L05", "title": "Contact is one click away", "good": "A contact page with a short form, reachable from the menu on every page.", "bad": "Contact details buried in the footer of one page, or missing.", "mode": "fixes", "rebuild": "adds a Contact page with an enquiry form when none exists.", "group": "Structure"}, {"id": "L06", "title": "No dead ends", "good": "Every button and link goes to a page that exists.", "bad": "Buttons that do nothing, or point at a page that was removed.", "mode": "fixes", "rebuild": "broken buttons are pointed at the contact page.", "group": "Structure"}, {"id": "L07", "title": "Short paragraphs", "good": "Paragraphs of 80 words or fewer, so people can scan.", "bad": "Walls of text copied from a brochure.", "mode": "fixes", "rebuild": "long paragraphs are split at sentence ends.", "group": "Content"}, {"id": "L08", "title": "Headings that say something", "good": "Each section has its own heading, under 70 characters, never repeated on the same page.", "bad": "Empty headings, the same heading twice, or a paragraph set as a heading.", "mode": "fixes", "rebuild": "repeats are removed and long headings are cut at a word.", "group": "Content"}, {"id": "L09", "title": "A few choices at a time", "good": "Up to 9 cards, 12 prices, 10 questions or 12 photos in one section.", "bad": "Forty service tiles in one grid.", "mode": "fixes", "rebuild": "trims long lists to those limits and says what was left out.", "group": "Content"}, {"id": "L10", "title": "No empty or placeholder sections", "good": "Every section has real content.", "bad": "\"Lorem ipsum\", \"Coming soon\", \"Under construction\", empty grids.", "mode": "fixes", "rebuild": "removes empty sections and placeholder text.", "group": "Content"}, {"id": "L11", "title": "No repeated content", "good": "Each piece of text appears once per page.", "bad": "The same paragraph or card shown twice (common when a page is read twice by a carousel).", "mode": "fixes", "rebuild": "drops the second copy.", "group": "Content"}, {"id": "L12", "title": "Calm, plain text", "good": "Sentence case and plain words.", "bad": "WHOLE SENTENCES IN CAPITALS, or \"Book now!!!\".", "mode": "fixes", "rebuild": "capital-letter sentences become sentence case; repeated ! and ? are reduced to one.", "group": "Content"}, {"id": "L13", "title": "Short forms with labels", "good": "Five fields or fewer, each with a visible label, and a button that says what happens (\"Request booking\").", "bad": "Long forms, placeholder-only fields, and a button that just says \"Submit\".", "mode": "fixes", "rebuild": "keeps the first five fields, labels any unlabelled field, and renames vague buttons.", "group": "Content"}, {"id": "L14", "title": "Pictures are described", "good": "Pictures that carry meaning have alt text; decorative ones are marked as decorative.", "bad": "Product photos with no description for screen reader users.", "mode": "fixes", "rebuild": "card photos take the card's title as their description; hero and gallery photos are marked decorative.", "group": "Content"}, {"id": "L15", "title": "Proof that builds trust", "good": "Real reviews, a real address or phone number, opening hours.", "bad": "No way to tell the business is real.", "mode": "checks", "rebuild": "reports when none were found. It never invents reviews or details.", "group": "Content"}, {"id": "L16", "title": "Readable contrast", "good": "Body text and button text at least 4.5 to 1 against their background.", "bad": "Light grey on white, or white text on a pale brand colour.", "mode": "live", "rebuild": "measures the body text and main button in the current look and colour.", "group": "On screen"}, {"id": "L17", "title": "Readable text size", "good": "Body text at 16px or more on a computer (15px or more on a phone), with lines of no more than about 85 characters.", "bad": "12px grey text in lines that run the full width of a wide screen.", "mode": "live", "rebuild": "measures the body text size and line length.", "group": "On screen"}, {"id": "L18", "title": "Big enough tap targets", "good": "Buttons and menu links at least 24 by 24 pixels (44 on a phone is better).", "bad": "Tiny links squeezed together that are easy to miss.", "mode": "live", "rebuild": "measures every visible button and menu link.", "group": "On screen"}, {"id": "L19", "title": "No sideways scrolling", "good": "The page fits the screen width on phones, tablets and computers.", "bad": "A page that has to be dragged sideways to read.", "mode": "live", "rebuild": "checks the page width on the current device.", "group": "On screen"}, {"id": "L20", "title": "Fast to load", "good": "Main content visible within 2.5 seconds, reacts to taps within 0.2 seconds, nothing jumps around while loading.", "bad": "Huge images, slow scripts, adverts that push the text down.", "mode": "person", "rebuild": "confirm with Google PageSpeed on the finished site. Rebuilt pages already shrink photos to 1200px WebP.", "group": "For a person to judge"}, {"id": "L21", "title": "Looks like what people expect", "good": "Logo top left, menu at the top, contact in the footer, the familiar patterns of the client's industry.", "bad": "Novel layouts that make visitors relearn how a website works.", "mode": "person", "rebuild": "the looks follow these patterns; check any custom changes.", "group": "For a person to judge"}, {"id": "L22", "title": "Honest and legal", "good": "A privacy notice, cookie choice where required, real prices and real photos.", "bad": "Hidden fees, fake urgency, stock photos passed off as the team.", "mode": "person", "rebuild": "confirm with the client before launch.", "group": "For a person to judge"}];
 
 // Size caps that keep a strange or huge page from breaking the preview.
 const CAP = { pages: 12, blocks: 40, items: 40, paras: 30, short: 120, long: 1200 };
@@ -5048,6 +5303,275 @@ function showQr() {
   $('#qrDlg').showModal();
 }
 
+/* ---------- Story mode: the page the client sees ----------
+   One question, three people trying their site, the rebuild, the evidence, the price.
+   It reuses the live preview: the same frame moves into the story as a phone and back out again. */
+const PEOPLE = {
+  eyes: { name: 'Her eyesight', who: 'Margaret, 74 · reads at 170% zoom' },
+  hand: { name: 'His hand', who: 'Dev, 61 · a slight tremor' },
+  sr: { name: 'Her screen reader', who: 'Amara, 29 · listens to every page' },
+};
+const storyOn = () => document.body.classList.contains('in-story');
+let storyPrev = null, srTimer = 0, handRun = 0;
+
+function storyQuestion() {
+  const cta = currentSite().pages[0].blocks.find(b => b.t === 'hero')?.ctas?.[0]?.label || '';
+  return /^(book|order|reserve|request|join|apply|start|get|enquire|call)\b/i.test(cta)
+    ? `Can every customer ${cta.toLowerCase().replace(/[.!]+$/, '')}?` : 'Can every customer find what they need?';
+}
+
+function openStory() {
+  if (storyOn()) return;
+  storyPrev = { device: state.device, sim: state.sim };
+  document.body.classList.add('in-story');
+  $('#stFrame').append($('.frame'));
+  set({ device: 'phone', sim: 'none', view: 'before' });
+  $$('.st-tog').forEach(b => b.setAttribute('aria-pressed', 'false'));
+  renderStory();
+  scrollTo(0, 0);
+}
+function closeStory() {
+  if (!storyOn()) return;
+  stopSwarm = true;
+  clearPeople();
+  document.body.classList.remove('in-story');
+  $('#stage').append($('.frame'));
+  set({ ...storyPrev, view: 'after' });
+}
+
+function renderStory() {
+  if (!storyOn()) return;
+  const s = currentSite(), host = state.site?.host || slug(state.brand) + '.com';
+  $('#stQ').textContent = storyQuestion();
+  $('#stLede').textContent = `${state.brand}'s customers include people who see less, tap less precisely, or listen instead of look. Try the site their way. Then watch it rebuilt.`;
+  $('#stDemoT').textContent = `${state.brand}, the way their customers meet it`;
+  $$('.st-brand').forEach(e => { e.textContent = state.brand; });
+  $$('.st-host').forEach(e => { e.textContent = host; });
+  renderIndex();
+  renderBinder();
+  renderPlan(s);
+  renderShowcase();
+}
+
+// The dot index: one dot per law, coloured by what the check found.
+function renderIndex() {
+  const r = lawReport();
+  $('#stDots').replaceChildren(...r.map(l => { const d = el('i', 'st-dot st-' + l.status); d.style.setProperty('--i', r.indexOf(l)); d.title = `${l.id} ${l.title}`; return d; }));
+  const n = s => r.filter(x => x.status === s).length;
+  $('#stIdx').textContent = n('fixed') || n('warn')
+    ? `${r.length} laws checked. ${n('fixed')} fixed in the rebuild, ${n('warn')} to look at together, ${n('pass')} already fine.`
+    : `${r.length} laws checked. Every automatic check passes; ${n('person')} are judged by a person before launch.`;
+}
+
+/* ---------- The three people ---------- */
+function clearPeople() {
+  wrap.classList.remove('p-eyes', 'p-hand');
+  $$('.st-tog').forEach(b => b.setAttribute('aria-pressed', 'false'));
+  $('#stSay').replaceChildren(el('p', 'st-quiet', 'Turn on “Her screen reader” to hear what it reads out on this page.'));
+  $('#stTaps').replaceChildren(el('p', 'st-quiet', 'Turn on “His hand” to watch him try the main buttons.'));
+  $$('.st-cursor', wrap).forEach(e => e.remove());
+  clearTimeout(srTimer);
+  handRun++;
+}
+async function togglePerson(btn) {
+  const k = btn.dataset.p, on = btn.getAttribute('aria-pressed') !== 'true';
+  if (k === 'rebuilt') return toggleRebuilt(btn, on);
+  btn.setAttribute('aria-pressed', String(on));
+  if (k === 'eyes') { wrap.classList.toggle('p-eyes', on); vp.scrollTop = 0; }
+  if (k === 'hand') { wrap.classList.toggle('p-hand', on); on ? tapTest() : (handRun++, $$('.st-cursor', wrap).forEach(e => e.remove())); }
+  if (k === 'sr') on ? speak() : (clearTimeout(srTimer), $('#stSay').replaceChildren(el('p', 'st-quiet', 'Turn on “Her screen reader” to hear what it reads out on this page.')));
+}
+async function toggleRebuilt(btn, on) {
+  if (busy) return;
+  btn.setAttribute('aria-pressed', String(on));
+  if (on) await playReveal(); else set({ view: 'before' });
+  replayPeople();
+}
+// After the switch, anyone who is "on" tries again, so the change is felt, not described.
+function replayPeople() {
+  if ($('.st-tog[data-p=sr]').getAttribute('aria-pressed') === 'true') speak();
+  if ($('.st-tog[data-p=hand]').getAttribute('aria-pressed') === 'true') tapTest();
+}
+
+// What a screen reader says. Before: the same page read the way older builds commonly read
+// (headings as plain text, unnamed buttons, undescribed pictures). After: the rebuilt page as it really is.
+function speak() {
+  clearTimeout(srTimer);
+  const before = state.view === 'before';
+  const lines = srLines().slice(0, 14).map(([role, text]) => !before ? [role, text]
+    : role.startsWith('heading') ? ['', text]
+    : role === 'button' ? ['button', '']
+    : role === 'image' ? ['graphic', '']
+    : role === 'edit text' ? ['edit text', ''] : [role, text]);
+  const box = $('#stSay');
+  box.replaceChildren();
+  box.classList.toggle('st-good', !before);
+  const words = lines.map(([r, t]) => [t.replace(/[.,;:!?]+$/, ''), r].filter(Boolean).join(', ') + '.');
+  let i = 0;
+  const next = () => {
+    if (i >= words.length) return;
+    box.append(el('span', 'st-w', words[i++] + ' '));
+    srTimer = setTimeout(next, reduced() ? 0 : 260);
+  };
+  next();
+}
+
+// Dev tries the main link and button. Hits and misses are real: his tap lands a few pixels off,
+// and only targets big enough to absorb that are hit.
+async function tapTest() {
+  const run = ++handRun, log = $('#stTaps');
+  log.replaceChildren();
+  $$('.st-cursor', wrap).forEach(e => e.remove());
+  const cur = el('span', 'st-cursor');
+  wrap.append(cur);
+  const visible = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+  const targets = [$$('.s-nav a', wrap).find(visible), $$('.pg:not([hidden]) .btn', vp).find(visible)].filter(Boolean);
+  const box = wrap.getBoundingClientRect();
+  for (const t of targets) {
+    if (run !== handRun) return;
+    const r = t.getBoundingClientRect();
+    // His tap lands about 17px from where he aimed: big targets absorb it, small ones don't.
+    const [dx, dy] = [15, -17];
+    const x = r.left + r.width / 2 + dx, y = r.top + r.height / 2 + dy;
+    const hit = x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+    for (let k = 0; k < 6; k++) {
+      cur.style.transform = `translate(${x - box.left + Math.sin(k * 2.1) * 7}px, ${y - box.top + Math.cos(k * 1.7) * 7}px)`;
+      await sleep(reduced() ? 0 : 140);
+    }
+    cur.className = 'st-cursor ' + (hit ? 'hit' : 'miss');
+    const name = (t.textContent || t.getAttribute('aria-label') || '').trim().slice(0, 30);
+    const p = el('p', hit ? 'st-ok' : 'st-no', `${hit ? '✓ Tapped' : '✕ Missed'} “${name}”: ${Math.round(r.width)} × ${Math.round(r.height)} px`);
+    log.append(p);
+    await sleep(reduced() ? 0 : 700);
+    cur.className = 'st-cursor';
+  }
+}
+
+/* ---------- Evidence binder: the laws, tab by tab ---------- */
+const BINDER = [['Structure', 'st-t1'], ['Content', 'st-t2'], ['On screen', 'st-t3'], ['For a person to judge', 'st-t4']];
+let binderTab = 'Structure';
+function renderBinder() {
+  const r = lawReport();
+  $('#stTabs').replaceChildren(...BINDER.map(([g, cls], i) => {
+    const b = el('button', 'st-tab ' + cls, `${i + 1}. ${g}`);
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(g === binderTab));
+    b.addEventListener('click', () => { binderTab = g; renderBinder(); });
+    return b;
+  }));
+  const page = $('#stPage');
+  page.className = 'st-page ' + BINDER.find(([g]) => g === binderTab)[1];
+  page.replaceChildren(el('h3', '', binderTab), ...r.filter(l => l.group === binderTab).map(l => {
+    const row = el('div', 'st-law st-' + l.status);
+    row.append(el('span', 'st-chip', LAW_STATUS[l.status]), el('b', '', l.title), el('p', '', l.detail || (l.status === 'person' ? l.rebuild : l.good)));
+    return row;
+  }));
+}
+
+/* ---------- The plan and price ---------- */
+function renderPlan(s) {
+  const { total, detail } = estimate();
+  $('#stPrice').textContent = total;
+  $('#stPriceD').textContent = detail;
+  const look = lookName(), picks = GROUPS.filter(([k, , opts]) => k !== 'sim' && state[k] !== opts[0][0]).map(([k, label, opts]) => `${label}: ${opts.find(o => o[0] === state[k])[1]}`);
+  $('#stIncl').replaceChildren(...[`${s.pages.length} pages, rebuilt from ${state.site ? 'your current content' : 'sample content'}`, `The ${look} look`, ...picks.slice(0, 6),
+    'Checked against 22 web page laws before launch'].map(t => el('li', '', t)));
+}
+
+function wireStory() {
+  $('#storyBtn').addEventListener('click', openStory);
+  wireShowcase();
+  $('#studioBtn').addEventListener('click', closeStory);
+  $$('.st-tog').forEach(b => b.addEventListener('click', () => togglePerson(b)));
+  $('#stTry').addEventListener('click', () => $('#stDemo').scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' }));
+  $('#stPdf').addEventListener('click', printSpec);
+  $('#stQr').addEventListener('click', showQr);
+  $('#stLink').addEventListener('click', copyShare);
+}
+
+/* ---------- Showcase: their rebuilt site presented like a design shot ----------
+   Live copies of the real rebuilt pages, not pictures: a desktop and two phones on a backdrop in
+   their colours, then every page side by side. The copies are inert and carry no ids. */
+const SHOT_W = { desktop: 1280, phone: 390 };
+let shotKey = '';
+
+// One page of the rebuilt site at a real device width, scaled down to fit `width` pixels.
+function shotScreen(pageId, device, width, height) {
+  const real = SHOT_W[device], k = width / real;
+  const { cls, vars } = afterStyle();
+  const w = el('div', ['vpwrap', 'sh-wrap', ...cls].join(' '));
+  w.dataset.look = state.look;
+  Object.entries(vars).forEach(([p, v]) => w.style.setProperty(p, v));
+  w.style.width = real + 'px';
+  w.style.height = Math.round(height / k) + 'px';
+  w.style.transform = `scale(${k})`;
+  const v = el('div', 'vp');
+  const copy = site.cloneNode(true);
+  copy.removeAttribute('id');
+  copy.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+  copy.querySelectorAll('.pg').forEach(p => { p.hidden = p.dataset.pg !== pageId; });
+  copy.querySelectorAll('.s-nav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.page === pageId));
+  v.append(copy);
+  w.append(v);
+  const box = el('div', 'sh-screen sh-' + device);
+  box.style.width = width + 'px';
+  box.style.height = height + 'px';
+  box.inert = true;
+  box.append(w);
+  return box;
+}
+function browser(pageId, width, height) {
+  const b = el('div', 'sh-browser');
+  const bar = el('div', 'sh-bar');
+  bar.append(el('i'), el('i'), el('i'), el('span', 'sh-url', state.site?.host || slug(state.brand) + '.com'));
+  b.append(bar, shotScreen(pageId, 'desktop', width, height));
+  return b;
+}
+function phone(pageId, width, height) {
+  const p = el('div', 'sh-phone');
+  p.append(shotScreen(pageId, 'phone', width, height));
+  return p;
+}
+
+function renderShowcase() {
+  const s = currentSite();
+  const key = JSON.stringify([s.name, s.pages.map(p => p.id), state.look, state.brand, state.color, state.useColor, ...CLASS_GROUPS.map(k => state[k]), state.corners, s.pages.length]);
+  if (key === shotKey || !storyOn()) return;
+  shotKey = key;
+  const ids = s.pages.map(p => p.id);
+  const second = ids[1] || ids[0], third = ids.find(i => s.pages.find(p => p.id === i).blocks.some(b => b.t === 'form')) || ids[ids.length - 1];
+  const { vars } = afterStyle();
+  const look = LOOKS.find(l => l.id === state.look);
+  const accent = vars['--accent'] || look.sw[1];
+  const scene = $('#shScene');
+  scene.style.setProperty('--sh-a', accent);
+  scene.style.setProperty('--sh-b', look.sw[0]);
+  const stage = el('div', 'sh-tilt');
+  const p1 = phone(second, 210, 440), p2 = phone(third, 210, 440);
+  p1.classList.add('sh-p1');
+  p2.classList.add('sh-p2');
+  stage.append(browser('home', 760, 475), p1, p2);
+  scene.replaceChildren(stage);
+  $('#shStrip').replaceChildren(...s.pages.map(p => {
+    const f = el('figure', 'sh-card');
+    f.append(phone(p.id, 230, 490), el('figcaption', '', p.title));
+    return f;
+  }));
+  $('#shCap').textContent = `${state.brand}, rebuilt in the ${lookName()} look. ${s.pages.length} pages, shown live.`;
+}
+
+// A gentle 3D tilt that follows the pointer, like turning a printed board in your hands.
+function wireShowcase() {
+  const scene = $('#shScene');
+  scene.addEventListener('pointermove', e => {
+    if (reduced()) return;
+    const r = scene.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    scene.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg');
+    scene.style.setProperty('--ry', (x * 8).toFixed(2) + 'deg');
+  });
+  scene.addEventListener('pointerleave', () => { scene.style.setProperty('--rx', '0deg'); scene.style.setProperty('--ry', '0deg'); });
+}
+
 /* ---------- Wiring ---------- */
 function wire() {
   $('.panel').addEventListener('change', e => {
@@ -5091,6 +5615,7 @@ function wire() {
   $('#noteBtn').addEventListener('click', copyNoteLink);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && touring) stopTour(); });
   wireRates();
+  wireStory();
   showLinkNote();
   $('#qrClose').addEventListener('click', () => $('#qrDlg').close());
 
@@ -5139,6 +5664,8 @@ function start(saved) {
   showCookie();
   showChat();
   $('#swBtn').textContent = revealLabel();
+  // A shared link is for the client, so it opens on their story.
+  if (location.search) openStory();
   if (link.site) { $('#siteIn').value = link.site; readSite(link.site, { brand: link.picks.brand, color: link.picks.color }); }
 }
 const hot = window.claude?.hot;

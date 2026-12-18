@@ -39,7 +39,10 @@ button{font:inherit;cursor:pointer}
 .top,.app{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 32px;padding-block:24px 18px;max-width:1440px;margin:0 auto}
 .top h1{margin:0;font:800 clamp(28px,4vw,40px)/1 var(--f-disp);letter-spacing:-.02em}
-.intro{margin:0;max-width:56ch;color:var(--muted);font-size:15px}
+.intro{margin:8px 0 0;max-width:56ch;color:var(--muted);font-size:15px}
+.top{align-items:center}
+.fld input[type=file]{padding:6px;font-size:13px;color:var(--muted);border-style:dashed;cursor:pointer}
+.fld input[type=file]::file-selector-button{font:600 13px var(--f-ui);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 12px;margin-right:10px;cursor:pointer}
 
 .app{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;align-items:start;padding-block:0 40px;max-width:1440px;margin:0 auto}
 .panel{position:sticky;top:max(16px,env(safe-area-inset-top,0px));max-height:calc(100vh - 32px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 18px 18px}
@@ -172,7 +175,7 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
 .step[aria-selected=true] i{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .step:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .pane[hidden]{display:none}
-.next{justify-self:start;margin-top:14px}
+.next{justify-self:stretch;margin-top:18px;padding-block:10px;font-weight:600}
 .fine{display:block}
 .fine > summary{cursor:pointer;display:grid;gap:4px;list-style:none}
 .fine > summary::-webkit-details-marker{display:none}
@@ -435,8 +438,9 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
 .vpwrap:not([data-look=legacy]) .trust{list-style:none;margin:0;padding:16px 0;display:flex;flex-wrap:wrap;gap:8px 28px;border-bottom:1px solid var(--s-line);color:var(--s-muted);font-size:.9rem}
 .vpwrap:not([data-look=legacy]) .trust li::before{content:'✓';margin-right:8px;color:var(--accent-text,var(--accent));font-weight:700}
 .b-trust + .b-stats{margin-top:28px}
-.vpwrap:not([data-look=legacy]) .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:0;background:var(--s-card);border:var(--bd);border-radius:var(--rr);box-shadow:var(--sh);overflow:hidden}
-.vpwrap:not([data-look=legacy]) .stat{padding:24px 22px}
+.vpwrap:not([data-look=legacy]) .stats{display:flex;flex-wrap:wrap;gap:20px 0;margin:0;padding:22px 0;border-block:1px solid var(--s-line)}
+.vpwrap:not([data-look=legacy]) .stat{padding:0 44px 0 0;min-width:130px}
+.vpwrap:not([data-look=legacy]) .stat + .stat{padding-left:44px}
 .vpwrap:not([data-look=legacy]) .stat + .stat{border-left:1px solid var(--s-line)}
 .vpwrap:not([data-look=legacy]) .stat dt{font:var(--hw) calc(var(--hero) * .95)/1 var(--f-head);letter-spacing:-.02em;color:var(--accent-text,var(--accent));font-variant-numeric:tabular-nums}
 .vpwrap:not([data-look=legacy]) .stat dd{margin:8px 0 0;color:var(--s-muted)}
@@ -446,7 +450,13 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
 .vpwrap:not([data-look=legacy]) .bento .card{counter-increment:bento;display:flex;flex-direction:column}
 .vpwrap:not([data-look=legacy]) .bento .card::before{content:counter(bento,decimal-leading-zero);font:600 .8rem/1 var(--f-body);color:var(--s-muted);margin-bottom:18px}
 .vpwrap:not([data-look=legacy]) .bento .card:first-child{grid-column:span 2;grid-row:span 2;min-height:280px;padding:24px;background:var(--accent);color:var(--on-accent);border-color:transparent;justify-content:flex-end}
-.vpwrap:not([data-look=legacy]) .bento .card:first-child::before{color:inherit;margin-bottom:auto}
+.vpwrap:not([data-look=legacy]) .bento .card:first-child::before{color:inherit;margin-bottom:auto;font:var(--hw) clamp(3.5rem,9cqi,6rem)/.9 var(--f-head);letter-spacing:-.04em;opacity:.28}
+.vpwrap:not([data-look=legacy]) .bento .card:first-child{position:relative;overflow:hidden;isolation:isolate;
+  background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--on-accent) 22%,transparent),transparent 60%),
+  repeating-linear-gradient(135deg,color-mix(in srgb,var(--on-accent) 7%,transparent) 0 1px,transparent 1px 14px),var(--accent)}
+.vpwrap:not([data-look=legacy]) .bento .card:first-child .card-img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;margin:0;border-radius:0;object-fit:cover}
+.vpwrap:not([data-look=legacy]) .bento .card:first-child:has(.card-img){background:#111;color:#fff}
+.vpwrap:not([data-look=legacy]) .bento .card:first-child:has(.card-img)::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(8,8,12,.82),rgba(8,8,12,.1) 70%)}
 .vpwrap:not([data-look=legacy]) .bento .card:first-child h3{font-size:1.7rem;line-height:1.1;color:inherit}
 .vpwrap:not([data-look=legacy]) .bento .card:first-child p{color:inherit;font-size:1rem}
 .vpwrap:not([data-look=legacy]) .bento-3 .card:not(:first-child),.vpwrap:not([data-look=legacy]) .bento-4 .card:nth-child(2){grid-column:span 2}
@@ -462,7 +472,8 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
   .vpwrap:not([data-look=legacy]) .cards.bento{grid-template-columns:1fr}
   .vpwrap:not([data-look=legacy]) .bento .card{grid-column:auto !important;grid-row:auto !important}
   .vpwrap:not([data-look=legacy]) .bento .card:first-child{min-height:200px}
-  .vpwrap:not([data-look=legacy]) .stat + .stat{border-left:0;border-top:1px solid var(--s-line)}
+  .vpwrap:not([data-look=legacy]) .stat{padding-right:28px}
+  .vpwrap:not([data-look=legacy]) .stat + .stat{padding-left:28px}
   .vpwrap:not([data-look=legacy]) .pg > .b-text:nth-child(even) .side-img{order:0}
 }
 @media (prefers-reduced-motion:reduce){.vpwrap:not([data-look=legacy]) :is(.hero-bg,.hero-mesh-art){animation:none}}
@@ -649,8 +660,8 @@ body.in-story .top,body.in-story .app{display:none}
 .st-logo{display:flex;align-items:center;gap:10px;font-size:17px}
 .st-logo i{width:26px;height:26px;border-radius:7px;background:var(--si);box-shadow:inset -9px 0 0 var(--sb)}
 .st-logo span{color:var(--sm)}
-.st-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;border:2px solid var(--sb);background:var(--sb);color:#fff;font:600 16px/1 "Inter",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),background-color .18s}
-.st-btn:hover{transform:translateY(-1px)}
+.st-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;border:2px solid var(--sb);background:var(--sb);color:#fff;font:600 16px/1 "Inter",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:box-shadow .18s,background-color .18s}
+.st-btn:hover{box-shadow:0 8px 18px -10px rgba(20,22,29,.55)}
 .st-btn:active{transform:translateY(1px)}
 .st-btn:focus-visible,.st-tog:focus-visible,.st-tab:focus-visible{outline:3px solid #f2b705;outline-offset:3px}
 .st-ghost{background:transparent;color:var(--si);border-color:var(--si)}
@@ -760,15 +771,17 @@ body.in-story .top,body.in-story .app{display:none}
 .st-check input:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
 .st-check-msg{margin:0;color:var(--sm);font-size:15px;min-height:1.6em}
 /* ---------- Three ways to do it ---------- */
-.st-tiers-w{margin-top:44px;overflow-x:auto}
-.st-tiers{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--sline);font-size:16px;min-width:560px}
-.st-tiers :is(th,td){padding:16px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--sline)}
-.st-tiers tr:first-of-type th{font-size:19px;font-weight:800}
-.st-tiers tr:first-of-type small{display:block;font-size:13px;font-weight:600;color:var(--sm);margin-top:2px}
-.st-tiers th[scope=row]{color:var(--sm);font-weight:600;width:16%}
-.st-tiers .st-pick{background:#fff6b8}
-.st-tiers tr:first-of-type th.st-pick{background:#ffe95c}
-.st-tiers tr:last-child td{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.st-tiers{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,350px));gap:16px;align-items:stretch}
+.st-tier{display:flex;flex-direction:column;gap:10px;padding:26px 24px;border-radius:18px;background:#fff;border:1px solid var(--sline)}
+.st-tier h3{margin:0;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:17px;font-weight:700}
+.st-tier h3 small{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#ffe95c;color:#1a1a1a}
+.st-tier-p{margin:6px 0 0;font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.st-tier-for{margin:0;color:var(--sm);font-size:15px;line-height:1.45}
+.st-tier ul{list-style:none;margin:auto 0 0;padding:14px 0 0;border-top:1px solid var(--sline);display:grid;gap:6px;font-size:15px}
+.st-tier ul b{font-variant-numeric:tabular-nums}
+.st-tier.st-pick{background:#14161d;color:#fff;border-color:#14161d;box-shadow:0 24px 50px -24px rgba(20,22,29,.55);transform:translateY(-8px)}
+.st-tier.st-pick .st-tier-for{color:#b9bcc8}
+.st-tier.st-pick ul{border-color:rgba(255,255,255,.16)}
 .st-tiers-n{margin:12px 0 0;color:var(--sm);font-size:14px}
 /* ---------- Sections rise in as they scroll into view (browsers with scroll timelines) ---------- */
 @supports (animation-timeline:view()){
@@ -830,6 +843,12 @@ body.in-story .top,body.in-story .app{display:none}
 .st-page .st-g h3{font-size:17px}
 .st-page .st-g > p{font-size:14.5px}
 @media (max-width:640px){.in-story .st-top{flex-wrap:wrap;gap:10px}.st-logo > span{display:none}.st-kindsel{order:3;width:100%}.st-kindsel select{flex:1;max-width:none}}
+
+.in-story :is(#stHero,#stDemo,#stShow,#stProof,#stPlan){scroll-margin-top:84px}
+.st-show .st-tpls{mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);padding-right:40px}
+.st-say:empty::before{content:'Turn on Amara to hear the page read out.';opacity:.55}
+.st-taps:empty::before{content:'Turn on Dev to see where his taps land.';opacity:.55}
+@media (prefers-reduced-motion:no-preference){.st-tier{transition:transform .2s}}
 
 /* ---------- Showcase: the rebuilt site as a design shot ---------- */
 .st-show{padding-block:24px 88px;border-top:1px solid var(--sline)}
@@ -899,9 +918,9 @@ body.in-story .top,body.in-story .app{display:none}
 <header class="top">
   <div>
     <h1>Rebuild Studio</h1>
+    <p class="intro">Pick a template, then show your client their site rebuilt.</p>
   </div>
-  <button class="tb pri st-open" id="storyBtn" type="button">Client story</button>
-  <p class="intro">Pick a template, then show your client their site rebuilt.</p>
+  <button class="tb pri st-open" id="storyBtn" type="button">Client story →</button>
 </header>
 
 <main class="app">
@@ -1169,7 +1188,7 @@ body.in-story .top,body.in-story .app{display:none}
   <section class="st-plan st-wrap" id="stPlan">
     <h2>What it takes.</h2>
     <p class="st-lede">This plan: <b class="st-price" id="stPrice"></b></p>
-    <div class="st-tiers-w"><table class="st-tiers" id="stTiers"></table></div>
+    <ul class="st-tiers st-tiers-w" id="stTiers" aria-label="Ways to do it"></ul>
     <p class="st-tiers-n">Estimates from your rates, until the scope is agreed.</p>
     <div class="st-cta">
       <button class="st-btn" id="stPdf" type="button">Save the plan as PDF</button>
@@ -5171,11 +5190,13 @@ function estimateTiers() {
   const pages = currentSite().pages.length, features = featureCount();
   const money = n => rates.currency + n.toLocaleString('en-GB');
   const cost = (p, f) => rates.base + Math.max(0, p - 3) * rates.page + f * rates.feature;
-  return [
+  const all = [
     { name: 'Refresh', for: 'Your main pages (up to 3), in the new look', pages: Math.min(pages, 3), features: 0, price: money(cost(Math.min(pages, 3), 0)) },
     { name: 'Rebuild', for: 'Everything picked in this plan', pages, features, price: money(cost(pages, features)), pick: true },
     { name: 'Rebuild and grow', for: 'This plan, plus 3 new pages and 2 more features', pages: pages + 3, features: features + 2, price: money(cost(pages + 3, features + 2)) },
   ];
+  // A smaller tier that comes out the same as this plan says nothing new.
+  return all.filter(t => t.pick || t.pages !== pages || t.features !== features);
 }
 function wireRates() {
   $('#rateCur').value = rates.currency;
@@ -6142,15 +6163,13 @@ function renderBinder() {
 /* ---------- The plan and price ---------- */
 function renderPlan(s) {
   $('#stPrice').textContent = estimate().total;
-  const tiers = estimateTiers(), rows = [['For', t => t.for], ['Pages', t => String(t.pages)], ['Extra features', t => String(t.features)], ['Price', t => t.price]];
-  const head = el('tr');
-  head.append(el('td'), ...tiers.map(t => { const h = el('th', t.pick ? 'st-pick' : '', t.name); h.scope = 'col'; if (t.pick) h.append(el('small', '', 'This plan')); return h; }));
-  $('#stTiers').replaceChildren(el('caption', 'sr', 'Three ways to do it'), head, ...rows.map(([k, f]) => {
-    const tr = el('tr');
-    const th = el('th', '', k);
-    th.scope = 'row';
-    tr.append(th, ...tiers.map(t => el('td', t.pick ? 'st-pick' : '', f(t))));
-    return tr;
+  $('#stTiers').replaceChildren(...estimateTiers().map(t => {
+    const card = el('li', 'st-tier' + (t.pick ? ' st-pick' : '')), name = el('h3', '', t.name), list = el('ul');
+    if (t.pick) name.append(el('small', '', 'This plan'));
+    const item = (n, word) => { const li = el('li'); li.append(el('b', '', String(n)), ' ' + word); return li; };
+    list.append(item(t.pages, t.pages === 1 ? 'page' : 'pages'), item(t.features, t.features === 1 ? 'extra feature' : 'extra features'));
+    card.append(name, el('p', 'st-tier-p', t.price), el('p', 'st-tier-for', t.for), list);
+    return card;
   }));
 }
 

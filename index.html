@@ -48,6 +48,9 @@ button{font:inherit;cursor:pointer}
 .blk h2,.grp legend{margin:0;padding:0;font:600 11px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .grp{border:0;margin:0;padding:16px 0;border-bottom:1px solid var(--line);display:grid;gap:10px;min-width:0}
 .grp legend{margin-bottom:10px;float:left;width:100%}
+.cat{border-bottom:1px solid var(--line)}
+.cat>summary{cursor:pointer;padding:16px 0 4px;font:700 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);list-style-position:inside}
+.cat .grp:last-child{border-bottom:0}
 .fld{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;font-size:13px;color:var(--muted)}
 .fld input{width:100%;min-width:0;font:inherit;font-size:14px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
 .fld-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -300,6 +303,119 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
   .vpwrap .cards,.gallery,.prose.with-img{grid-template-columns:1fr}
 }
 
+/* Option groups. Each is a class on .vpwrap ("nav-side", "cards-flat"…) and overrides look tokens,
+   so it works with every look. `.vpwrap.x` beats `.vpwrap[data-look]` by coming later at equal weight. */
+
+/* Navigation */
+.vpwrap.nav-center .s-head{flex-direction:column;justify-content:center;gap:12px}
+.vpwrap.nav-center .s-nav{margin-left:0}
+.vpwrap.nav-side .site{display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-rows:1fr auto}
+.vpwrap.nav-side .s-head{grid-row:1 / 3;flex-direction:column;align-items:stretch;gap:22px;border-bottom:0;border-right:1px solid var(--s-line);padding:24px 18px}
+.vpwrap.nav-side .s-nav{flex-direction:column;margin-left:0;gap:6px}
+.vpwrap.nav-side .s-nav a[aria-current]{box-shadow:inset 2px 0 0 var(--accent);padding-left:8px}
+.vpwrap.nav-side .s-foot{grid-column:2}
+/* Layout containment makes the preview, not the browser window, hold the fixed tab bar. */
+.vpwrap.nav-tabs{contain:layout}
+.vpwrap.nav-tabs .s-nav{position:fixed;left:0;right:0;bottom:0;z-index:8;margin:0;justify-content:space-around;gap:4px;padding:10px 8px;background:var(--s-card);border-top:1px solid var(--s-line);backdrop-filter:blur(12px)}
+.vpwrap.nav-tabs .s-nav a{font-size:.8rem}
+.vpwrap.nav-tabs .s-nav a[aria-current]{box-shadow:none;color:var(--accent-text,var(--accent));font-weight:700}
+.vpwrap.nav-tabs .site{padding-bottom:52px}
+
+/* Hero */
+.vpwrap.hero-center .hero{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+.vpwrap.hero-center :is(.hero .lede){margin-inline:auto}
+.vpwrap.hero-center .hero .btns{justify-content:center}
+.vpwrap.hero-center :is(.hero .art,.hero-img){width:min(560px,100%);text-align:left}
+.vpwrap.hero-stack .hero{grid-template-columns:minmax(0,1fr)}
+.vpwrap.hero-stack .hero-img{aspect-ratio:21 / 9}
+.vpwrap.hero-banner .hero{position:relative;grid-template-columns:minmax(0,1fr);padding:40px;border-radius:var(--rr);overflow:hidden;background:var(--accent);color:var(--on-accent)}
+.vpwrap.hero-banner .hero:has(.hero-img){min-height:360px;align-content:end;background:#111;color:#fff}
+.vpwrap.hero-banner .hero-img{position:absolute;inset:0;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;filter:brightness(.5)}
+.vpwrap.hero-banner .hero > div{position:relative}
+.vpwrap.hero-banner .hero :is(.lede,h1 em){color:inherit;opacity:.88}
+.vpwrap.hero-banner .hero .btn{--btn-bg:currentColor;border:0}
+.vpwrap.hero-banner .hero .btn:not(.ghost){background-color:#fff;color:#111}
+.vpwrap.hero-banner .hero .btn.ghost{--btn-ink:inherit;background:transparent;border:1px solid currentColor}
+.vpwrap.hero-banner .hero .art{color:var(--s-ink)}
+
+/* Cards */
+.vpwrap.cards-flat :is(.card,.art){box-shadow:none;border:0;background:color-mix(in srgb,var(--s-ink) 5%,transparent);padding:16px}
+.vpwrap.cards-outline :is(.card,.art){box-shadow:none;background:transparent;border:1px solid var(--s-line);padding:16px}
+.vpwrap.cards-raised :is(.card,.art){border:0;background:var(--s-card);box-shadow:0 20px 44px -22px rgba(0,0,0,.5);padding:16px}
+.vpwrap.cards-glass :is(.card,.art){background:color-mix(in srgb,var(--s-card) 55%,transparent);border:1px solid color-mix(in srgb,var(--s-ink) 14%,transparent);backdrop-filter:blur(12px);box-shadow:none;padding:16px}
+
+/* Buttons */
+.vpwrap.buttons-outline .btn:not(.ghost){--btn-bg:transparent;--btn-ink:var(--accent-text,var(--accent));border:2px solid var(--accent);box-shadow:none}
+.vpwrap.buttons-pill .btn{border-radius:999px}
+.vpwrap.buttons-square .btn{border-radius:0}
+.vpwrap.buttons-text .btn{--btn-bg:transparent;--btn-ink:var(--accent-text,var(--accent));border:0;box-shadow:none;padding-inline:0;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.vpwrap.buttons-text .btn.ghost{--btn-ink:var(--s-ink)}
+
+/* Form fields */
+.vpwrap.forms-underline .form :is(input,select){border:0;border-bottom:2px solid var(--s-line);border-radius:0;background:transparent;padding-inline:0}
+.vpwrap.forms-filled .form :is(input,select){border:0;background:color-mix(in srgb,var(--accent) 9%,var(--s-card))}
+.vpwrap.forms-pill .form :is(input,select){border-radius:999px;padding-inline:1.1em}
+
+/* Fonts */
+.vpwrap.fonts-classic{--f-head:"Fraunces",Georgia,serif;--f-body:"Inter",system-ui,sans-serif;--hw:600;--tt:none;--em:italic}
+.vpwrap.fonts-modern{--f-head:"Sora",system-ui,sans-serif;--f-body:"Inter",system-ui,sans-serif;--hw:600;--tt:none;--em:normal}
+.vpwrap.fonts-editorial{--f-head:"Instrument Serif",Georgia,serif;--f-body:"Inter",system-ui,sans-serif;--hw:400;--tt:none;--em:italic}
+.vpwrap.fonts-tech{--f-head:"Space Grotesk",system-ui,sans-serif;--f-body:"JetBrains Mono",ui-monospace,monospace;--hw:700;--tt:none;--em:normal}
+.vpwrap.fonts-heavy{--f-head:"Archivo Black","Arial Black",sans-serif;--f-body:"Inter",system-ui,sans-serif;--hw:400;--tt:uppercase;--em:normal}
+
+/* Light or dark */
+.vpwrap.theme-light{--s-bg:#fbfaf7;--s-img:none;--s-ink:#1a1a1a;--s-muted:#5d5d5d;--s-card:#ffffff;--s-line:#e4e2dc;--head-ink:#1a1a1a;--head-bg:transparent}
+.vpwrap.theme-dark{--s-bg:#121317;--s-img:none;--s-ink:#eceef3;--s-muted:#a3a8b6;--s-card:#1b1d23;--s-line:#2c2f38;--head-ink:#eceef3;--head-bg:transparent}
+.vpwrap.theme-dark .form select option{background:#1b1d23}
+
+/* Scroll effects: blocks start hidden and get .in when they scroll into view */
+.vpwrap:is(.scroll-fade,.scroll-rise) .pg .b{opacity:0;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.vpwrap.scroll-rise .pg .b{transform:translateY(26px)}
+.vpwrap:is(.scroll-fade,.scroll-rise) .pg .b.in{opacity:1;transform:none}
+.sp{position:absolute;top:0;left:0;height:3px;width:0;z-index:12;background:var(--accent);pointer-events:none}
+.vpwrap:not(.scroll-progress) .sp{display:none}
+
+/* Form success */
+.ok-tick{display:grid;justify-items:start;gap:10px;padding:22px 0}
+.ok-tick svg{width:56px;height:56px;color:var(--accent-text,var(--accent))}
+.ok-tick path{stroke-dasharray:60;stroke-dashoffset:60;animation:draw .5s .1s ease-out forwards}
+.ok-tick circle{stroke-dasharray:160;stroke-dashoffset:160;animation:draw .5s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.confetti{position:absolute;inset:0;z-index:26;pointer-events:none;width:100%;height:100%}
+
+/* Cookie notice */
+.ck{position:absolute;z-index:22;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.85rem;background-color:var(--s-bg);background-image:linear-gradient(var(--s-card),var(--s-card));color:var(--s-ink);border:1px solid var(--s-line);box-shadow:0 16px 40px -18px rgba(0,0,0,.45);font-family:var(--f-body)}
+.ck p{margin:0;flex:1 1 200px}
+.ck.bar{left:0;right:0;bottom:0;padding:14px 22px;border-width:1px 0 0}
+.ck.card{left:16px;bottom:16px;width:min(320px,calc(100% - 32px));padding:16px;border-radius:var(--rr)}
+.ck .btn{padding:.6em 1em;font-size:.8rem}
+
+/* Chat */
+.chat-b{position:absolute;right:16px;bottom:16px;z-index:21;width:52px;height:52px;border-radius:50%;border:0;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;box-shadow:0 12px 26px -10px rgba(0,0,0,.5);cursor:pointer}
+.chat-b svg{width:24px;height:24px}
+.chat-p{position:absolute;right:16px;bottom:80px;z-index:21;width:min(300px,calc(100% - 32px));display:grid;gap:10px;padding:14px;border-radius:var(--rr);background-color:var(--s-bg);background-image:linear-gradient(var(--s-card),var(--s-card));color:var(--s-ink);border:1px solid var(--s-line);box-shadow:0 22px 50px -20px rgba(0,0,0,.5);font:14px/1.45 var(--f-body)}
+.chat-p .msg{padding:8px 11px;border-radius:12px;background:color-mix(in srgb,var(--accent) 12%,transparent);max-width:90%}
+.chat-p .msg.me{justify-self:end;background:var(--accent);color:var(--on-accent)}
+.chat-in{font:inherit;color:inherit;background:transparent;border:1px solid var(--s-line);border-radius:999px;padding:.55em .9em}
+.ask{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:21;width:min(520px,calc(100% - 32px));display:grid;gap:8px;font:14px/1.45 var(--f-body)}
+.ask .chat-in{background-color:var(--s-bg);background-image:linear-gradient(var(--s-card),var(--s-card));box-shadow:0 18px 40px -18px rgba(0,0,0,.45);padding:.8em 1.1em}
+.ask .msg{padding:10px 14px;border-radius:var(--rr);background-color:var(--s-bg);background-image:linear-gradient(var(--s-card),var(--s-card));color:var(--s-ink);border:1px solid var(--s-line)}
+.ask .msg button{margin-left:6px;font:inherit;font-weight:600;color:var(--accent-text,var(--accent));background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+
+/* Drag-to-compare handle */
+.rv-handle{position:absolute;top:0;bottom:0;z-index:45;width:44px;margin-left:-22px;cursor:ew-resize;display:grid;place-items:center;touch-action:none;background:none;border:0;padding:0}
+.rv-handle::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.rv-handle span{position:relative;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:#111;font:600 13px/1 system-ui;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.rv-tag{position:absolute;bottom:12px;z-index:45;padding:4px 9px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;font:600 11px/1.2 system-ui;letter-spacing:.04em;pointer-events:none}
+
+@container (max-width:620px){
+  .vpwrap.nav-side .site{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+  .vpwrap.nav-side .s-head{grid-row:auto;flex-direction:row;border-right:0;border-bottom:1px solid var(--s-line)}
+  .vpwrap.nav-side .s-nav{flex-direction:row}
+  .vpwrap.nav-side .s-foot{grid-column:1}
+  .vpwrap.hero-banner .hero{padding:24px}
+}
+
 </style>
 </head>
 <body>
@@ -421,13 +537,28 @@ const LOOKS = [
   { id: 'glass', name: 'Night glass', f: '"Sora",system-ui,sans-serif', sw: ['#0b1020', '#6ee7c8', '#eef2ff'] },
 ];
 const GROUPS = [
-  ['loading', 'Loading screen', [['skeleton', 'Skeleton'], ['spinner', 'Spinner'], ['bar', 'Progress bar'], ['dots', 'Bouncing dots'], ['type', 'Typewriter'], ['swarm', 'Swarm gather']]],
-  ['search', 'Search', [['palette', 'Command palette'], ['inline', 'Inline bar'], ['expand', 'Expanding icon'], ['overlay', 'Full screen']]],
-  ['trans', 'Page transitions', [['slide', 'Slide'], ['fade', 'Fade'], ['zoom', 'Zoom'], ['wipe', 'Wipe']]],
-  ['hover', 'Button hover', [['lift', 'Lift'], ['glow', 'Glow'], ['fill', 'Fill sweep'], ['magnet', 'Magnetic']]],
-  ['notify', 'Notifications', [['toast', 'Toast'], ['banner', 'Top banner'], ['snack', 'Snackbar']]],
-  ['corners', 'Corners', [['def', 'Look default'], ['sharp', 'Sharp'], ['soft', 'Soft'], ['round', 'Round']]],
+  ['reveal', 'Reveal animation', [['swarm', 'Swarm rebuild'], ['slider', 'Drag to compare'], ['dissolve', 'Pixel dissolve'], ['blueprint', 'Blueprint build'], ['curtain', 'Curtain wipe']], 'Reveal'],
+  ['nav', 'Navigation', [['top', 'Top bar'], ['center', 'Centred'], ['side', 'Sidebar'], ['tabs', 'Phone tab bar']], 'Layout'],
+  ['hero', 'Hero layout', [['split', 'Split'], ['center', 'Centred'], ['banner', 'Banner'], ['stack', 'Image below']], 'Layout'],
+  ['cards', 'Cards', [['look', 'Look default'], ['flat', 'Flat'], ['outline', 'Outline'], ['raised', 'Raised'], ['glass', 'Glass']], 'Layout'],
+  ['buttons', 'Buttons', [['look', 'Look default'], ['outline', 'Outline'], ['pill', 'Pill'], ['square', 'Square'], ['text', 'Text link']], 'Layout'],
+  ['corners', 'Corners', [['def', 'Look default'], ['sharp', 'Sharp'], ['soft', 'Soft'], ['round', 'Round']], 'Layout'],
+  ['forms', 'Form fields', [['boxed', 'Boxed'], ['underline', 'Underline'], ['filled', 'Filled'], ['pill', 'Pill']], 'Layout'],
+  ['fonts', 'Fonts', [['look', 'Look default'], ['classic', 'Classic serif'], ['modern', 'Modern sans'], ['editorial', 'Editorial'], ['tech', 'Tech mono'], ['heavy', 'Heavy display']], 'Type & colour'],
+  ['theme', 'Light or dark', [['look', 'Look default'], ['light', 'Light'], ['dark', 'Dark']], 'Type & colour'],
+  ['loading', 'Loading screen', [['skeleton', 'Skeleton'], ['spinner', 'Spinner'], ['bar', 'Progress bar'], ['dots', 'Bouncing dots'], ['type', 'Typewriter'], ['swarm', 'Swarm gather']], 'Behaviour'],
+  ['search', 'Search', [['palette', 'Command palette'], ['inline', 'Inline bar'], ['expand', 'Expanding icon'], ['overlay', 'Full screen']], 'Behaviour'],
+  ['trans', 'Page transitions', [['slide', 'Slide'], ['fade', 'Fade'], ['zoom', 'Zoom'], ['wipe', 'Wipe']], 'Behaviour'],
+  ['hover', 'Button hover', [['lift', 'Lift'], ['glow', 'Glow'], ['fill', 'Fill sweep'], ['magnet', 'Magnetic']], 'Behaviour'],
+  ['scroll', 'Scroll effects', [['none', 'None'], ['fade', 'Fade in'], ['rise', 'Slide up'], ['progress', 'Reading bar']], 'Behaviour'],
+  ['notify', 'Notifications', [['toast', 'Toast'], ['banner', 'Top banner'], ['snack', 'Snackbar']], 'Behaviour'],
+  ['success', 'After a form is sent', [['note', 'Notification'], ['tick', 'Check mark'], ['confetti', 'Confetti']], 'Behaviour'],
+  ['cookie', 'Cookie notice', [['none', 'None'], ['bar', 'Bottom bar'], ['card', 'Corner card']], 'Extras'],
+  ['chat', 'Chat', [['none', 'None'], ['bubble', 'Chat bubble'], ['ask', 'Ask bar']], 'Extras'],
 ];
+// Groups shown as a class on the preview (e.g. "nav-side"); the rest drive behaviour in code.
+const CLASS_GROUPS = ['nav', 'hero', 'cards', 'buttons', 'forms', 'fonts', 'theme', 'scroll'];
+const THEME_BG = { light: '#fbfaf7', dark: '#121317' };
 const CORNERS = { sharp: '0px', soft: '10px', round: '22px' };
 const TRANS = {
   fade:  [[{ opacity: 1 }, { opacity: 0 }], [{ opacity: 0 }, { opacity: 1 }]],
@@ -445,7 +576,7 @@ const LOADERS = {
 };
 
 const wrap = $('#wrap'), vp = $('#vp'), site = $('#site');
-let state = { look: 'warm', view: 'after', loading: 'skeleton', search: 'palette', trans: 'slide', hover: 'lift', notify: 'toast', corners: 'def', brand: DEFAULT_BRAND, useColor: false, color: '#1f7a6d', page: 'home', shot: '', site: null };
+let state = { ...Object.fromEntries(GROUPS.map(g => [g[0], g[2][0][0]])), look: 'warm', view: 'after', brand: DEFAULT_BRAND, useColor: false, color: '#1f7a6d', page: 'home', shot: '', site: null };
 let busy = false;
 
 const lookName = () => LOOKS.find(l => l.id === state.look).name;
@@ -479,8 +610,21 @@ function apply() {
   setMode('sx', state.search);
   const style = wrap.style;
   if (before || state.corners === 'def') style.removeProperty('--rr'); else style.setProperty('--rr', CORNERS[state.corners]);
-  if (!before && state.useColor) { style.setProperty('--accent', state.color); style.setProperty('--on-accent', inkOn(state.color)); style.setProperty('--accent-text', readable(state.color, LOOKS.find(l => l.id === state.look).sw[0])); }
-  else ['--accent', '--on-accent', '--accent-text'].forEach(p => style.removeProperty(p));
+  // Layout and type options apply to the rebuilt site only; Before keeps the dated look.
+  CLASS_GROUPS.forEach(k => {
+    [...wrap.classList].filter(c => c.startsWith(k + '-')).forEach(c => wrap.classList.remove(c));
+    if (!before) wrap.classList.add(k + '-' + state[k]);
+  });
+  const look = LOOKS.find(l => l.id === state.look);
+  const bg = THEME_BG[state.theme] || look.sw[0];
+  if (!before && (state.useColor || state.theme !== 'look')) {
+    const base = state.useColor ? state.color : look.sw[1];
+    // A brand colour is used as given; a look's own accent is nudged if a theme makes it vanish.
+    const accent = state.useColor || contrast(base, bg) >= 3 ? base : readable(base, bg);
+    style.setProperty('--accent', accent);
+    style.setProperty('--on-accent', inkOn(accent));
+    style.setProperty('--accent-text', readable(base, bg));
+  } else ['--accent', '--on-accent', '--accent-text'].forEach(p => style.removeProperty(p));
   $$('.brand-name').forEach(e => { e.textContent = state.brand; });
   $('#url').textContent = state.site?.host || slug(state.brand) + '.com';
   renderCurrent();
@@ -499,6 +643,7 @@ function renderCurrent() {
   if (s === shown) return;
   shown = s;
   renderSite(s);
+  watchScroll();
   INDEX = buildIndex(s);
   if (!s.pages.some(p => p.id === state.page)) state = { ...state, page: 'home' };
   $$('.pg').forEach(p => { p.hidden = p.dataset.pg !== state.page; });
@@ -944,12 +1089,21 @@ function buildControls() {
     lab.querySelector('input').checked = l.id === state.look;
     return lab;
   }));
-  $('#groups').replaceChildren(...GROUPS.map(([key, label, opts]) => {
+  const group = ([key, label, opts]) => {
     const fs = document.createElement('fieldset');
     fs.className = 'grp';
     fs.innerHTML = `<legend>${label}</legend><div class="opts">${opts.map(([v, t]) =>
       `<label class="opt"><input type="radio" name="${key}" value="${v}" id="${key}-${v}"${state[key] === v ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div>`;
     return fs;
+  };
+  $('#groups').replaceChildren(...[...new Set(GROUPS.map(g => g[3]))].map(cat => {
+    const d = document.createElement('details');
+    d.className = 'cat';
+    d.open = true;
+    const sum = document.createElement('summary');
+    sum.textContent = cat;
+    d.append(sum, ...GROUPS.filter(g => g[3] === cat).map(group));
+    return d;
   }));
 }
 
@@ -1197,7 +1351,187 @@ function lock(on) {
   $('.panel').inert = on;
   $('.seg').inert = on;
 }
-async function swarmRebuild() {
+
+/* ---------- Reveals: ways to turn the old site into the new one ----------
+   stage() paints both pages onto canvases; each reveal then animates between them on #cv. */
+const REVEAL_LABELS = { swarm: 'Swarm rebuild', slider: 'Drag to compare', dissolve: 'Pixel dissolve', blueprint: 'Blueprint build', curtain: 'Curtain wipe' };
+const revealLabel = () => REVEAL_LABELS[state.reveal] || REVEAL_LABELS.swarm;
+
+async function stage(cv) {
+  const W = wrap.clientWidth, H = wrap.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+  const A = paintPage(W, H, dpr);
+  cv.width = A.w; cv.height = A.h;
+  cv.style.opacity = 1;
+  const ctx = cv.getContext('2d'), frame = ctx.createImageData(A.w, A.h), buf = new Uint32Array(frame.data.buffer);
+  buf.set(A.px);
+  ctx.putImageData(frame, 0, 0);
+  cv.hidden = false;
+  wrap.classList.add('swarming');
+  set({ view: 'after' });
+  $$('.pg .b', vp).forEach(b => b.classList.add('in'));
+  $('#viewLabel').textContent = 'Rebuilding';
+  await document.fonts.ready;
+  const B = paintPage(W, H, dpr);
+  const box = wrap.getBoundingClientRect();
+  const rects = $$('.pg:not([hidden]) :is(.card,.btn,.art,.row,.note,.price,img,h1,h2,p,.form input,.form select), .s-head, .s-foot', vp)
+    .map(e => e.getBoundingClientRect()).filter(r => r.width > 2 && r.height > 2 && r.top < box.bottom)
+    .map(r => [(r.left - box.left) * dpr, (r.top - box.top) * dpr, r.width * dpr, r.height * dpr]);
+  return { cv, ctx, frame, buf, A, B, W, H, dpr, rects, canvasA: toCanvas(A), canvasB: toCanvas(B) };
+}
+function toCanvas(P) {
+  const c = document.createElement('canvas');
+  c.width = P.w; c.height = P.h;
+  const ctx = c.getContext('2d'), img = ctx.createImageData(P.w, P.h);
+  new Uint32Array(img.data.buffer).set(P.px);
+  ctx.putImageData(img, 0, 0);
+  return c;
+}
+// Runs draw(t, seconds) each frame for T ms; stops early if presenting ends or the frame resizes.
+function frames(st, T, draw, fadeTail = true) {
+  const t0 = performance.now();
+  return new Promise(res => {
+    const step = now => {
+      const t = clamp((now - t0) / T);
+      if (stopSwarm || wrap.clientWidth !== st.W || wrap.clientHeight !== st.H) return res();
+      draw(t, (now - t0) / 1000);
+      if (fadeTail && t > 0.93) { wrap.classList.remove('swarming'); st.cv.style.opacity = String(1 - (t - 0.93) / 0.07); }
+      if (t < 1) requestAnimationFrame(step); else res();
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+const REVEALS = {
+  swarm(st) {
+    const { A, B, buf, ctx, frame, dpr } = st;
+    let size = Math.round(5 * dpr);
+    while (Math.max(cut(A, size).length, cut(B, size).length) > MAX_TILES) size++;
+    if (!cut(A, size).length || !cut(B, size).length) return;
+    const tiles = buildFlight(A, B, size);
+    return frames(st, 4600, (t, sec) => { drawFlight(buf, A, B, tiles, size, t, sec); ctx.putImageData(frame, 0, 0); });
+  },
+  // Tiles of the new page replace the old in random order.
+  dissolve(st) {
+    const { A, B, buf, ctx, frame, dpr } = st;
+    const size = Math.round(8 * dpr), cols = Math.ceil(A.w / size), rows = Math.ceil(A.h / size);
+    const order = shuffle(Array.from({ length: cols * rows }, (_, i) => i));
+    let done = 0;
+    return frames(st, 2200, t => {
+      const upto = Math.floor(ease(clamp(t / 0.9)) * order.length);
+      for (; done < upto; done++) {
+        const x0 = (order[done] % cols) * size, y0 = Math.floor(order[done] / cols) * size;
+        for (let y = y0; y < Math.min(y0 + size, A.h); y++) {
+          const row = y * A.w;
+          buf.set(B.px.subarray(row + x0, row + Math.min(x0 + size, A.w)), row + x0);
+        }
+      }
+      ctx.putImageData(frame, 0, 0);
+    });
+  },
+  curtain(st) {
+    const { ctx, canvasA, canvasB, A, dpr } = st;
+    return frames(st, 1700, t => {
+      const x = Math.round(ease(clamp(t / 0.9)) * A.w);
+      ctx.drawImage(canvasA, 0, 0);
+      if (x > 0) ctx.drawImage(canvasB, 0, 0, x, A.h, 0, 0, x, A.h);
+      ctx.fillStyle = getComputedStyle(wrap).getPropertyValue('--accent').trim() || '#2747d8';
+      if (x > 0 && x < A.w) ctx.fillRect(x - 2 * dpr, 0, 4 * dpr, A.h);
+    });
+  },
+  // Old page fades to a blueprint grid, outlines of the new layout draw in, then the real page fills them.
+  blueprint(st) {
+    const { ctx, canvasA, canvasB, A, dpr, rects } = st;
+    const gap = 24 * dpr;
+    const grid = () => {
+      ctx.fillStyle = '#0f2d52';
+      ctx.fillRect(0, 0, A.w, A.h);
+      ctx.strokeStyle = 'rgba(160,200,255,.14)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let x = 0; x < A.w; x += gap) { ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, A.h); }
+      for (let y = 0; y < A.h; y += gap) { ctx.moveTo(0, y + 0.5); ctx.lineTo(A.w, y + 0.5); }
+      ctx.stroke();
+    };
+    const sorted = [...rects].sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+    return frames(st, 3400, t => {
+      grid();
+      if (t < 0.18) { ctx.globalAlpha = 1 - t / 0.18; ctx.drawImage(canvasA, 0, 0); ctx.globalAlpha = 1; }
+      const drawn = ease(clamp((t - 0.12) / 0.45)) * sorted.length;
+      ctx.strokeStyle = '#cfe3ff';
+      ctx.lineWidth = 1.5 * dpr;
+      sorted.forEach(([x, y, w, h], i) => {
+        const k = clamp(drawn - i);
+        if (k <= 0) return;
+        ctx.strokeRect(x, y, w * k, h);
+      });
+      if (t > 0.6) { ctx.globalAlpha = ease(clamp((t - 0.6) / 0.3)); ctx.drawImage(canvasB, 0, 0); ctx.globalAlpha = 1; }
+    });
+  },
+  // The client drags a handle: old site on the left, new on the right. Ends at the left edge, or Enter.
+  slider(st) {
+    const { ctx, canvasA, canvasB, A, cv } = st;
+    wrap.classList.remove('swarming');
+    const handle = el('button', 'rv-handle');
+    handle.type = 'button';
+    handle.setAttribute('role', 'slider');
+    handle.setAttribute('aria-label', 'Drag to compare old and new site');
+    handle.setAttribute('aria-valuemin', '0');
+    handle.setAttribute('aria-valuemax', '100');
+    handle.append(el('span', '', '⇆'));
+    const tags = [el('div', 'rv-tag', 'Before'), el('div', 'rv-tag', 'After')];
+    tags[0].style.left = '12px'; tags[1].style.right = '12px';
+    wrap.append(handle, ...tags);
+    let pos = 1;
+    const draw = () => {
+      const x = Math.round(pos * A.w);
+      ctx.drawImage(canvasB, 0, 0);
+      if (x > 0) ctx.drawImage(canvasA, 0, 0, x, A.h, 0, 0, x, A.h);
+      handle.style.left = (pos * 100) + '%';
+      handle.setAttribute('aria-valuenow', String(Math.round(pos * 100)));
+      tags[0].hidden = pos < 0.12; tags[1].hidden = pos > 0.88;
+    };
+    return new Promise(res => {
+      let finished = false;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        handle.remove(); tags.forEach(t => t.remove());
+        cv.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300 }).finished.then(res, res);
+      };
+      const moveTo = clientX => {
+        const r = wrap.getBoundingClientRect();
+        pos = clamp((clientX - r.left) / r.width);
+        draw();
+        if (pos <= 0.02) finish();
+      };
+      handle.addEventListener('pointerdown', e => {
+        handle.setPointerCapture(e.pointerId);
+        const mv = ev => moveTo(ev.clientX);
+        handle.addEventListener('pointermove', mv);
+        handle.addEventListener('pointerup', () => handle.removeEventListener('pointermove', mv), { once: true });
+      });
+      handle.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') { pos = clamp(pos - 0.05); draw(); if (pos <= 0.02) finish(); }
+        if (e.key === 'ArrowRight') { pos = clamp(pos + 0.05); draw(); }
+        if (e.key === 'Enter' || e.key === 'Escape') finish();
+      });
+      // Opens with a short slide so the client sees what to do.
+      const t0 = performance.now();
+      const intro = now => {
+        if (finished) return;
+        if (stopSwarm) return finish();
+        const k = clamp((now - t0) / 900);
+        pos = 1 - 0.45 * ease(k);
+        draw();
+        if (k < 1) requestAnimationFrame(intro); else handle.focus({ preventScroll: true });
+      };
+      requestAnimationFrame(intro);
+      const watchStop = setInterval(() => { if (stopSwarm || finished) { clearInterval(watchStop); finish(); } }, 200);
+    });
+  },
+};
+
+async function playReveal() {
   if (busy) return;
   lock(true);
   stopSwarm = false;
@@ -1211,12 +1545,13 @@ async function swarmRebuild() {
     vp.scrollTop = 0;
     await sleep(document.body.classList.contains('presenting') ? 1600 : 700);
     if (stopSwarm) return;
-    if (reduced()) {
+    if (reduced() && state.reveal !== 'slider') {
       set({ view: 'after' });
       vp.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400 });
       return;
     }
-    await fly(cv);
+    const st = await stage(cv);
+    await (REVEALS[state.reveal] || REVEALS.swarm)(st);
   } finally {
     cv.hidden = true;
     wrap.classList.remove('swarming');
@@ -1224,37 +1559,153 @@ async function swarmRebuild() {
     lock(false);
   }
 }
-async function fly(cv) {
-  const W = wrap.clientWidth, H = wrap.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
-  const A = paintPage(W, H, dpr);
-  cv.width = A.w; cv.height = A.h;
-  cv.style.opacity = 1;
-  const ctx = cv.getContext('2d'), frame = ctx.createImageData(A.w, A.h), buf = new Uint32Array(frame.data.buffer);
-  buf.set(A.px);
-  ctx.putImageData(frame, 0, 0);
-  cv.hidden = false;
-  wrap.classList.add('swarming');
-  set({ view: 'after' });
-  $('#viewLabel').textContent = 'Rebuilding';
-  await document.fonts.ready;
-  const B = paintPage(W, H, dpr);
-  let size = Math.round(5 * dpr);
-  while (Math.max(cut(A, size).length, cut(B, size).length) > MAX_TILES) size++;
-  const tiles = buildFlight(A, B, size);
-  if (!cut(A, size).length || !cut(B, size).length) return;
 
-  const T = 4600, t0 = performance.now();
-  await new Promise(res => {
-    const step = now => {
-      const t = clamp((now - t0) / T);
-      if (stopSwarm || wrap.clientWidth !== W || wrap.clientHeight !== H) return res();
-      drawFlight(buf, A, B, tiles, size, t, (now - t0) / 1000);
-      ctx.putImageData(frame, 0, 0);
-      if (t > 0.93) { wrap.classList.remove('swarming'); cv.style.opacity = String(1 - (t - 0.93) / 0.07); }
-      if (t < 1) requestAnimationFrame(step); else res();
-    };
-    requestAnimationFrame(step);
+/* ---------- Behaviour for the newer option groups: scroll, form success, cookie notice, chat ---------- */
+const ICON_CHAT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>';
+const ICON_TICK = '<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="28" cy="28" r="25"/><path d="m17 29 7 7 15-16"/></svg>';
+
+// Scroll effects: mark each block .in once it scrolls into view.
+let scrollWatch = null;
+function watchScroll() {
+  scrollWatch?.disconnect();
+  const blocks = $$('.pg .b', vp);
+  if (state.scroll !== 'fade' && state.scroll !== 'rise') { blocks.forEach(b => b.classList.add('in')); return; }
+  blocks.forEach(b => b.classList.remove('in'));
+  scrollWatch = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('in'); scrollWatch.unobserve(en.target); }
+  }), { root: vp, threshold: 0.12 });
+  blocks.forEach(b => scrollWatch.observe(b));
+}
+function updateReadingBar() {
+  const max = vp.scrollHeight - vp.clientHeight;
+  $('#sp').style.width = (max > 0 ? (vp.scrollTop / max) * 100 : 0) + '%';
+}
+
+// After a demo form is sent.
+function formSent(form) {
+  const name = form.querySelector('input')?.value.trim().slice(0, 24);
+  const thanks = `${name ? 'Thanks ' + name + '. ' : ''}Your request is in. We will be in touch to confirm.`;
+  if (state.success === 'tick') {
+    const done = el('div', 'ok-tick');
+    done.innerHTML = ICON_TICK;
+    done.append(el('b', '', thanks));
+    form.hidden = true;
+    form.after(done);
+    setTimeout(() => { done.remove(); form.hidden = false; form.reset(); }, 3200);
+    return;
+  }
+  notify(thanks);
+  if (state.success === 'confetti' && !reduced()) confetti();
+}
+function confetti() {
+  const c = el('canvas', 'confetti');
+  const W = c.width = wrap.clientWidth, H = c.height = wrap.clientHeight;
+  wrap.append(c);
+  const ctx = c.getContext('2d');
+  const accent = getComputedStyle(wrap).getPropertyValue('--accent').trim() || '#2747d8';
+  const colors = [accent, '#ffd23f', '#ff6b6b', '#4cc9a0', '#6c8cff'];
+  const bits = Array.from({ length: 120 }, () => ({
+    x: W / 2, y: H * 0.55, vx: (Math.random() - 0.5) * 14, vy: -6 - Math.random() * 10,
+    r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.4, s: 5 + Math.random() * 6, c: colors[(Math.random() * colors.length) | 0],
+  }));
+  const t0 = performance.now();
+  const step = now => {
+    const t = (now - t0) / 1000;
+    ctx.clearRect(0, 0, W, H);
+    bits.forEach(b => {
+      b.vy += 0.35; b.x += b.vx; b.y += b.vy; b.r += b.vr; b.vx *= 0.99;
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.r); ctx.globalAlpha = Math.max(0, 1 - t / 1.8);
+      ctx.fillStyle = b.c; ctx.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2); ctx.restore();
+    });
+    if (t < 1.8) requestAnimationFrame(step); else c.remove();
+  };
+  requestAnimationFrame(step);
+}
+
+// Cookie notice: shown when picked, dismissed by either button.
+function showCookie() {
+  $('.ck', wrap)?.remove();
+  if (state.cookie === 'none') return;
+  const box = el('div', 'ck ' + state.cookie);
+  box.setAttribute('role', 'region');
+  box.setAttribute('aria-label', 'Cookie notice');
+  box.append(el('p', '', `${state.brand} uses cookies to remember your choices and see what people read.`));
+  ['Accept', 'Only essential'].forEach((t, i) => {
+    const b = el('button', 'btn' + (i ? ' ghost' : ''), t);
+    b.type = 'button';
+    b.addEventListener('click', () => box.remove());
+    box.append(b);
   });
+  wrap.append(box);
+}
+
+// Chat: a bubble that opens a small chat, or an "ask" bar that answers from the site's own pages.
+function showChat() {
+  $$('.chat-b,.chat-p,.ask', wrap).forEach(e => e.remove());
+  if (state.chat === 'bubble') {
+    const b = el('button', 'chat-b');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Open chat');
+    b.innerHTML = ICON_CHAT;
+    b.addEventListener('click', toggleChatPanel);
+    wrap.append(b);
+  }
+  if (state.chat === 'ask') {
+    const box = el('form', 'ask');
+    const inp = el('input', 'chat-in');
+    inp.placeholder = `Ask ${state.brand} anything`;
+    inp.setAttribute('aria-label', inp.placeholder);
+    box.append(inp);
+    box.addEventListener('submit', e => { e.preventDefault(); answer(box, inp.value); inp.value = ''; });
+    wrap.append(box);
+  }
+}
+function toggleChatPanel() {
+  const open = $('.chat-p', wrap);
+  if (open) return open.remove();
+  const p = el('form', 'chat-p');
+  p.append(el('div', 'msg', `Hi! This is ${state.brand}. How can we help?`));
+  const inp = el('input', 'chat-in');
+  inp.placeholder = 'Type a message';
+  inp.setAttribute('aria-label', 'Message');
+  p.append(inp);
+  p.addEventListener('submit', e => {
+    e.preventDefault();
+    const text = inp.value.trim().slice(0, 140);
+    if (!text) return;
+    inp.before(el('div', 'msg me', text), el('div', 'msg', 'Thanks! Someone from the team will reply here shortly.'));
+    inp.value = '';
+  });
+  wrap.append(p);
+  inp.focus({ preventScroll: true });
+}
+// Best match from the search index, offered as a link to the page it lives on.
+function answer(box, q) {
+  $('.msg', box)?.remove();
+  const terms = q.toLowerCase().split(/\W+/).filter(w => w.length > 2);
+  if (!terms.length) return;
+  const score = ([t, m]) => terms.filter(w => (t + ' ' + m).toLowerCase().includes(w)).length;
+  const best = INDEX.map(e => [score(e), e]).sort((a, b) => b[0] - a[0])[0];
+  const msg = el('div', 'msg');
+  if (!best || !best[0]) msg.textContent = `Nothing on the site matches that yet. Try asking about ${INDEX[1]?.[0] || 'their services'}.`;
+  else {
+    const [title, , page] = best[1];
+    const pageTitle = currentSite().pages.find(p => p.id === page)?.title || 'Home';
+    msg.append(`${title} is on the ${pageTitle} page.`);
+    const go_ = el('button', '', 'Open it');
+    go_.type = 'button';
+    go_.addEventListener('click', () => { go(page); msg.remove(); });
+    msg.append(go_);
+  }
+  box.prepend(msg);
+}
+
+// Called when any option changes, so its effect shows straight away.
+function onOption(name) {
+  if (name === 'scroll') { watchScroll(); vp.scrollTop = 0; updateReadingBar(); }
+  if (name === 'cookie') showCookie();
+  if (name === 'chat') showChat();
+  if (name === 'reveal') $('#swBtn').textContent = revealLabel();
 }
 
 /* ---------- Present mode ---------- */
@@ -1264,7 +1715,7 @@ function present(on) {
   if (on) {
     const p = $('#stage').requestFullscreen?.();
     if (p) p.catch(() => {});
-    swarmRebuild();
+    playReveal();
   } else {
     stopSwarm = true;
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -1468,6 +1919,7 @@ function wire() {
     if (name === 'hover') $$('.btn', vp).forEach(b => { b.style.transform = ''; });
     if (name === 'trans') go(state.page === 'home' ? 'services' : 'home');
     if (name === 'search') closeSearch();
+    onOption(name);
   });
   $('#brandIn').addEventListener('input', e => set({ brand: e.target.value.trim().slice(0, 32) || DEFAULT_BRAND }));
   $('#useColor').addEventListener('change', e => set({ useColor: e.target.checked }));
@@ -1478,7 +1930,8 @@ function wire() {
   $('#shotClear').addEventListener('click', clearShot);
   $('#ldBtn').addEventListener('click', playLoading);
   $('#ntBtn').addEventListener('click', () => notify('Booking request sent. We will text you to confirm.'));
-  $('#swBtn').addEventListener('click', swarmRebuild);
+  $('#swBtn').addEventListener('click', playReveal);
+  vp.addEventListener('scroll', updateReadingBar, { passive: true });
   $('#prBtn').addEventListener('click', () => present(!document.body.classList.contains('presenting')));
   $('#copyBtn').addEventListener('click', copySpec);
   $('#shareBtn').addEventListener('click', copyShare);
@@ -1495,8 +1948,7 @@ function wire() {
   vp.addEventListener('submit', e => {
     if (!e.target.matches('[data-form]')) return;
     e.preventDefault();
-    const name = e.target.querySelector('input')?.value.trim();
-    notify(`${name ? 'Thanks ' + name.slice(0, 24) + '. ' : ''}Your request is in. We will be in touch to confirm.`);
+    formSent(e.target);
   });
   vp.addEventListener('pointermove', e => {
     if (state.hover !== 'magnet') return;
@@ -1524,6 +1976,12 @@ function start(saved) {
   wire();
   apply();
   playLoading();
+  const bar = el('div', 'sp');
+  bar.id = 'sp';
+  wrap.append(bar);
+  showCookie();
+  showChat();
+  $('#swBtn').textContent = revealLabel();
   if (link.site) { $('#siteIn').value = link.site; readSite(link.site, { brand: link.picks.brand, color: link.picks.color }); }
 }
 const hot = window.claude?.hot;

@@ -477,6 +477,43 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
   .vpwrap:not([data-look=legacy]) .pg > .b-text:nth-child(even) .side-img{order:0}
 }
 @media (prefers-reduced-motion:reduce){.vpwrap:not([data-look=legacy]) :is(.hero-bg,.hero-mesh-art){animation:none}}
+/* ---------- Spotlight: one price list as a product-style showcase ---------- */
+.spot{display:grid;gap:18px}
+.spot-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.spot-name{margin:0;font:var(--hw) calc(var(--hero) * .72)/1.05 var(--f-head);letter-spacing:var(--ls);text-transform:var(--tt);color:var(--s-ink)}
+.spot-note{margin:6px 0 0;color:var(--s-muted)}
+.spot-price{margin:0;font:var(--hw) calc(var(--hero) * .9)/1 var(--f-head);letter-spacing:-.02em;color:var(--accent-text,var(--accent));font-variant-numeric:tabular-nums;white-space:nowrap}
+.spot-swap :is(.spot-name,.spot-note){animation:spotIn .45s cubic-bezier(.2,.8,.2,1) both}
+.spot-swap .spot-note{animation-delay:.06s}
+@keyframes spotIn{from{opacity:0;transform:translateY(10px)}}
+.spot-stage{position:relative;height:clamp(220px,34cqi,330px);overflow:hidden;border-radius:var(--rr);background:radial-gradient(60% 70% at 50% 45%,color-mix(in srgb,var(--accent) 10%,var(--s-card)),var(--s-bg))}
+.spot-plate{position:absolute;left:50%;top:50%;width:min(44%,340px);aspect-ratio:4/3;display:grid;align-content:space-between;padding:20px 22px;box-sizing:border-box;border-radius:calc(var(--rr) + 6px);
+  color:var(--on-accent);background:radial-gradient(110% 90% at 100% 0%,color-mix(in srgb,var(--on-accent) 22%,transparent),transparent 60%),var(--accent);
+  box-shadow:0 30px 50px -30px rgba(0,0,0,.5);transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .5s}
+.spot-plate b{font:var(--hw) clamp(1.6rem,5cqi,2.8rem)/1 var(--f-head);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.spot-plate span:last-child{font-weight:600;text-transform:var(--tt)}
+.spot-k{font:600 .8rem/1 var(--f-body);opacity:.7}
+.spot-plate[data-pos=cur]{transform:translate(-50%,-54%) scale(1);z-index:2}
+.spot-plate[data-pos=prev]{transform:translate(-142%,-50%) scale(.62);opacity:.55;filter:saturate(.6)}
+.spot-plate[data-pos=next]{transform:translate(42%,-50%) scale(.62);opacity:.55;filter:saturate(.6)}
+.spot-plate[data-pos=off]{transform:translate(-50%,-50%) scale(.4);opacity:0}
+.spot-floor{position:absolute;left:50%;bottom:9%;width:36%;height:18px;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.22),transparent)}
+.spot-nav{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--s-muted);font-variant-numeric:tabular-nums;font-size:.9rem}
+.spot-arrow{width:40px;height:40px;border-radius:50%;border:var(--bd);border-color:var(--s-line);background:var(--s-card);color:var(--s-ink);font:600 1rem/1 var(--f-body);cursor:pointer;transition:background-color .2s,color .2s}
+.spot-arrow:hover{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.spot-tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.spot-tile{width:100%;height:100%;display:grid;gap:4px;align-content:start;text-align:left;padding:14px;border-radius:var(--rr);border:var(--bd);border-color:var(--s-line);background:var(--s-card);color:var(--s-ink);font:inherit;cursor:pointer;transition:box-shadow .2s,border-color .2s}
+.spot-tile small{color:var(--s-muted);font-size:.8rem}
+.spot-tile b{margin-top:6px;font-variant-numeric:tabular-nums;color:var(--accent-text,var(--s-ink))}
+.spot-tn{font-weight:600}
+.spot-tile[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+@container (max-width:620px){
+  .spot-top{flex-direction:column;align-items:flex-start;gap:10px}
+  .spot-plate{width:62%}
+  .spot-plate[data-pos=prev]{transform:translate(-128%,-50%) scale(.6)}
+  .spot-plate[data-pos=next]{transform:translate(28%,-50%) scale(.6)}
+}
+@media (prefers-reduced-motion:reduce){.spot-plate{transition:none}.spot-swap :is(.spot-name,.spot-note){animation:none}}
 
 /* Option groups. Each is a class on .vpwrap ("nav-side", "cards-flat"…) and overrides look tokens,
    so it works with every look. `.vpwrap.x` beats `.vpwrap[data-look]` by coming later at equal weight. */
@@ -3918,6 +3955,7 @@ const BLOCKS = {
     return [heading(b), grid];
   },
   prices(b) {
+    if (b.layout === 'spotlight') return [heading(b), spotlight(b)];
     const list = el('div', 'prices');
     b.items.forEach(it => {
       const r = el('div', 'price');
@@ -4051,6 +4089,84 @@ function buildIndex(site) {
     });
   });
   return [...out, ...(site.extraSearch || [])].filter(([t], i, a) => a.findIndex(x => x[0] === t) === i);
+}
+
+/* ---------- Spotlight: one price list shown the way product shots are ----------
+   One item large in the middle, its neighbours peeking either side, the price rolling to its new
+   value, and a row of tiles to jump to any item. Every word and price comes from the site itself.
+   The tiles are the real, readable list; the moving stage is decoration and hidden from screen readers. */
+
+// "£1,150" → { pre: '£', n: 1150, post: '' }; text that is not a number does not roll.
+function spotParse(s) {
+  const m = String(s).match(/^(\D*?)(\d[\d,]*(?:\.\d+)?)(.*)$/);
+  return m ? { pre: m[1], n: +m[2].replace(/,/g, ''), dec: (m[2].split('.')[1] || '').length, post: m[3] } : null;
+}
+
+// Rolls a price from the last value to the next one.
+function spotRoll(out, from, to) {
+  const a = spotParse(from), b = spotParse(to);
+  if (!a || !b || reduced()) { out.textContent = to; return; }
+  const t0 = performance.now(), dur = 520;
+  const fmt = v => b.pre + v.toLocaleString('en-GB', { minimumFractionDigits: b.dec, maximumFractionDigits: b.dec }) + b.post;
+  const step = now => {
+    const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    out.textContent = k < 1 ? fmt(a.n + (b.n - a.n) * e) : to;
+    if (k < 1 && out.isConnected) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+function spotlight(b) {
+  const items = b.items, n = items.length;
+  const box = el('div', 'spot'), top = el('div', 'spot-top'), name = el('h3', 'spot-name'), price = el('p', 'spot-price');
+  const note = el('p', 'spot-note'), stage = el('div', 'spot-stage'), track = el('div', 'spot-track');
+  const nav = el('div', 'spot-nav'), prev = el('button', 'spot-arrow', '←'), next = el('button', 'spot-arrow', '→'), count = el('span', 'spot-count');
+  const tiles = el('ul', 'spot-tiles');
+  stage.setAttribute('aria-hidden', 'true');
+  prev.type = next.type = 'button';
+  prev.setAttribute('aria-label', 'Previous');
+  next.setAttribute('aria-label', 'Next');
+  const left = el('div');
+  left.append(name, note);
+  top.append(left, price);
+  const plates = items.map((it, i) => {
+    const p = el('div', 'spot-plate');
+    p.append(el('span', 'spot-k', String(i + 1).padStart(2, '0')), el('b', '', it.price), el('span', '', it.name));
+    track.append(p);
+    return p;
+  });
+  stage.append(track, el('div', 'spot-floor'));
+  const btns = items.map((it, i) => {
+    const li = el('li'), t = el('button', 'spot-tile');
+    t.type = 'button';
+    t.append(el('span', 'spot-tn', it.name), ...(it.note ? [el('small', '', it.note)] : []), el('b', '', it.price));
+    t.addEventListener('click', () => go(i));
+    li.append(t);
+    tiles.append(li);
+    return t;
+  });
+  nav.append(prev, count, next);
+  let cur = -1;
+  function go(i) {
+    const was = cur;
+    cur = (i + n) % n;
+    box.style.setProperty('--i', cur);
+    plates.forEach((p, j) => p.dataset.pos = j === cur ? 'cur' : j === (cur + n - 1) % n ? 'prev' : j === (cur + 1) % n ? 'next' : 'off');
+    btns.forEach((t, j) => t.setAttribute('aria-pressed', String(j === cur)));
+    name.textContent = items[cur].name;
+    note.textContent = items[cur].note || '';
+    count.textContent = (cur + 1) + ' / ' + n;
+    if (was < 0) price.textContent = items[cur].price;
+    else spotRoll(price, items[was].price, items[cur].price);
+    box.classList.remove('spot-swap');
+    void box.offsetWidth;   // restart the entrance of the new name
+    box.classList.add('spot-swap');
+  }
+  prev.addEventListener('click', () => go(cur - 1));
+  next.addEventListener('click', () => go(cur + 1));
+  box.append(top, stage, nav, tiles);
+  go(0);
+  return box;
 }
 
 /* ---------- Turn a page's text (Markdown from the reader) into section blocks ----------
@@ -5797,6 +5913,7 @@ const firstImage = site => {
 };
 
 function compose(site) {
+  let spotDone = false;
   const stats = findStats(site), trust = findTrust(site), image = firstImage(site);
   return mapPages(site, (p, pi) => {
     let bentoDone = false;
@@ -5810,6 +5927,11 @@ function compose(site) {
         return [hero, ...extra];
       }
       // The first short set of cards on the home page becomes a mixed-size grid.
+      // The first price list of three to eight items becomes a spotlight.
+      if (!spotDone && b.t === 'prices' && b.items.length >= 3 && b.items.length <= 8) {
+        spotDone = true;
+        return [{ ...b, layout: 'spotlight' }];
+      }
       if (pi === 0 && !bentoDone && b.t === 'cards' && b.items.length >= 3 && b.items.length <= 6) {
         bentoDone = true;
         return [{ ...b, layout: 'bento' }];

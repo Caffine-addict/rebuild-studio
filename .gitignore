@@ -10,3 +10,5 @@
 !third-party/
 !third-party/agent-swarm-build/
 !third-party/agent-swarm-build/*
+!photos/
+!photos/*

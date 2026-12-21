@@ -514,6 +514,9 @@ body.presenting .vpwrap{height:calc(100vh - 120px)}
   .spot-plate[data-pos=next]{transform:translate(28%,-50%) scale(.6)}
 }
 @media (prefers-reduced-motion:reduce){.spot-plate{transition:none}.spot-swap :is(.spot-name,.spot-note){animation:none}}
+/* With a photo the lead card keeps its number small, so it never sits across a face. */
+.vpwrap:not([data-look=legacy]) .bento .card:first-child:has(.card-img)::before{font:600 .8rem/1 var(--f-body);letter-spacing:0;opacity:.85}
+.vpwrap[data-look=legacy] .card-img{max-height:220px}
 
 /* Option groups. Each is a class on .vpwrap ("nav-side", "cards-flat"…) and overrides look tokens,
    so it works with every look. `.vpwrap.x` beats `.vpwrap[data-look]` by coming later at equal weight. */
@@ -3879,6 +3882,22 @@ Object.assign(SAMPLES, {
       form('Book a visit', [nameField, { label: 'Child\'s age', options: ['Under 1', '1–2', '2–3', '3–5'] }, { label: 'Preferred day', options: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'] }])),
   ] },
 });
+
+/* Photos for the samples, from Unsplash (Unsplash License; credits in photos/CREDITS.md):
+   one behind the home page's opening, one on the home page's first card. */
+const CARD_ALT = {
+  physio: 'A physiotherapist working on a patient\'s shoulder', restaurant: 'Flames rising through a grill',
+  salon: 'A stylist trimming hair with scissors and comb', dental: 'A bright, empty treatment room',
+  law: 'A hand signing a document', gym: 'A coach guiding someone through a lift',
+  estate: 'A bright living room with a fireplace', shop: 'White bedding on an unmade bed',
+  software: 'A notebook and laptop on a desk', nursery: 'Children playing among tall trees',
+};
+for (const [id, s] of Object.entries(SAMPLES)) {
+  const [home, ...rest] = s.pages, firstCards = home.blocks.find(b => b.t === 'cards');
+  const blocks = home.blocks.map(b => b.t === 'hero' ? { ...b, image: `photos/${id}-hero.webp` }
+    : b === firstCards ? { ...b, items: b.items.map((it, i) => i ? it : { ...it, image: `photos/${id}-card.webp`, alt: CARD_ALT[id] }) } : b);
+  SAMPLES[id] = { ...s, pages: [{ ...home, blocks }, ...rest] };
+}
 const SAMPLE_SITE = SAMPLES.physio;
 
 /* ---------- Render a site model into the preview ----------
@@ -3904,12 +3923,13 @@ function withEm(tag, text, auto) {
 const proxied = src => 'https://wsrv.nl/?url=' + encodeURIComponent(src.replace(/^https?:\/\//, '')) + '&w=1200&output=webp';
 function photo(src, alt, cls) {
   const img = el('img', cls);
-  img.crossOrigin = 'anonymous';
+  const own = !/^https?:/.test(src);
+  if (!own) img.crossOrigin = 'anonymous';
   img.referrerPolicy = 'no-referrer';
   img.alt = alt || '';
   img.decoding = 'async';
   img.addEventListener('error', () => img.remove(), { once: true });
-  img.src = proxied(src);
+  img.src = own ? src : proxied(src);
   return img;
 }
 const heading = (b, level = 'h2') => b.title ? el(level, b.hideTitle ? 'sr' : '', b.title) : null;
@@ -4542,11 +4562,20 @@ function paintBoxes(ctx, box) {
     if (bottom) { ctx.fillStyle = cs.borderBottomColor; ctx.fillRect(x, y + r.height - bottom, r.width, bottom); }
   }
 }
-// Client photos come through a proxy that allows reading pixels; any that would not, are skipped.
+// Client photos come through a proxy that allows reading pixels; the app's own photos can be read when
+// served from the same place (not always from a file). Any that cannot be read are skipped.
+function pixelsReadable(img) {
+  try {
+    const c = document.createElement('canvas').getContext('2d');
+    c.drawImage(img, 0, 0, 1, 1);
+    c.getImageData(0, 0, 1, 1);
+    return true;
+  } catch (e) { return false; }
+}
 function paintImages(ctx, box) {
   for (const img of $$('.pg:not([hidden]) img', vp)) {
     const r = img.getBoundingClientRect();
-    if (!img.complete || !img.naturalWidth || !r.width || img.crossOrigin !== 'anonymous') continue;
+    if (!img.complete || !img.naturalWidth || !r.width || !pixelsReadable(img)) continue;
     const k = Math.max(r.width / img.naturalWidth, r.height / img.naturalHeight);
     const sw = r.width / k, sh = r.height / k;
     ctx.save();
@@ -5544,7 +5573,8 @@ const LAWS = [{"id": "L01", "title": "One clear main heading", "good": "Every pa
 const CAP = { pages: 12, blocks: 40, items: 40, paras: 30, short: 120, long: 1200 };
 const BLOCK_TYPES = new Set(['hero', 'intro', 'cards', 'prices', 'faq', 'quotes', 'gallery', 'text', 'contact', 'form', 'note']);
 const txt = (v, max = CAP.short) => typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : '';
-const link = v => { try { const u = new URL(v); return /^https?:$/.test(u.protocol) ? u.href : ''; } catch (e) { return ''; } };
+const OWN_PHOTO = /^photos\/[a-z]+-(hero|card)\.webp$/;
+const link = v => { if (OWN_PHOTO.test(v)) return v; try { const u = new URL(v); return /^https?:$/.test(u.protocol) ? u.href : ''; } catch (e) { return ''; } };
 const list = (v, max = CAP.items) => Array.isArray(v) ? v.slice(0, max) : [];
 const pair = v => Array.isArray(v) ? [txt(v[0], 40), txt(v[1], 200)] : null;
 

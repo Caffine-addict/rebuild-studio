@@ -12,3 +12,6 @@
 !third-party/agent-swarm-build/*
 !photos/
 !photos/*
+!.nojekyll
+!preview/
+!preview/**
